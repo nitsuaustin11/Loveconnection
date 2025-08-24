@@ -82,6 +82,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const updatedUser = data.user;
         setUser(updatedUser);
         localStorage.setItem('user', JSON.stringify(updatedUser));
+        console.log('User updated successfully:', updatedUser);
       }
     } catch (error) {
       console.error('Failed to update user:', error);

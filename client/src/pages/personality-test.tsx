@@ -117,13 +117,14 @@ export default function PersonalityTest() {
       const response = await apiRequest("POST", `/api/test-sessions/${sessionId}/results`, {});
       return response.json();
     },
-    onSuccess: (results: TestResult) => {
+    onSuccess: async (results: TestResult) => {
       setTestResults(results);
       setScreen("results");
       
       // Update user context with new personality data
       if (user) {
-        updateUser({
+        console.log('Updating user profile with results:', results);
+        await updateUser({
           primaryNeed: results.primary.name,
           secondaryNeed: results.secondary.name,
           // Generate personality type code

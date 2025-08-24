@@ -19,6 +19,24 @@ export class MemStorage implements IStorage {
   constructor() {
     this.users = new Map();
     this.testSessions = new Map();
+    
+    // Create a pre-generated fake user for testing
+    this.createFakeUser();
+  }
+  
+  private createFakeUser() {
+    const fakeUserId = "test-user-123";
+    const fakeUser: User = {
+      id: fakeUserId,
+      username: "testuser",
+      password: "password123",
+      primaryNeed: "Certainty",
+      secondaryNeed: "Variety",
+      personalityType: "CV",
+      completedTestAt: new Date("2024-01-15T10:30:00Z"),
+    };
+    
+    this.users.set(fakeUserId, fakeUser);
   }
 
   async getUser(id: string): Promise<User | undefined> {
