@@ -11,6 +11,7 @@ export const users = pgTable("users", {
   secondaryNeed: text("secondary_need"),
   personalityType: text("personality_type"), // e.g., "CV", "CS", etc.
   completedTestAt: timestamp("completed_test_at"),
+  partnerId: varchar("partner_id"), // Link to partner's user id
 });
 
 export const testSessions = pgTable("test_sessions", {
@@ -22,6 +23,20 @@ export const testSessions = pgTable("test_sessions", {
   completed: integer("completed").notNull().default(0), // 0 = false, 1 = true
   createdAt: timestamp("created_at").notNull().default(sql`now()`),
   updatedAt: timestamp("updated_at").notNull().default(sql`now()`),
+});
+
+export const emotionBubbles = pgTable("emotion_bubbles", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  senderId: varchar("sender_id").notNull(), // User who created the bubble
+  receiverId: varchar("receiver_id").notNull(), // Partner who will receive it
+  emotion: text("emotion").notNull(),
+  personalStory: text("personal_story").notNull(), // "What story am I telling myself..."
+  constructiveExpression: text("constructive_expression").notNull(), // "Most constructive way..."
+  eventTrigger: text("event_trigger").notNull(), // "What was the event..."
+  partnerContribution: text("partner_contribution").notNull(), // "What did my partner do..."
+  status: text("status").notNull().default("pending"), // pending, viewed, resolved
+  partnerEmotionCheck: json("partner_emotion_check"), // Partner's own emotion check before viewing
+  createdAt: timestamp("created_at").notNull().default(sql`now()`),
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({
@@ -42,6 +57,14 @@ export type User = typeof users.$inferSelect;
 export type TestSession = typeof testSessions.$inferSelect;
 export type InsertTestSession = z.infer<typeof insertTestSessionSchema>;
 export type UpdateTestSession = z.infer<typeof updateTestSessionSchema>;
+export type EmotionBubble = typeof emotionBubbles.$inferSelect;
+
+export const insertEmotionBubbleSchema = createInsertSchema(emotionBubbles).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertEmotionBubble = z.infer<typeof insertEmotionBubbleSchema>;
 
 export const questionSchema = z.object({
   id: z.number(),

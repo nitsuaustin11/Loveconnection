@@ -8,6 +8,7 @@ export interface User {
   secondaryNeed?: string | null;
   personalityType?: string | null;
   completedTestAt?: string | null;
+  partnerId?: string | null;
 }
 
 interface AuthContextType {

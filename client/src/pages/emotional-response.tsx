@@ -1,13 +1,15 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
-import { apiRequest } from '@/lib/queryClient';
+import { apiRequest, queryClient } from '@/lib/queryClient';
 import { needDescriptions } from '@/types/test';
-import { Heart, AlertCircle } from 'lucide-react';
+import EmotionDialogueForm from '@/components/EmotionDialogueForm';
+import EmotionBubbleNotification from '@/components/EmotionBubbleNotification';
+import { Heart, AlertCircle, Users } from 'lucide-react';
 
 interface EmotionalResponseData {
   emotions: Array<{
@@ -36,10 +38,23 @@ export default function EmotionalResponsePage() {
   const { toast } = useToast();
   const [selectedEmotion, setSelectedEmotion] = useState<string | null>(null);
   const [currentResponse, setCurrentResponse] = useState<EmotionResponse | null>(null);
+  const [showDialogueForm, setShowDialogueForm] = useState(false);
 
   // Fetch emotional response data
   const { data: emotionalData, isLoading } = useQuery<EmotionalResponseData>({
     queryKey: ['/api/emotional-responses'],
+  });
+
+  // Fetch emotion bubbles
+  const { data: emotionBubbles = [] } = useQuery({
+    queryKey: ['/api/emotion-bubbles', user?.id],
+    queryFn: async () => {
+      if (!user?.id) return [];
+      const response = await fetch(`/api/emotion-bubbles/${user.id}`);
+      return response.json();
+    },
+    enabled: !!user?.id,
+    refetchInterval: 30000, // Refresh every 30 seconds
   });
 
   // Get emotional response mutation
@@ -56,6 +71,7 @@ export default function EmotionalResponsePage() {
     },
     onSuccess: (response: EmotionResponse) => {
       setCurrentResponse(response);
+      setShowDialogueForm(true);
     },
     onError: () => {
       toast({
@@ -66,9 +82,61 @@ export default function EmotionalResponsePage() {
     }
   });
 
+  // Create emotion bubble mutation
+  const createBubbleMutation = useMutation({
+    mutationFn: async (data: any) => {
+      if (!user?.id || !user?.partnerId) {
+        throw new Error('Partner not connected');
+      }
+      const response = await apiRequest('POST', '/api/emotion-bubbles', {
+        senderId: user.id,
+        receiverId: user.partnerId,
+        emotion: selectedEmotion,
+        ...data
+      });
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Emotion Bubble Sent",
+        description: "Your partner will be notified to view your emotional dialogue.",
+      });
+      setShowDialogueForm(false);
+      setSelectedEmotion(null);
+      setCurrentResponse(null);
+      queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles'] });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to send emotion bubble. Please try again.",
+        variant: "destructive"
+      });
+    }
+  });
+
   const handleEmotionSelect = (emotion: string) => {
     setSelectedEmotion(emotion);
     getResponseMutation.mutate(emotion);
+  };
+
+  const handleDialogueSubmit = (data: any) => {
+    createBubbleMutation.mutate(data);
+  };
+
+  const handleViewBubble = (bubble: any) => {
+    // This would open a detailed view of the bubble
+    toast({
+      title: "Viewing Emotion Bubble",
+      description: "Opening shared emotional dialogue...",
+    });
+  };
+
+  const handleRequireEmotionCheck = () => {
+    toast({
+      title: "Complete Your Check-in First",
+      description: "Please complete your own emotional check-in before viewing your partner's bubble.",
+    });
   };
 
   const formatMessage = (message: string) => {
@@ -131,14 +199,35 @@ export default function EmotionalResponsePage() {
             Get personalized emotional support based on your personality
           </p>
           
-          {/* User's Personality Type */}
+          {/* User's Personality Type and Partner Status */}
           <div className="flex items-center justify-center space-x-4 mb-6">
             <div className="text-sm text-secondary">Your personality type:</div>
             <Badge variant="outline" className="text-sm" data-testid="user-personality-type">
               {user.primaryNeed} + {user.secondaryNeed}
             </Badge>
+            {user.partnerId && (
+              <>
+                <div className="text-sm text-secondary">Partner:</div>
+                <Badge variant="default" className="text-sm">
+                  <Users className="h-3 w-3 mr-1" />
+                  Connected
+                </Badge>
+              </>
+            )}
           </div>
         </div>
+
+        {/* Emotion Bubble Notifications */}
+        {emotionBubbles.length > 0 && (
+          <div className="mb-8">
+            <EmotionBubbleNotification
+              bubbles={emotionBubbles}
+              currentUserId={user.id}
+              onViewBubble={handleViewBubble}
+              onRequireEmotionCheck={handleRequireEmotionCheck}
+            />
+          </div>
+        )}
 
         {/* Emotion Selection */}
         <Card className="mb-8" data-testid="emotion-selection-card">
@@ -180,8 +269,22 @@ export default function EmotionalResponsePage() {
           </Card>
         )}
 
-        {/* Emotional Response */}
-        {currentResponse && !getResponseMutation.isPending && (
+        {/* Show Dialogue Form when emotion is selected */}
+        {showDialogueForm && currentResponse && !createBubbleMutation.isPending && (
+          <EmotionDialogueForm
+            emotion={selectedEmotion!}
+            emotionData={currentResponse}
+            onSubmit={handleDialogueSubmit}
+            onCancel={() => {
+              setShowDialogueForm(false);
+              setSelectedEmotion(null);
+              setCurrentResponse(null);
+            }}
+          />
+        )}
+
+        {/* Show initial response message without form */}
+        {!showDialogueForm && currentResponse && !getResponseMutation.isPending && (
           <Card className="fade-in" data-testid="emotion-response-card">
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
@@ -198,26 +301,6 @@ export default function EmotionalResponsePage() {
               <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
                 <div className="text-gray-800 leading-relaxed" data-testid="response-message">
                   {formatMessage(currentResponse.message)}
-                </div>
-              </div>
-              
-              {/* Tips based on personality */}
-              <div className="mt-6 grid md:grid-cols-2 gap-4">
-                <div className="bg-gray-50 rounded-lg p-4">
-                  <h4 className="font-medium text-gray-900 mb-2">
-                    Your Primary Need: {user.primaryNeed}
-                  </h4>
-                  <p className="text-sm text-gray-600">
-                    {needDescriptions[user.primaryNeed!]?.description}
-                  </p>
-                </div>
-                <div className="bg-gray-50 rounded-lg p-4">
-                  <h4 className="font-medium text-gray-900 mb-2">
-                    Your Secondary Need: {user.secondaryNeed}
-                  </h4>
-                  <p className="text-sm text-gray-600">
-                    {needDescriptions[user.secondaryNeed!]?.description}
-                  </p>
                 </div>
               </div>
             </CardContent>

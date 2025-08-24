@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTestSessionSchema, updateTestSessionSchema, insertUserSchema, type Question, type TestResult, type User } from "@shared/schema";
+import { insertTestSessionSchema, updateTestSessionSchema, insertUserSchema, insertEmotionBubbleSchema, type Question, type TestResult, type User } from "@shared/schema";
 import questionsData from "../attached_assets/human_needs_personality_test_unique_weights_1756051020264.json";
 import emotionalResponseData from "../attached_assets/240 emotional responses_1756058133631.json";
 
@@ -98,6 +98,58 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(response);
     } catch (error) {
       res.status(500).json({ message: "Failed to get emotional response" });
+    }
+  });
+
+  // Emotion Bubble Routes
+  app.post("/api/emotion-bubbles", async (req, res) => {
+    try {
+      const bubbleData = insertEmotionBubbleSchema.parse(req.body);
+      const bubble = await storage.createEmotionBubble(bubbleData);
+      res.json(bubble);
+    } catch (error) {
+      res.status(400).json({ message: "Failed to create emotion bubble" });
+    }
+  });
+
+  app.get("/api/emotion-bubbles/:userId", async (req, res) => {
+    try {
+      const bubbles = await storage.getEmotionBubbles(req.params.userId);
+      res.json(bubbles);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get emotion bubbles" });
+    }
+  });
+
+  app.patch("/api/emotion-bubbles/:id", async (req, res) => {
+    try {
+      const bubble = await storage.updateEmotionBubble(req.params.id, req.body);
+      if (!bubble) {
+        return res.status(404).json({ message: "Emotion bubble not found" });
+      }
+      res.json(bubble);
+    } catch (error) {
+      res.status(400).json({ message: "Failed to update emotion bubble" });
+    }
+  });
+
+  // Partner Connection Routes
+  app.post("/api/users/:id/connect-partner", async (req, res) => {
+    try {
+      const { partnerUsername } = req.body;
+      const partner = await storage.getUserByUsername(partnerUsername);
+      
+      if (!partner) {
+        return res.status(404).json({ message: "Partner not found" });
+      }
+      
+      // Update both users to link them
+      await storage.updateUser(req.params.id, { partnerId: partner.id });
+      await storage.updateUser(partner.id, { partnerId: req.params.id });
+      
+      res.json({ message: "Partner connected successfully", partnerId: partner.id });
+    } catch (error) {
+      res.status(400).json({ message: "Failed to connect partner" });
     }
   });
 

@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type TestSession, type InsertTestSession, type UpdateTestSession } from "@shared/schema";
+import { type User, type InsertUser, type TestSession, type InsertTestSession, type UpdateTestSession, type EmotionBubble, type InsertEmotionBubble } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -10,15 +10,20 @@ export interface IStorage {
   getTestSession(id: string): Promise<TestSession | undefined>;
   updateTestSession(id: string, updates: UpdateTestSession): Promise<TestSession | undefined>;
   deleteTestSession(id: string): Promise<boolean>;
+  createEmotionBubble(bubble: InsertEmotionBubble): Promise<EmotionBubble>;
+  getEmotionBubbles(userId: string): Promise<EmotionBubble[]>;
+  updateEmotionBubble(id: string, updates: Partial<EmotionBubble>): Promise<EmotionBubble | undefined>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
   private testSessions: Map<string, TestSession>;
+  private emotionBubbles: Map<string, EmotionBubble>;
 
   constructor() {
     this.users = new Map();
     this.testSessions = new Map();
+    this.emotionBubbles = new Map();
     
     // Create a pre-generated fake user for testing
     this.createFakeUser();
@@ -26,6 +31,8 @@ export class MemStorage implements IStorage {
   
   private createFakeUser() {
     const fakeUserId = "test-user-123";
+    const partnerUserId = "partner-user-456";
+    
     const fakeUser: User = {
       id: fakeUserId,
       username: "testuser",
@@ -34,9 +41,22 @@ export class MemStorage implements IStorage {
       secondaryNeed: "Variety",
       personalityType: "CV",
       completedTestAt: new Date("2024-01-15T10:30:00Z"),
+      partnerId: partnerUserId,
+    };
+    
+    const partnerUser: User = {
+      id: partnerUserId,
+      username: "partner",
+      password: "password123",
+      primaryNeed: "Love/Connection",
+      secondaryNeed: "Growth",
+      personalityType: "LG",
+      completedTestAt: new Date("2024-01-15T10:30:00Z"),
+      partnerId: fakeUserId,
     };
     
     this.users.set(fakeUserId, fakeUser);
+    this.users.set(partnerUserId, partnerUser);
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -58,6 +78,7 @@ export class MemStorage implements IStorage {
       secondaryNeed: null,
       personalityType: null,
       completedTestAt: null,
+      partnerId: null,
     };
     this.users.set(id, user);
     return user;
@@ -118,6 +139,41 @@ export class MemStorage implements IStorage {
 
   async deleteTestSession(id: string): Promise<boolean> {
     return this.testSessions.delete(id);
+  }
+
+  async createEmotionBubble(insertBubble: InsertEmotionBubble): Promise<EmotionBubble> {
+    const id = randomUUID();
+    const now = new Date();
+    const bubble: EmotionBubble = {
+      ...insertBubble,
+      id,
+      status: insertBubble.status || "pending",
+      partnerEmotionCheck: insertBubble.partnerEmotionCheck || null,
+      createdAt: now,
+    };
+    this.emotionBubbles.set(id, bubble);
+    return bubble;
+  }
+
+  async getEmotionBubbles(userId: string): Promise<EmotionBubble[]> {
+    return Array.from(this.emotionBubbles.values()).filter(
+      bubble => bubble.senderId === userId || bubble.receiverId === userId
+    );
+  }
+
+  async updateEmotionBubble(id: string, updates: Partial<EmotionBubble>): Promise<EmotionBubble | undefined> {
+    const existing = this.emotionBubbles.get(id);
+    if (!existing) {
+      return undefined;
+    }
+
+    const updated: EmotionBubble = {
+      ...existing,
+      ...updates,
+    };
+    
+    this.emotionBubbles.set(id, updated);
+    return updated;
   }
 }
 
