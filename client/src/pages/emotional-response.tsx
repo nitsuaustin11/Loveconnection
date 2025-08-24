@@ -10,7 +10,8 @@ import { needDescriptions } from '@/types/test';
 import EmotionDialogueForm from '@/components/EmotionDialogueForm';
 import EmotionBubbleNotification from '@/components/EmotionBubbleNotification';
 import EmotionBubbleView from '@/components/EmotionBubbleView';
-import { Heart, AlertCircle, Users } from 'lucide-react';
+import { useLocation } from 'wouter';
+import { Heart, AlertCircle, Users, Reply } from 'lucide-react';
 
 interface EmotionalResponseData {
   emotions: Array<{
@@ -37,10 +38,16 @@ interface EmotionResponse {
 export default function EmotionalResponsePage() {
   const { user } = useAuth();
   const { toast } = useToast();
+  const [location] = useLocation();
   const [selectedEmotion, setSelectedEmotion] = useState<string | null>(null);
   const [currentResponse, setCurrentResponse] = useState<EmotionResponse | null>(null);
   const [showDialogueForm, setShowDialogueForm] = useState(false);
   const [viewingBubble, setViewingBubble] = useState<any | null>(null);
+  
+  // Check if we're responding to a specific bubble
+  const urlParams = new URLSearchParams(location.split('?')[1] || '');
+  const respondingToBubbleId = urlParams.get('responding_to');
+  const [respondingToBubble, setRespondingToBubble] = useState<any | null>(null);
 
   // Fetch emotional response data
   const { data: emotionalData, isLoading } = useQuery<EmotionalResponseData>({
@@ -58,6 +65,16 @@ export default function EmotionalResponsePage() {
     enabled: !!user?.id,
     refetchInterval: 30000, // Refresh every 30 seconds
   });
+
+  // Set responding bubble when URL parameter changes
+  useEffect(() => {
+    if (respondingToBubbleId && emotionBubbles.length > 0) {
+      const bubble = emotionBubbles.find((b: any) => b.id === respondingToBubbleId);
+      if (bubble) {
+        setRespondingToBubble(bubble);
+      }
+    }
+  }, [respondingToBubbleId, emotionBubbles]);
 
   // Get emotional response mutation
   const getResponseMutation = useMutation({
@@ -84,7 +101,7 @@ export default function EmotionalResponsePage() {
     }
   });
 
-  // Create emotion bubble mutation
+  // Create emotion bubble mutation (for new bubbles)
   const createBubbleMutation = useMutation({
     mutationFn: async (data: any) => {
       if (!user?.id || !user?.partnerId) {
@@ -122,13 +139,63 @@ export default function EmotionalResponsePage() {
     }
   });
 
+  // Partner emotion check-in mutation (for responding to existing bubbles)
+  const partnerCheckInMutation = useMutation({
+    mutationFn: async (data: any) => {
+      if (!respondingToBubble) {
+        throw new Error('No bubble to respond to');
+      }
+      
+      const response = await apiRequest('PATCH', `/api/emotion-bubbles/${respondingToBubble.id}`, {
+        partnerEmotionCheck: {
+          emotion: selectedEmotion,
+          responderId: user?.id,
+          ...data
+        },
+        status: 'viewed'
+      });
+      return response.json();
+    },
+    onSuccess: (updatedBubble) => {
+      toast({
+        title: "Check-in Complete",
+        description: "You can now view your partner's emotion bubble together.",
+      });
+      setShowDialogueForm(false);
+      setSelectedEmotion(null);
+      setCurrentResponse(null);
+      setRespondingToBubble(null);
+      
+      // Show the complete bubble view
+      setViewingBubble(updatedBubble);
+      
+      queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles'] });
+      
+      // Clear URL parameter
+      window.history.replaceState({}, '', '/emotional-response');
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to complete check-in. Please try again.",
+        variant: "destructive"
+      });
+    }
+  });
+
   const handleEmotionSelect = (emotion: string) => {
     setSelectedEmotion(emotion);
     getResponseMutation.mutate(emotion);
   };
 
   const handleDialogueSubmit = (data: any) => {
-    createBubbleMutation.mutate(data);
+    if (respondingToBubble) {
+      // This is a partner check-in response
+      partnerCheckInMutation.mutate(data);
+    } else {
+      // This is a new emotion bubble
+      createBubbleMutation.mutate(data);
+    }
   };
 
   const handleViewBubble = (bubble: any) => {
@@ -142,7 +209,7 @@ export default function EmotionalResponsePage() {
     });
   };
 
-  const handleRequireEmotionCheck = () => {
+  const handleRequireEmotionCheck = (bubbleId: string) => {
     toast({
       title: "Complete Your Check-in First",
       description: "Please complete your own emotional check-in before viewing your partner's bubble.",
@@ -201,13 +268,33 @@ export default function EmotionalResponsePage() {
       <main className="max-w-4xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <Heart className="h-12 w-12 text-red-500 mx-auto mb-4" />
-          <h1 className="text-3xl font-bold text-gray-900 mb-2" data-testid="page-title">
-            Emotional Response System
-          </h1>
-          <p className="text-lg text-secondary mb-4" data-testid="page-subtitle">
-            Get personalized emotional support based on your personality
-          </p>
+          {respondingToBubble ? (
+            <>
+              <Reply className="h-12 w-12 text-blue-500 mx-auto mb-4" />
+              <h1 className="text-3xl font-bold text-gray-900 mb-2" data-testid="page-title">
+                Responding to Partner's Emotion Bubble
+              </h1>
+              <p className="text-lg text-secondary mb-4" data-testid="page-subtitle">
+                Complete your emotional check-in to view your partner's {respondingToBubble.emotion}
+              </p>
+              <div className="p-4 bg-blue-50 rounded-lg inline-block">
+                <p className="text-sm text-blue-800">
+                  Your partner shared: <strong>{respondingToBubble.emotion}</strong> • 
+                  Intensity: <strong>{respondingToBubble.emotionIntensity}/10</strong>
+                </p>
+              </div>
+            </>
+          ) : (
+            <>
+              <Heart className="h-12 w-12 text-red-500 mx-auto mb-4" />
+              <h1 className="text-3xl font-bold text-gray-900 mb-2" data-testid="page-title">
+                Emotional Response System
+              </h1>
+              <p className="text-lg text-secondary mb-4" data-testid="page-subtitle">
+                Get personalized emotional support based on your personality
+              </p>
+            </>
+          )}
           
           {/* User's Personality Type and Partner Status */}
           <div className="flex items-center justify-center space-x-4 mb-6">
@@ -227,8 +314,8 @@ export default function EmotionalResponsePage() {
           </div>
         </div>
 
-        {/* Emotion Bubble Notifications */}
-        {emotionBubbles.length > 0 && (
+        {/* Emotion Bubble Notifications - Hide when responding to specific bubble */}
+        {emotionBubbles.length > 0 && !respondingToBubble && (
           <div className="mb-8">
             <EmotionBubbleNotification
               bubbles={emotionBubbles}
@@ -280,15 +367,20 @@ export default function EmotionalResponsePage() {
         )}
 
         {/* Show Dialogue Form when emotion is selected */}
-        {showDialogueForm && currentResponse && !createBubbleMutation.isPending && (
+        {showDialogueForm && currentResponse && !createBubbleMutation.isPending && !partnerCheckInMutation.isPending && (
           <EmotionDialogueForm
             emotion={selectedEmotion!}
             emotionData={currentResponse}
             onSubmit={handleDialogueSubmit}
+            isPartnerResponse={!!respondingToBubble}
             onCancel={() => {
               setShowDialogueForm(false);
               setSelectedEmotion(null);
               setCurrentResponse(null);
+              if (respondingToBubble) {
+                setRespondingToBubble(null);
+                window.history.replaceState({}, '', '/emotional-response');
+              }
             }}
           />
         )}

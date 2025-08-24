@@ -126,6 +126,25 @@ export default function EmotionBubbleView({
             </div>
           </div>
 
+          {/* Partner's Response (if completed) */}
+          {bubble.partnerEmotionCheck && (
+            <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+              <div className="flex items-start space-x-2">
+                <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                <div>
+                  <h4 className="font-medium text-green-900 mb-2">
+                    Partner's Emotional Check-In: {bubble.partnerEmotionCheck.emotion}
+                  </h4>
+                  <div className="text-sm text-green-700 space-y-2">
+                    <p><strong>Their story:</strong> {bubble.partnerEmotionCheck.personalStory}</p>
+                    <p><strong>Their constructive approach:</strong> {bubble.partnerEmotionCheck.constructiveExpression}</p>
+                    <p><strong>What they noticed:</strong> {bubble.partnerEmotionCheck.partnerContribution}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Context & Event */}
           <div className="space-y-3">
             <h4 className="font-semibold flex items-center">

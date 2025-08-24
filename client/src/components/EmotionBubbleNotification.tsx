@@ -30,7 +30,7 @@ interface EmotionBubbleNotificationProps {
   bubbles: EmotionBubble[];
   currentUserId: string;
   onViewBubble: (bubble: EmotionBubble) => void;
-  onRequireEmotionCheck: () => void;
+  onRequireEmotionCheck: (bubbleId: string) => void;
 }
 
 export default function EmotionBubbleNotification({
@@ -54,11 +54,11 @@ export default function EmotionBubbleNotification({
     setTimeout(() => setBubbleAnimating(null), 500);
     
     if (!bubble.partnerEmotionCheck) {
-      // Redirect to emotional response page for check-in
+      // Redirect to emotional response page for check-in with bubble context
       setTimeout(() => {
-        setLocation('/emotional-response');
+        setLocation(`/emotional-response?responding_to=${bubble.id}`);
       }, 600);
-      onRequireEmotionCheck();
+      onRequireEmotionCheck(bubble.id);
     } else {
       onViewBubble(bubble);
     }

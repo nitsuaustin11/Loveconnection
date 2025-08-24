@@ -32,13 +32,15 @@ interface EmotionDialogueFormProps {
     informedMessage: string;
   }) => void;
   onCancel: () => void;
+  isPartnerResponse?: boolean; // Indicates if this is a response to partner's bubble
 }
 
 export default function EmotionDialogueForm({ 
   emotion, 
   emotionData,
   onSubmit,
-  onCancel
+  onCancel,
+  isPartnerResponse = false
 }: EmotionDialogueFormProps) {
   const { user } = useAuth();
   // Context/Event state
@@ -107,7 +109,7 @@ export default function EmotionDialogueForm({
       <CardHeader>
         <CardTitle className="flex items-center space-x-2">
           <MessageCircle className="h-6 w-6 text-blue-500" />
-          <span>Create Emotion Dialogue</span>
+          <span>{isPartnerResponse ? 'Your Emotional Check-In Response' : 'Create Emotion Dialogue'}</span>
         </CardTitle>
         <div className="text-sm text-secondary mt-2">
           <p>Current emotion: <strong>{emotion}</strong> - Seeking: <strong>{emotionData.desired}</strong></p>
@@ -318,7 +320,7 @@ export default function EmotionDialogueForm({
                        !personalStory || !constructiveExpression || !partnerContribution}
               data-testid="button-send-bubble"
             >
-              Send Emotion Bubble to Partner
+              {isPartnerResponse ? 'Complete Check-In & View Together' : 'Send Emotion Bubble to Partner'}
             </Button>
           </div>
         </form>
