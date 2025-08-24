@@ -2,7 +2,13 @@
 
 ## Overview
 
-This is a full-stack personality assessment application that helps users discover their core human needs based on Tony Robbins' Six Human Needs framework. The application presents users with a series of questions to assess their primary driving needs among Certainty, Variety, Significance, Love/Connection, Growth, and Contribution. Users progress through an interactive questionnaire and receive personalized results showing their top two needs with detailed insights.
+This is a comprehensive full-stack self-help and relationship application built around Tony Robbins' Six Human Needs framework. The application combines personality assessment with emotional support through two main features:
+
+1. **Personality Assessment**: Users take a comprehensive test to discover their core human needs among Certainty, Variety, Significance, Love/Connection, Growth, and Contribution.
+
+2. **Emotional Response System**: Based on their personality type, users can input their current emotional state and receive personalized, intuitive responses tailored to their specific human needs combination.
+
+The application includes user authentication, profile management, and navigation between the personality test and emotional response sections.
 
 ## User Preferences
 
@@ -36,10 +42,23 @@ The backend uses a layered architecture with route handlers, storage abstraction
 - **Database Provider**: Neon Database (serverless PostgreSQL)
 - **Migrations**: Drizzle Kit for database schema management
 
-The storage layer uses an interface-based design allowing for easy switching between in-memory and database implementations.
+The storage layer uses an interface-based design allowing for easy switching between in-memory and database implementations. User profiles store personality types and test completion data for the emotional response system.
 
 ### Authentication and Authorization
-Currently uses a basic user system with username/password authentication stored in the database. The application creates test sessions that can be associated with users for progress tracking and result persistence.
+- **User Authentication**: Username/password authentication with secure login/registration system
+- **Session Management**: User context management with local storage persistence
+- **Profile System**: User profiles store personality assessment results including:
+  - Primary and secondary human needs
+  - Personality type codes (e.g., "CV" for Certainty + Variety)
+  - Test completion timestamps
+- **Test Association**: Test sessions can be linked to user accounts for progress tracking
+
+### Application Features
+1. **Multi-page Navigation**: Clean navigation between personality test and emotional response pages
+2. **User Profiles**: Persistent storage of personality assessment results
+3. **Emotional Response System**: 8 different emotions mapped to personalized responses based on user's personality type
+4. **Responsive Design**: Mobile-friendly interface with consistent styling
+5. **Real-time Feedback**: Toast notifications and loading states for better user experience
 
 ### External Dependencies
 - **UI Components**: Radix UI for accessible component primitives

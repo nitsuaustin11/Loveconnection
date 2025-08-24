@@ -1,0 +1,240 @@
+import { useState } from 'react';
+import { useQuery, useMutation } from '@tanstack/react-query';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { useAuth } from '@/contexts/AuthContext';
+import { useToast } from '@/hooks/use-toast';
+import { apiRequest } from '@/lib/queryClient';
+import { needDescriptions } from '@/types/test';
+import { Heart, AlertCircle } from 'lucide-react';
+
+interface EmotionalResponseData {
+  emotions: Array<{
+    feeling: string;
+    desired: string;
+  }>;
+  maps: Record<string, {
+    primary: string;
+    secondary: string;
+    entries: Array<{
+      feeling: string;
+      desired: string;
+      message: string;
+    }>;
+  }>;
+}
+
+interface EmotionResponse {
+  feeling: string;
+  desired: string;
+  message: string;
+}
+
+export default function EmotionalResponsePage() {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [selectedEmotion, setSelectedEmotion] = useState<string | null>(null);
+  const [currentResponse, setCurrentResponse] = useState<EmotionResponse | null>(null);
+
+  // Fetch emotional response data
+  const { data: emotionalData, isLoading } = useQuery<EmotionalResponseData>({
+    queryKey: ['/api/emotional-responses'],
+  });
+
+  // Get emotional response mutation
+  const getResponseMutation = useMutation({
+    mutationFn: async (emotion: string) => {
+      if (!user?.personalityType) {
+        throw new Error('Personality type not found');
+      }
+      const response = await apiRequest('POST', '/api/emotional-responses/get-response', {
+        personalityType: user.personalityType,
+        emotion
+      });
+      return response.json();
+    },
+    onSuccess: (response: EmotionResponse) => {
+      setCurrentResponse(response);
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to get emotional response. Please try again.",
+        variant: "destructive"
+      });
+    }
+  });
+
+  const handleEmotionSelect = (emotion: string) => {
+    setSelectedEmotion(emotion);
+    getResponseMutation.mutate(emotion);
+  };
+
+  const formatMessage = (message: string) => {
+    return message.split('\n').map((line, index) => (
+      <p key={index} className="mb-2">{line.trim()}</p>
+    ));
+  };
+
+  // Show message if user hasn't completed personality test
+  if (!user?.personalityType) {
+    return (
+      <div className="bg-background min-h-screen">
+        <main className="max-w-4xl mx-auto px-4 py-8">
+          <Card className="text-center">
+            <CardContent className="pt-6">
+              <AlertCircle className="h-12 w-12 text-yellow-500 mx-auto mb-4" />
+              <h2 className="text-xl font-semibold text-gray-900 mb-2">
+                Complete Your Personality Test First
+              </h2>
+              <p className="text-secondary mb-4">
+                To use the emotional response system, you need to complete the personality test first 
+                so we can understand your primary human needs.
+              </p>
+              <Button 
+                onClick={() => window.location.href = '/'}
+                data-testid="button-take-test"
+              >
+                Take Personality Test
+              </Button>
+            </CardContent>
+          </Card>
+        </main>
+      </div>
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <div className="bg-background min-h-screen">
+        <main className="max-w-4xl mx-auto px-4 py-8">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+            <p className="text-secondary">Loading emotional responses...</p>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-background min-h-screen">
+      <main className="max-w-4xl mx-auto px-4 py-8">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <Heart className="h-12 w-12 text-red-500 mx-auto mb-4" />
+          <h1 className="text-3xl font-bold text-gray-900 mb-2" data-testid="page-title">
+            Emotional Response System
+          </h1>
+          <p className="text-lg text-secondary mb-4" data-testid="page-subtitle">
+            Get personalized emotional support based on your personality
+          </p>
+          
+          {/* User's Personality Type */}
+          <div className="flex items-center justify-center space-x-4 mb-6">
+            <div className="text-sm text-secondary">Your personality type:</div>
+            <Badge variant="outline" className="text-sm" data-testid="user-personality-type">
+              {user.primaryNeed} + {user.secondaryNeed}
+            </Badge>
+          </div>
+        </div>
+
+        {/* Emotion Selection */}
+        <Card className="mb-8" data-testid="emotion-selection-card">
+          <CardHeader>
+            <CardTitle className="text-center">How are you feeling right now?</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {emotionalData?.emotions.map((emotion) => (
+                <Button
+                  key={emotion.feeling}
+                  variant={selectedEmotion === emotion.feeling ? "default" : "outline"}
+                  onClick={() => handleEmotionSelect(emotion.feeling)}
+                  className="h-auto p-4 text-center"
+                  disabled={getResponseMutation.isPending}
+                  data-testid={`button-emotion-${emotion.feeling.toLowerCase().replace(/\s+/g, '-').replace('/', '-')}`}
+                >
+                  <div>
+                    <div className="font-medium text-sm mb-1">{emotion.feeling}</div>
+                    <div className="text-xs text-muted-foreground">
+                      Seeking: {emotion.desired}
+                    </div>
+                  </div>
+                </Button>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Loading State */}
+        {getResponseMutation.isPending && (
+          <Card data-testid="loading-response">
+            <CardContent className="pt-6">
+              <div className="text-center">
+                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary mx-auto mb-4"></div>
+                <p className="text-secondary">Getting your personalized response...</p>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Emotional Response */}
+        {currentResponse && !getResponseMutation.isPending && (
+          <Card className="fade-in" data-testid="emotion-response-card">
+            <CardHeader>
+              <CardTitle className="flex items-center space-x-2">
+                <Heart className="h-5 w-5 text-red-500" />
+                <span>Your Personalized Response</span>
+              </CardTitle>
+              <div className="flex items-center space-x-2 text-sm text-secondary">
+                <span>Feeling: <strong>{currentResponse.feeling}</strong></span>
+                <span>•</span>
+                <span>Seeking: <strong>{currentResponse.desired}</strong></span>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                <div className="text-gray-800 leading-relaxed" data-testid="response-message">
+                  {formatMessage(currentResponse.message)}
+                </div>
+              </div>
+              
+              {/* Tips based on personality */}
+              <div className="mt-6 grid md:grid-cols-2 gap-4">
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <h4 className="font-medium text-gray-900 mb-2">
+                    Your Primary Need: {user.primaryNeed}
+                  </h4>
+                  <p className="text-sm text-gray-600">
+                    {needDescriptions[user.primaryNeed!]?.description}
+                  </p>
+                </div>
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <h4 className="font-medium text-gray-900 mb-2">
+                    Your Secondary Need: {user.secondaryNeed}
+                  </h4>
+                  <p className="text-sm text-gray-600">
+                    {needDescriptions[user.secondaryNeed!]?.description}
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Empty State */}
+        {!currentResponse && !getResponseMutation.isPending && selectedEmotion && (
+          <Card data-testid="empty-response">
+            <CardContent className="pt-6">
+              <div className="text-center text-secondary">
+                <p>Select an emotion above to get your personalized response.</p>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </main>
+    </div>
+  );
+}

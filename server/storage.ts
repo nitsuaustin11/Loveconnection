@@ -5,6 +5,7 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  updateUser(id: string, updates: Partial<User>): Promise<User | undefined>;
   createTestSession(session: InsertTestSession): Promise<TestSession>;
   getTestSession(id: string): Promise<TestSession | undefined>;
   updateTestSession(id: string, updates: UpdateTestSession): Promise<TestSession | undefined>;
@@ -32,15 +33,42 @@ export class MemStorage implements IStorage {
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
+    const user: User = { 
+      ...insertUser, 
+      id,
+      primaryNeed: null,
+      secondaryNeed: null,
+      personalityType: null,
+      completedTestAt: null,
+    };
     this.users.set(id, user);
     return user;
+  }
+
+  async updateUser(id: string, updates: Partial<User>): Promise<User | undefined> {
+    const existing = this.users.get(id);
+    if (!existing) {
+      return undefined;
+    }
+
+    const updated: User = {
+      ...existing,
+      ...updates,
+    };
+    
+    this.users.set(id, updated);
+    return updated;
   }
 
   async createTestSession(insertSession: InsertTestSession): Promise<TestSession> {
     const id = randomUUID();
     const now = new Date();
     const session: TestSession = {
+      responses: [] as number[],
+      scores: {} as Record<string, number>,
+      currentQuestionIndex: 0,
+      completed: 0,
+      userId: null,
       ...insertSession,
       id,
       createdAt: now,

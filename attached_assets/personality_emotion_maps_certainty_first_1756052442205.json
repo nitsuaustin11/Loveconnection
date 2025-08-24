@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2025-08-23T18:55:37.317290Z",
+  "emotions": [
+    {
+      "feeling": "Fear",
+      "desired": "Safety / Security"
+    },
+    {
+      "feeling": "Anger",
+      "desired": "Calm / Peace"
+    },
+    {
+      "feeling": "Sadness / Grief",
+      "desired": "Joy / Hope"
+    },
+    {
+      "feeling": "Shame",
+      "desired": "Acceptance / Understood"
+    },
+    {
+      "feeling": "Guilt",
+      "desired": "Forgiveness / Freedom"
+    },
+    {
+      "feeling": "Frustration",
+      "desired": "Clarity / Progress"
+    },
+    {
+      "feeling": "Loneliness",
+      "desired": "Connection / Loved"
+    },
+    {
+      "feeling": "Hopelessness",
+      "desired": "Confidence / Empowerment"
+    }
+  ],
+  "maps": {
+    "CV": {
+      "primary": "Certainty",
+      "secondary": "Variety",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I feel fear when my stability feels shaken, and my certainty side panics. \n          At the same time, my variety side worries I’ll lose the excitement that keeps life alive. \n          What I need is safety — reassurance that I’m secure with you, while also knowing there’s space for healthy variety to keep things fresh."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I feel anger when things feel unpredictable, chaotic, or beyond my control. \n          My certainty side feels unsafe, and my variety side feels trapped by tension. \n          What I need is calm and peace — for you to ground me with reassurance and remind me that things are okay, so I can relax and trust both stability and freedom again."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I feel sadness when I lose faith in the stability of our relationship or in life itself. \n          My certainty side grieves when things feel unstable, and my variety side mourns when life feels dull or lifeless. \n          What I need is joy and hope — joy in simple reassurances of safety and hope that new, uplifting experiences are ahead of us."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame when I believe I’ve failed to create stability for myself or for us. \n          My certainty side feels unworthy of security, and my variety side fears that my need for change makes me unreliable. \n          What I need is acceptance and to feel understood — to know you love me as I am, even when I stumble between craving safety and excitement."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I think I’ve disrupted the sense of security between us or when my search for variety has caused instability. \n          My certainty side hates breaking trust, and my variety side regrets creating chaos. \n          What I need is forgiveness — the freedom to move forward, knowing our foundation is still intact and I am still loved."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I feel frustration when I don’t see stability and when variety feels blocked. \n          My certainty side craves order, and my variety side craves movement. \n          What I need is clarity and progress — a clear plan that shows stability is being restored, while also allowing room for change to bring energy back."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel loneliness when I don’t feel securely connected to you, or when life becomes repetitive without meaningful experiences together. \n          My certainty side aches for reassurance, and my variety side aches for excitement. \n          What I need is connection — steady love paired with moments that make me feel alive and close to you."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when I can’t see stability in the future, or when life feels like it will never change for the better. \n          My certainty side despairs without security, and my variety side despairs without possibility. \n          What I need is confidence and empowerment — confidence that I’m safe with you, and empowerment that there’s still so much life ahead for us to create and enjoy."
+        }
+      ]
+    },
+    "CS": {
+      "primary": "Certainty",
+      "secondary": "Significance",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I feel fear when stability feels out of reach and I also doubt my importance in your eyes. \n          My certainty side panics without security, and my significance side fears being overlooked. \n          What I need is safety — to feel that I’m secure with you and that I’m important and valued in this relationship."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I feel anger when life feels chaotic and I also feel disrespected. \n          My certainty side is unsettled, and my significance side rages when I feel dismissed. \n          What I need is calm and peace — peace that comes from you reassuring me I’m safe, and calm that comes from knowing my place and value are recognized."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I feel sadness when I can’t count on stability and I feel like I don’t matter. \n          My certainty side mourns instability, and my significance side aches without recognition. \n          What I need is joy and hope — joy in small reassurances of love and security, and hope that my place in your life is strong and meaningful."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame when I think I’ve failed to be dependable or worthy of respect. \n          My certainty side feels insecure, and my significance side fears I’ve lost value in your eyes. \n          What I need is acceptance and to feel understood — to know you see me as enough, even when I’m not perfect."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I’ve broken stability or let you down in ways that hurt your trust in me. \n          My certainty side regrets creating insecurity, and my significance side hates disappointing you. \n          What I need is forgiveness — the freedom to start fresh and rebuild both security and respect between us."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I feel frustration when life feels unpredictable and when my efforts to matter aren’t recognized. \n          My certainty side craves order, and my significance side craves acknowledgment. \n          What I need is clarity and progress — clarity that shows I’m safe in your love, and progress that proves my presence and contributions are valued."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel loneliness when I don’t feel secure in us and when I don’t feel significant to you. \n          My certainty side needs stability, and my significance side needs to be seen. \n          What I need is connection — to feel your love and steady reassurance that I matter deeply in your world."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when I can’t see stability ahead and when I feel like I’ll never be valued enough. \n          My certainty side despairs without safety, and my significance side despairs without importance. \n          What I need is confidence and empowerment — confidence that our foundation is strong, and empowerment to know that my role in your life is meaningful and irreplaceable."
+        }
+      ]
+    },
+    "CL": {
+      "primary": "Certainty",
+      "secondary": "Love/Connection",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I feel fear when I sense instability and worry about losing your love. \n          My certainty side panics when I don’t feel safe, and my love side aches when I fear disconnection. \n          What I need is safety — reassurance that I am loved, that our bond is secure, and that I don’t have to fear losing you."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I feel anger when uncertainty makes me question our connection. \n          My certainty side craves stability, and my love side longs for closeness. \n          What I need is calm and peace — to know that even when things are shaky, your love for me is steady and unchanging."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I feel sadness when our connection feels uncertain or when love feels distant. \n          My certainty side feels unsteady, and my love side mourns the loss of closeness. \n          What I need is joy and hope — joy in feeling your love right now, and hope that our bond is strong enough to last."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame when I believe I’m not worthy of love or when I fail to bring stability to us. \n          My certainty side doubts my reliability, and my love side fears rejection. \n          What I need is acceptance and to feel understood — to know that you love me as I am, even when I’m struggling."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I think I’ve damaged our sense of security or hurt our connection. \n          My certainty side hates creating instability, and my love side hates causing distance. \n          What I need is forgiveness — the freedom to move forward, trusting that our love is stronger than my mistakes."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I feel frustration when our relationship feels uncertain or when closeness feels stalled. \n          My certainty side craves security, and my love side craves intimacy. \n          What I need is clarity and progress — clarity about where we stand and steps forward that bring us closer again."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel loneliness when I don’t feel safe in your love, when stability is missing, or when closeness feels far away. \n          My certainty side aches for reassurance, and my love side aches for intimacy. \n          What I need is connection — consistent love that grounds me and reminds me I’m cherished."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when I can’t see stability or closeness ahead of us. \n          My certainty side despairs without security, and my love side despairs without intimacy. \n          What I need is confidence and empowerment — confidence that our love is steady, and empowerment to believe we can always find our way back to connection."
+        }
+      ]
+    },
+    "CG": {
+      "primary": "Certainty",
+      "secondary": "Growth",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I feel fear when the ground feels unstable and I don’t know if I can keep growing. \n          My certainty side needs stability, and my growth side fears stagnation. \n          What I need is safety — reassurance that I’m secure right now, so I can keep learning and becoming more."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I feel anger when life feels chaotic and my progress feels blocked. \n          My certainty side wants order, and my growth side craves movement. \n          What I need is calm and peace — calm from knowing I’m safe, and peace from knowing I can keep growing with your support."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I feel sadness when I lose stability and also feel stuck in my growth. \n          My certainty side grieves when things fall apart, and my growth side grieves when I can’t evolve. \n          What I need is joy and hope — joy in what we already have together, and hope that I can keep moving forward."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame when I can’t keep things stable or when I fail to grow. \n          My certainty side feels unreliable, and my growth side feels unworthy. \n          What I need is acceptance and to be understood — to know that even in my struggles, I am still loved and valued."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I let instability harm us or when I waste opportunities to grow. \n          My certainty side hates creating insecurity, and my growth side hates failing. \n          What I need is forgiveness — freedom to let go of regret so I can keep building stability and becoming better."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I feel frustration when I can’t find stability or growth. \n          My certainty side craves predictability, and my growth side craves evolution. \n          What I need is clarity and progress — clarity about how to restore stability, and progress that proves growth is still happening."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel loneliness when I feel unsafe and when my growth feels unseen. \n          My certainty side wants grounding, and my growth side wants to share progress with you. \n          What I need is connection — love that makes me feel secure and encouragement that reminds me I’m evolving with you."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when the future feels unstable and I can’t see myself growing. \n          My certainty side despairs without safety, and my growth side despairs without movement. \n          What I need is confidence and empowerment — confidence that I’m secure with you, and empowerment to believe that growth is always possible."
+        }
+      ]
+    },
+    "CCo": {
+      "primary": "Certainty",
+      "secondary": "Contribution",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I feel fear when I think I can’t create stability for us, or when my giving feels blocked. \n          My certainty side panics without security, and my contribution side fears being useless. \n          What I need is safety — reassurance that our foundation is steady and that what I give still matters."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I feel anger when life feels out of control and my efforts to give don’t make a difference. \n          My certainty side craves order, and my contribution side aches to matter. \n          What I need is calm and peace — peace that comes from your reassurance that we’re safe, and calm from knowing my giving is meaningful to you."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I feel sadness when instability threatens our foundation and when my contributions feel unseen. \n          My certainty side mourns when life is shaky, and my contribution side grieves when my giving feels unvalued. \n          What I need is joy and hope — joy in your acknowledgment of what I do, and hope that my giving helps keep us strong."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame when I believe I’ve failed to provide stability or failed to give enough. \n          My certainty side feels unreliable, and my contribution side feels inadequate. \n          What I need is acceptance and to feel understood — to know that my worth isn’t defined by perfection or performance, but by who I am to you."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I believe I’ve damaged our stability or fallen short in giving. \n          My certainty side regrets the insecurity, and my contribution side hates letting you down. \n          What I need is forgiveness — freedom to repair, restore, and give again without being chained to my mistakes."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I feel frustration when life feels chaotic and my efforts to give don’t seem to matter. \n          My certainty side craves order, and my contribution side craves purpose. \n          What I need is clarity and progress — a clear way to create stability and give in a way that truly helps."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel loneliness when I don’t feel secure in us and when my giving isn’t acknowledged. \n          My certainty side longs for reassurance, and my contribution side longs to be valued. \n          What I need is connection — love that makes me feel safe and appreciation that my giving is making a difference."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when I can’t see stability ahead and when my giving feels pointless. \n          My certainty side despairs without security, and my contribution side despairs without purpose. \n          What I need is confidence and empowerment — confidence that our foundation is steady, and empowerment that my giving matters and is making a difference."
+        }
+      ]
+    }
+  }
+}

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/contexts/AuthContext";
 import WelcomeScreen from "@/components/WelcomeScreen";
 import TestScreen from "@/components/TestScreen";
 import ResultsScreen from "@/components/ResultsScreen";
@@ -11,6 +12,7 @@ type Screen = "welcome" | "test" | "results";
 
 export default function PersonalityTest() {
   const { toast } = useToast();
+  const { user, updateUser } = useAuth();
   const [screen, setScreen] = useState<Screen>("welcome");
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [responses, setResponses] = useState<number[]>([]);
@@ -26,6 +28,18 @@ export default function PersonalityTest() {
   const [selectedResponse, setSelectedResponse] = useState<number | null>(null);
   const [testResults, setTestResults] = useState<TestResult | null>(null);
 
+  const generatePersonalityType = (primary: string, secondary: string) => {
+    const codes: Record<string, string> = {
+      "Certainty": "C",
+      "Variety": "V", 
+      "Significance": "S",
+      "Love/Connection": "L",
+      "Growth": "G",
+      "Contribution": "Co"
+    };
+    return (codes[primary] || primary.charAt(0)) + (codes[secondary] || secondary.charAt(0));
+  };
+
   // Fetch questions
   const { data: questions, isLoading: questionsLoading, error: questionsError } = useQuery<Question[]>({
     queryKey: ["/api/questions"],
@@ -36,6 +50,7 @@ export default function PersonalityTest() {
   const createSessionMutation = useMutation({
     mutationFn: async () => {
       const response = await apiRequest("POST", "/api/test-sessions", {
+        userId: user?.id,
         responses: [],
         scores,
         currentQuestionIndex: 0,
@@ -82,6 +97,17 @@ export default function PersonalityTest() {
     onSuccess: (results: TestResult) => {
       setTestResults(results);
       setScreen("results");
+      
+      // Update user context with new personality data
+      if (user) {
+        updateUser({
+          primaryNeed: results.primary.name,
+          secondaryNeed: results.secondary.name,
+          // Generate personality type code
+          personalityType: generatePersonalityType(results.primary.name, results.secondary.name),
+          completedTestAt: new Date().toISOString()
+        });
+      }
     },
     onError: () => {
       toast({
@@ -231,18 +257,6 @@ export default function PersonalityTest() {
 
   return (
     <div className="bg-background min-h-screen">
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-4xl mx-auto px-4 py-6">
-          <h1 className="text-2xl font-semibold text-gray-900" data-testid="app-title">
-            Human Needs Personality Test
-          </h1>
-          <p className="text-secondary mt-1" data-testid="app-subtitle">
-            Discover your top two driving human needs
-          </p>
-        </div>
-      </header>
-
       {/* Main Content Container */}
       <main className="max-w-4xl mx-auto px-4 py-8">
         {screen === "welcome" && (

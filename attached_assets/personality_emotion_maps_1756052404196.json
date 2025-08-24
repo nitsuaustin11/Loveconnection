@@ -1,0 +1,1420 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2025-08-23T18:42:21.002404Z",
+  "emotions": [
+    {
+      "feeling": "Fear",
+      "desired": "Safety / Security"
+    },
+    {
+      "feeling": "Anger",
+      "desired": "Calm / Peace"
+    },
+    {
+      "feeling": "Sadness / Grief",
+      "desired": "Joy / Hope"
+    },
+    {
+      "feeling": "Shame",
+      "desired": "Acceptance / Understood"
+    },
+    {
+      "feeling": "Guilt",
+      "desired": "Forgiveness / Freedom"
+    },
+    {
+      "feeling": "Frustration",
+      "desired": "Clarity / Progress"
+    },
+    {
+      "feeling": "Loneliness",
+      "desired": "Connection / Loved"
+    },
+    {
+      "feeling": "Hopelessness",
+      "desired": "Confidence / Empowerment"
+    }
+  ],
+  "maps": {
+    "CV": {
+      "primary": "Certainty",
+      "secondary": "Variety",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I’m feeling fear right now. My certainty need makes me crave stability, and when it’s shaken I get scared. \nWhat I need from you is reassurance and safety—help me feel secure again, so I can relax and re‑open to healthy variety."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry because things feel out of my control. Certainty is vital to me and losing it stirs me up. \nWhat I need is calm—ground me, slow things down with me, and remind me we’re okay so I can let the anger go."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad because I feel uncertain about what’s ahead. I need joy and hope—a reminder of what’s steady between us,\nplus something small and new to look forward to together."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame and start doubting my worth, which shakes my stability. I need to feel accepted and understood by you—\nto know I’m still loved and valued even when I stumble."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilty like I’ve broken our sense of security. I need forgiveness so I can feel free again and repair our stability without carrying regret."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when things feel stuck—my certainty is threatened and my variety is starved. \nI need clarity and a doable next step so I can see progress and regain balance."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely. I need consistent closeness (certainty) and shared moments (variety). \nPlease offer steady affection and let’s plan a small fresh experience to reconnect."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when the future looks shaky. I need confidence and empowerment—\nencouragement for small wins that restore stability, then a gentle new challenge to prove change is possible."
+        }
+      ]
+    },
+    "CS": {
+      "primary": "Certainty",
+      "secondary": "Significance",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I’m scared because my stability feels shaken and I worry I don’t matter. \nI need security plus reassurance that I’m safe and important to you."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when I lose control—certainty breaks, and I also want to feel respected. \nI need peace: help me calm down and let me know I’m valued, not dismissed."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I feel sad when I lose faith in stability and then feel less significant. \nI need joy and hope—a steady anchor and a reminder that my role here matters."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame when I don’t live up to being dependable. I need acceptance and understanding—\nto know I don’t lose worth in your eyes when I fall short."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilty that I let you down, hurting stability and respect. I need forgiveness so I can feel free and rebuild trust."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when we’re stuck—my certainty wants predictability and my significance wants recognition. \nI need clarity and visible progress so my effort feels meaningful."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when certainty slips and I don’t feel important to you. \nI need steady connection and acknowledgment that I truly matter in your life."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless without stability or purpose. I need confidence and empowerment—\nhelp me regain control and remind me I’m capable and important to our future."
+        }
+      ]
+    },
+    "CL": {
+      "primary": "Certainty",
+      "secondary": "Love/Connection",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I’m afraid because my certainty feels shaken, and I fear losing our connection too. \nI need security from you and closeness that reminds me we’re solid."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when I feel out of control—it threatens the connection I need. \nI need calm and peace: reassurance that you’re with me and we’re okay."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I feel sad when I’m uncertain about us. I need joy and hope—comfort in our bond and a reminder that love is alive between us."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame and fear I’m not worthy of love. I need acceptance and to be understood—\nto know you see my heart and still choose me."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilty if I hurt our stability or connection. I need forgiveness so I can feel free again and trust our love is unshaken."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when things feel uncertain between us. I need clarity about where we stand and steps that bring us closer."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when certainty is weak and our bond feels distant. I need steady affection and closeness that brings me back to you."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when I don’t see stability or love ahead. I need confidence in us and empowerment from knowing our bond is strong."
+        }
+      ]
+    },
+    "CG": {
+      "primary": "Certainty",
+      "secondary": "Growth",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I feel fear when I lose stability. I need reassurance that I’m safe—and encouragement that I can still keep learning and moving forward."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I feel anger when I lose control—certainty wants order, growth wants progress. \nI need calm space to breathe and then a reminder I can grow from here."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I feel sad when the future seems uncertain and my growth feels stalled. \nI need joy and hope—comfort in what’s steady and inspiration that I have room to move forward."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame when I fail—certainty wants dependability and growth wants progress. \nI need acceptance and encouragement that mistakes still help me grow."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I break stability or fall short in growth. I need forgiveness so I can move forward without dragging the past."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when I’m stuck—certainty wants order, growth wants progress. \nI need clarity and small wins that prove I’m moving."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I lose stability and growth. I need to feel loved and supported as I keep becoming better."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when I don’t see a stable future or personal growth. I need confidence that I’m safe now and empowerment to grow step by step."
+        }
+      ]
+    },
+    "CCo": {
+      "primary": "Certainty",
+      "secondary": "Contribution",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I feel fear when stability is gone. I need reassurance that I’m secure—and that I can still help others from a safe place."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I feel anger when I can’t control things—certainty wants order, contribution wants to serve. \nI need calm and peace to know we’re steady and I still have space to give."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I feel sadness when I’m uncertain and doubt my ability to give. I need joy and hope—\nthe comfort of stability and a reminder I still make a difference."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame when I think I’ve failed you or others. I need acceptance—remind me my worth isn’t only what I give."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I hurt our stability or fail in giving. I need forgiveness so I can contribute from a good place again."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when I’m stuck—certainty needs order, contribution needs impact. \nI need clarity on the next step where I can create stability and serve meaningfully."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I lose stability and the chance to give. I need connection—to feel your love and know my presence matters."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless without stability or purpose. I need confidence that I’m safe and empowerment that my giving still matters."
+        }
+      ]
+    },
+    "VC": {
+      "primary": "Variety",
+      "secondary": "Certainty",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I feel fear when I sense my freedom or possibilities shrinking. My variety need feels threatened, then my certainty need panics about safety. \nI need reassurance that I’m safe and that life isn’t closing in on me—we can explore and adapt together."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry because I feel boxed in. My variety need hates being controlled; my certainty need then feels unsafe. \nI need calm that restores my sense of freedom—space to breathe without feeling confined."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad because life feels empty of excitement. I need joy and hope—playful moments and something new ahead, even inside a steady plan."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame that my craving for change makes me seem unreliable. I need acceptance—\nto know my desire for newness doesn’t mean I don’t value what’s steady with you."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when chasing variety disrupts the stability you need. I need forgiveness so I can explore again without fearing I’ll lose your trust."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated being stuck between craving change and needing stability. \nI need clarity and safe experiments—small steps that feel adventurous yet grounded."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when we lack shared experiences. I need steady love plus something new to share so I feel both secure and alive with you."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when the future looks either too predictable or too unstable. \nI need confidence and empowerment—faith that I can handle change with a stable base beneath me."
+        }
+      ]
+    },
+    "VS": {
+      "primary": "Variety",
+      "secondary": "Significance",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I feel fear that change will make me invisible or overlooked. I need safety—\nreassurance that I still matter to you even as things shift."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when I feel trapped and disrespected. I need calm and peace through validation and space—\nsee me, then help me breathe so I can settle."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when life is dull and I doubt I matter. I need joy and hope—shared exploration and reminders that my presence makes a difference."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame if my excitement looks irresponsible. I need acceptance—\nunderstand that my desire for adventure doesn’t erase my need to be respected."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when the chase for newness neglects stability or you. I need forgiveness so I can explore again knowing you still value me."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated stuck in routine without recognition. I need clarity and progress—\na path where I can move forward, try something new, and have my effort seen."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when repetition replaces shared experiences and I feel invisible to you. \nI need connection—loving attention and something exciting to bond us."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless at a future of monotony or disrespect. I need confidence and empowerment—belief that life will be exciting again and that I’m respected."
+        }
+      ]
+    },
+    "VL": {
+      "primary": "Variety",
+      "secondary": "Love/Connection",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I feel fear that life is closing in or our bond is fading. I need safety—\nreassurance that our love is steady while we try new things together."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I feel anger when I’m caged or distant from you. I need calm through closeness—meet me with love and openness so I can soften."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I feel sadness when our spark feels gone. I need joy and hope—playful moments with you and a reminder that our love still has sparks."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame if my need for excitement or closeness seems “too much.” I need acceptance—\nplease see that both come from loving deeply, not rejecting what we have."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt if my hunger for variety makes you feel not enough, or my closeness feels heavy. \nI need forgiveness so I can love and explore with you without shame."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when life is stuck and we lack direction. I need clarity and progress—\na small plan and a shared new experience so I feel movement and togetherness."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when life is repetitive and our bond feels far away. I need connection—time with you that’s fresh and alive so I feel loved."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when love seems to fade and sameness takes over. I need confidence and empowerment—\nfaith there’s more to discover with you and strength to help us rekindle it."
+        }
+      ]
+    },
+    "VG": {
+      "primary": "Variety",
+      "secondary": "Growth",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I feel fear when I’m losing freedom to explore and grow. I need safety—\nreassurance that there’s still space for me to evolve and try new paths."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when my need for change and progress is blocked. I need calm and peace—\nhelp me find a way forward that feels open and challenging again."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I feel sadness when life feels stale and my growth has paused. I need joy and hope—\nsmall sparks of new experience that help me grow again."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame if my need for change looks restless or ungrateful. I need acceptance—\nsee that my craving for newness and progress comes from passion, not rejection."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt if my drive to grow or explore neglects the present. I need forgiveness so I can learn and move forward without chains."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when life’s on repeat and I’m not learning. I need clarity and a new challenge or perspective to regain momentum."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I’m craving shared experiences and growth with you. I need connection—\nlet’s do something new together that deepens both our bond and our becoming."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless at a future that never changes. I need confidence and empowerment—\nbelief that I can evolve and encouragement to seek experiences that bring life back."
+        }
+      ]
+    },
+    "VCo": {
+      "primary": "Variety",
+      "secondary": "Contribution",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I feel fear when I can’t explore, give, or make a difference. I need safety—\nreassurance that I have freedom to contribute in ways that matter."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I feel anger when I’m restricted or unable to contribute meaningfully. I need calm and peace—\nmeet me with understanding and show me new, impactful ways to serve."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I feel sadness when life is stale and I’m not helping anyone. I need joy and hope—\nfresh ways to give and reminders that my presence brightens lives."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame if my need for novelty makes me seem unreliable, or if I haven’t given enough. \nI need acceptance—please see the good in me even when I stumble."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when chasing variety distracts me from giving consistently. I need forgiveness—\nfreedom to serve in new ways without being shackled by mistakes."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when I’m stuck in sameness, not exploring or giving. I need clarity and a new project or direction that excites and helps."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I’m not sharing new experiences with you or my giving isn’t reaching anyone. \nI need connection—love that shows my giving has value and bonds us."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless with endless repetition and no impact. I need confidence and empowerment—\nbelief that I can create change and serve in meaningful, energizing ways."
+        }
+      ]
+    },
+    "SC": {
+      "primary": "Significance",
+      "secondary": "Certainty",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear I don’t matter and my place isn’t secure. I need safety—clear reassurance I’m important to you and that my place is steady."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when I’m dismissed. I need calm and peace that come from being acknowledged and respected—then I can settle."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when I feel unneeded. I need joy and hope—evidence that I’m cherished and that we’re building something meaningful."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame when I fail to meet expectations. I need acceptance—remind me my worth isn’t only performance."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I let you down and fear losing my place. I need forgiveness so I can believe I’m still valuable and secure."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when there’s no progress or recognition. I need a clear path forward and to know my effort is seen."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when our closeness doesn’t include feeling important. I need connection that reassures I’m significant to you."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when my value seems lost. I need confidence and empowerment—encouragement that I matter and can create meaning."
+        }
+      ]
+    },
+    "SV": {
+      "primary": "Significance",
+      "secondary": "Variety",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear being overlooked in a life of rigid routines. I need safety—assurance I’m both seen and free with you."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when I’m disrespected or boxed in. I need acknowledgment and space; once I feel valued and free, I find peace."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when I’m unappreciated and life is predictable. I need joy and hope—recognition and new experiences we can share."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame thinking my desire to be seen and excited makes me shallow. I need acceptance—\nplease see both drives as my passion, not pride."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I chase recognition or novelty at the cost of stability. I need forgiveness so I can move forward valued and free."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated without movement, acknowledgment, or freshness. I need direction, growth, and some stimulating change."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I’m not important to you and we don’t share new experiences. I need loving connection that also feels alive."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when I’ll never be enough and life won’t change. I need confidence and empowerment—assurance of my worth and future adventures."
+        }
+      ]
+    },
+    "SL": {
+      "primary": "Significance",
+      "secondary": "Love/Connection",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear I don’t matter or our love won’t last. I need safety—proof I’m cherished and secure in your heart."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when I feel dismissed or unloved. I need calm that comes from validation and closeness; then the anger fades."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when I’m unseen and our closeness feels weak. I need joy and hope—loving moments and a future where I stay cherished."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame believing I’m not enough to deserve love and respect. I need acceptance—\nremind me I don’t have to earn my place with you."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I hurt you or our bond. I need forgiveness—freedom to release the past and know I’m still loved and valued."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when I’m not recognized and our relationship feels stuck. I need direction and signs our bond is growing."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I’m not important or loved in your world. I need connection that shows I’m both cherished and needed."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when I think I’ll never be loved fully or valued deeply. \nI need confidence and empowerment—assurance I’m enough and our love is strong."
+        }
+      ]
+    },
+    "SG": {
+      "primary": "Significance",
+      "secondary": "Growth",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear I’ll never be enough or grow. I need safety—reassurance I matter now and can still become more."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when my efforts aren’t noticed or I feel blocked. I need calm born of acknowledgment and faith in my capacity to grow."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when I feel like I’m failing and not progressing. I need joy and hope—being loved now and encouraged toward what’s ahead."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame when I’m not growing fast enough to feel worthy. I need acceptance—my value isn’t tied to perfection."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I let you down or waste potential. I need forgiveness so I can learn and move forward valued."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated without results or recognition. I need a clear path to grow and acknowledgment that what I’ve done matters."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I’m growing alone and unseen. I need connection—love that witnesses who I am and who I’m becoming."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when my growth will never be enough or valued. I need confidence and empowerment—my journey has meaning and I matter now."
+        }
+      ]
+    },
+    "SCo": {
+      "primary": "Significance",
+      "secondary": "Contribution",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear I don’t matter and my giving doesn’t make a difference. I need safety—\nreassurance that I’m valued and my support truly impacts you."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when my contributions are unnoticed. I need calm that comes from acknowledgment and respect for what I bring."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when who I am or what I do seems meaningless. I need joy and hope—your appreciation and proof my giving matters."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame when I think I’m not enough or haven’t given enough. I need acceptance—\nremind me my worth isn’t only in outcomes."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I fail to give as needed or break trust. I need forgiveness—freedom to keep showing up valued."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when I can’t see my impact. I need clarity about the value of my giving and next steps to increase it."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I give without feeling loved or respected. I need connection that recognizes both my love and my contribution."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when my value and efforts seem invisible. I need confidence and empowerment—\nassurance I’m important and make a difference."
+        }
+      ]
+    },
+    "LC": {
+      "primary": "Love/Connection",
+      "secondary": "Certainty",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear losing your love or our bond. I need safety—reminders your love is steady and our connection is secure."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when I feel unloved or insecure. I need calm and peace through reassurance that I matter to you."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when I feel disconnected or unsure of us. I need joy and hope—being loved now and believing our bond is strong tomorrow."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame that my need for closeness is “too much.” I need acceptance—\nmy need for love makes me human, not a burden."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I hurt you or shake our security. I need forgiveness so I can trust our love holds even my imperfections."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when I don’t know where we stand. I need clarity and steady actions that grow our closeness."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely even when you’re near if I don’t feel emotionally close. I need consistent, reassuring connection."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless fearing our love won’t last. I need confidence in our bond and empowerment from a steady place in your heart."
+        }
+      ]
+    },
+    "LV": {
+      "primary": "Love/Connection",
+      "secondary": "Variety",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear losing your love or living in a bond that feels lifeless. I need safety—\nreassurance your love lasts and space to keep our connection exciting."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when I feel unloved or when we feel stagnant. I need peace through reassuring love and playful energy."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when I feel disconnected or our spark feels dim. I need joy and hope—moments of deep reconnection and new memories to build."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame that I want both closeness and excitement. I need acceptance—\nplease embrace both; loving deeply and wanting passion can coexist."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt if my craving for closeness weighs on you or my desire for novelty feels like you’re not enough. \nI need forgiveness so I can love you and seek newness with you without shame."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when I don’t feel close and our love feels stuck in routine. I need clarity and shared adventures to keep us alive."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when we’re together but not connected. I need closeness that’s loving and lively so I feel cherished and excited to be with you."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless fearing love won’t last or will fade into emptiness. I need confidence our connection is strong and empowerment to create more together."
+        }
+      ]
+    },
+    "LS": {
+      "primary": "Love/Connection",
+      "secondary": "Significance",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear I’m not truly loved or important to you. I need safety—assurance I’m both cherished and meaningful in your life."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when I feel unloved and unappreciated. I need calm through validation that I’m cherished and that I matter."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when I feel distant or unimportant. I need joy and hope—loving moments and confidence that I’ll always matter to you."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame believing I’m unworthy of love or respect. I need acceptance—\nremind me I don’t have to earn my place with you."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I’m not the partner you deserve. I need forgiveness—freedom to release mistakes and know I’m still loved and valued."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when I don’t know where I stand or when we feel stagnant. I need clarity and signs that our bond and my role are secure and growing."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I’m neither loved deeply nor valued. I need connection that shows I’m cherished and needed."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless fearing I’ll never be loved fully or valued deeply. I need confidence and empowerment—\nassurance I’m enough and our love is strong."
+        }
+      ]
+    },
+    "LG": {
+      "primary": "Love/Connection",
+      "secondary": "Growth",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear losing your love or that our relationship won’t grow stronger. I need safety—steady love and encouragement that we’re growing together."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when I feel unloved or we’re stagnant. I need calm through reassurance I’m loved and that we can improve together."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when I feel disconnected or we aren’t growing. I need joy and hope—love now and a future of deepening together."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame for being “too needy” or “not growing fast enough.” I need acceptance—\nlove me as I am and see my effort to grow."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I hurt our bond or fail to be who you need. I need forgiveness—freedom to move forward and grow with you."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when I don’t know where we stand or how to improve. I need clarity about us and steps that show love and growth are alive."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I’m growing alone or our closeness is missing. I need present, steady love and encouragement to walk the path together."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless fearing love won’t last or won’t deepen. I need confidence our love is strong and empowerment that we can grow side by side."
+        }
+      ]
+    },
+    "LCo": {
+      "primary": "Love/Connection",
+      "secondary": "Contribution",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear I’m not loved enough or that the love I give doesn’t matter. I need safety—\nassurance your love is steady and that my care truly makes a difference."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when I feel unloved or unappreciated. I need calm and peace that come from your love and acknowledgment."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when my love and giving don’t seem to connect us. I need joy and hope—\nmoments you show me I’m loved and that my giving strengthens our bond."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame thinking my love isn’t enough or I’m not doing enough. I need acceptance—\nplease see the heart behind my giving and remind me I’m enough."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I let you down or miss what you needed. I need forgiveness—freedom to love you openly without guilt."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when I don’t know if my giving helps or if we’re growing closer. I need clarity and progress showing our bond is deepening."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I give but don’t feel loved back. I need connection—love for who I am and appreciation for how I love you."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless believing my giving won’t matter or love won’t deepen. I need confidence I’m loved and empowerment that my giving strengthens us."
+        }
+      ]
+    },
+    "GC": {
+      "primary": "Growth",
+      "secondary": "Certainty",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear I can’t grow or don’t have a stable base. I need safety—\na strong foundation in your love so I can keep growing without fear."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when instability blocks my progress. I need calm and peace—steady reassurance and space to advance."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when growth feels out of reach. I need joy and hope—small wins now and belief my path forward is alive."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame for not improving fast enough. I need acceptance—remind me my worth isn’t just progress metrics."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I fall short or fail to create stability. I need forgiveness—freedom to move forward without the past weighing me down."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated without results or structure. I need clear next steps and proof my effort is building something solid."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I don’t grow with you. I need connection—steady love and a sense we’re evolving together."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when I believe I’ll never grow or life will stay unstable. I need confidence I can change and empowerment to build on solid ground."
+        }
+      ]
+    },
+    "GV": {
+      "primary": "Growth",
+      "secondary": "Variety",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear I’ll never grow and will be trapped in suffocating routines. I need safety—\nreassurance I can evolve while exploring new things."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when growth is blocked and life is repetitive. I need peace by seeing options to expand and explore."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when I’m not improving and days feel the same. I need joy and hope—new sparks and reminders there’s more ahead."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame for “not enough” progress and for craving variety. I need acceptance—\nmy restlessness is me seeking meaning, not rejecting you."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when growth pursuits or change upset stability. I need forgiveness so I can turn guilt into growth."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated without progress and with repetition. I need a vision to expand and challenges that feel alive."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I’m growing or adventuring alone. I need connection—partnership where we evolve and explore together."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless at a future of stagnation. I need confidence in my strength to become more and empowerment to pursue vibrant experiences."
+        }
+      ]
+    },
+    "GS": {
+      "primary": "Growth",
+      "secondary": "Significance",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear I won’t live up to my potential or be respected. I need safety—assurance I’m valuable now and believed in as I grow."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when growth is blocked or unrecognized. I need calm from acknowledgment and peace from encouragement."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when I’m not improving and don’t feel I matter. I need joy and hope—love now and a path to become more."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame for failing or not growing fast enough. I need acceptance—my worth isn’t perfection."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I let others down or neglect them chasing growth. I need forgiveness so I can keep becoming and still be valued."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated without results or recognition. I need clear direction to grow and acknowledgment of what I’ve done."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I’m growing alone and unseen. I need connection—love that sees my present and my potential."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when growth won’t be enough or valued. I need confidence and empowerment—my journey matters and I matter now."
+        }
+      ]
+    },
+    "GL": {
+      "primary": "Growth",
+      "secondary": "Love/Connection",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear I’ll never become who I want or I’ll have to grow alone. I need safety—support to become more without losing you."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when I’m blocked from growth or feel unloved while struggling. I need calm through your closeness and encouragement."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when I’m not improving or we aren’t connected in the process. I need joy and hope—your love now and a shared path forward."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame for not being “enough” yet. I need acceptance—see me as I am, not only who I’m trying to be."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when growth pursuits neglect our closeness. I need forgiveness so I can grow with you, not away from you."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated without progress or shared improvement. I need clarity about how we can build our relationship and proof we’re not stuck."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely growing alone or when intimacy is missing. I need steady love and encouragement to walk the path together."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless fearing I’ll never grow or our love won’t grow with me. I need confidence I’m capable and empowerment that you believe in me."
+        }
+      ]
+    },
+    "GCo": {
+      "primary": "Growth",
+      "secondary": "Contribution",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear I’m not growing and my efforts don’t help anyone. I need safety—assurance I’m evolving and my growth benefits us."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when I’m blocked from growth or my giving seems not to matter. I need calm through acknowledgment and peace from purposeful growth."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when I’m stagnant or not giving value. I need joy and hope—small progress and faith that my growth changes lives, including ours."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame for not growing enough or giving enough. I need acceptance—my worth is who I am becoming, not only what I do."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I let you down or waste chances to grow through giving. I need forgiveness to try again and give with a full heart."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when I don’t see impact or personal development. I need clarity on my impact and steps to grow through service."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I give without feeling loved or I grow alone. I need connection—love that values my growth and my giving."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when I’ll never become more or make a difference. I need confidence I can grow and empowerment that my efforts matter."
+        }
+      ]
+    },
+    "CoC": {
+      "primary": "Contribution",
+      "secondary": "Certainty",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear I can’t give or that my stability isn’t strong enough to support my giving. I need safety—\nreassurance my giving is needed and secure from a stable place in your life."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when my giving is dismissed or chaos stops me from helping. I need calm from acknowledgment and peace from stability."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when my contributions don’t seem to matter. I need joy and hope—knowing I already make a difference and can keep giving."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame when I think I’m failing you. I need acceptance—value me for who I am, not only what I do."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I fall short in giving or harm our stability. I need forgiveness—freedom to move forward and serve from love."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when I don’t know how to give or my efforts seem meaningless. I need clear, purposeful ways to help that truly matter."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I’m not needed or my giving feels invisible. I need connection—love for who I am and appreciation for what I give."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when I believe I’ll never make a difference. I need confidence my love and giving matter and empowerment to keep contributing."
+        }
+      ]
+    },
+    "CoV": {
+      "primary": "Contribution",
+      "secondary": "Variety",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear my giving doesn’t matter and life’s repetition will drain my impact. I need safety—assurance my giving counts and freedom to give in fresh ways."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when my efforts are dismissed or I’m stuck giving the same way. I need peace from acknowledgment and calm from dynamic outlets to serve."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when my giving feels invisible and routine. I need joy and hope—reminders my love already helps and new ways to make an impact."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame for “not enough” giving or needing novelty. I need acceptance—see my heart to help, even if I express it in varied ways."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when novelty distracts me from consistency. I need forgiveness—freedom to contribute anew without old shame."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when impact is unclear and routine dulls my effort. I need clarity on value and new, energizing avenues to serve."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when my giving doesn’t connect or my need for variety creates distance. I need connection—love that values my help and shares adventure."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when impact is nil and life is monotonous. I need confidence I make a difference and empowerment to give dynamically."
+        }
+      ]
+    },
+    "CoS": {
+      "primary": "Contribution",
+      "secondary": "Significance",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear my giving doesn’t matter and I won’t be valued for it. I need safety—reassurance my efforts count and I’m respected for them."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when my giving is taken for granted. I need calm that comes from acknowledgment and respect for the difference I make."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when my value feels unseen. I need joy and hope—hearing that what I give impacts you and always will matter."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame when I think I’m not doing enough or not good enough. I need acceptance—see that my desire to serve and to matter comes from love."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I fail to give as I should or lose your respect. I need forgiveness—freedom to start fresh valued and trusted."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when I can’t see the difference my efforts make or don’t feel respected. I need clarity on impact and progress that earns recognition."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I give but don’t feel loved or respected. I need connection that recognizes my love and my contribution."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when I’ll never be valued for what I give. I need confidence I’m already valuable and empowerment to keep serving from love."
+        }
+      ]
+    },
+    "CoL": {
+      "primary": "Contribution",
+      "secondary": "Love/Connection",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I fear my giving doesn’t matter or won’t bring us closer. I need safety—assurance my care strengthens our bond."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when my giving is unappreciated or distance remains. I need calm through acknowledgment and peace through your love returning to me."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when my love and giving don’t connect us. I need joy and hope—knowing my presence makes you feel loved and our bond grows through it."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame that I’m not doing enough or my love isn’t enough. I need acceptance—see my heart, not just outcomes, and remind me I’m enough."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I miss what you needed. I need forgiveness—freedom to try again and love you openly."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when I can’t tell if my giving helps or if we’re growing closer. I need clarity and progress that shows our bond deepening."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I give without feeling loved. I need connection—love for who I am and appreciation for how I love you."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when my giving won’t matter or love won’t deepen. I need confidence I’m loved and empowerment that my giving strengthens us."
+        }
+      ]
+    },
+    "CoG": {
+      "primary": "Contribution",
+      "secondary": "Growth",
+      "entries": [
+        {
+          "feeling": "Fear",
+          "desired": "Safety / Security",
+          "message": "I feel fear when I think what I give doesn’t matter, or that my growth has stalled. My contribution side panics at uselessness, and my growth side fears stagnation. What I need is safety — reassurance that I’m still making a difference, and that my giving is helping me become better too."
+        },
+        {
+          "feeling": "Anger",
+          "desired": "Calm / Peace",
+          "message": "I’m angry when my giving feels unappreciated or I can’t grow through it. I need calm via acknowledgment and peace via purposeful development."
+        },
+        {
+          "feeling": "Sadness / Grief",
+          "desired": "Joy / Hope",
+          "message": "I’m sad when my giving feels invisible or I’m not growing. I need joy and hope—\nknowing I touch lives and my efforts shape me into someone stronger."
+        },
+        {
+          "feeling": "Shame",
+          "desired": "Acceptance / Understood",
+          "message": "I feel shame for not giving or growing “enough.” I need acceptance—my worth is more than output; it’s also who I’m becoming."
+        },
+        {
+          "feeling": "Guilt",
+          "desired": "Forgiveness / Freedom",
+          "message": "I feel guilt when I let you down or waste growth opportunities. I need forgiveness—freedom to try again, grow, and give without the past holding me."
+        },
+        {
+          "feeling": "Frustration",
+          "desired": "Clarity / Progress",
+          "message": "I’m frustrated when impact and growth aren’t visible. I need clarity on the difference I make and steps to evolve through service."
+        },
+        {
+          "feeling": "Loneliness",
+          "desired": "Connection / Loved",
+          "message": "I feel lonely when I give without love or grow alone. I need connection—love that values both my giving and my growth."
+        },
+        {
+          "feeling": "Hopelessness",
+          "desired": "Confidence / Empowerment",
+          "message": "I feel hopeless when neither my giving nor my growth seems to matter. I need confidence I’m making a difference and empowerment that my journey continues."
+        }
+      ]
+    }
+  }
+}

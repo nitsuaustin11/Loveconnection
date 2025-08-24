@@ -7,10 +7,15 @@ export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
+  primaryNeed: text("primary_need"),
+  secondaryNeed: text("secondary_need"),
+  personalityType: text("personality_type"), // e.g., "CV", "CS", etc.
+  completedTestAt: timestamp("completed_test_at"),
 });
 
 export const testSessions = pgTable("test_sessions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id"), // Optional - for anonymous users
   responses: json("responses").$type<number[]>().notNull().default([]),
   scores: json("scores").$type<Record<string, number>>().notNull().default({}),
   currentQuestionIndex: integer("current_question_index").notNull().default(0),
@@ -65,3 +70,31 @@ export const testResultSchema = z.object({
 
 export type Question = z.infer<typeof questionSchema>;
 export type TestResult = z.infer<typeof testResultSchema>;
+
+// Emotional Response Schema
+export const emotionSchema = z.object({
+  feeling: z.string(),
+  desired: z.string(),
+});
+
+export const personalityEmotionMappingSchema = z.object({
+  feeling: z.string(),
+  desired: z.string(),
+  message: z.string(),
+});
+
+export const personalityTypeSchema = z.object({
+  primary: z.string(),
+  secondary: z.string(),
+  entries: z.array(personalityEmotionMappingSchema),
+});
+
+export const emotionalResponseSchema = z.object({
+  emotions: z.array(emotionSchema),
+  maps: z.record(z.string(), personalityTypeSchema),
+});
+
+export type Emotion = z.infer<typeof emotionSchema>;
+export type PersonalityEmotionMapping = z.infer<typeof personalityEmotionMappingSchema>;
+export type PersonalityType = z.infer<typeof personalityTypeSchema>;
+export type EmotionalResponse = z.infer<typeof emotionalResponseSchema>;

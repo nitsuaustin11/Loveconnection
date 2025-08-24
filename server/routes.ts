@@ -1,11 +1,91 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTestSessionSchema, updateTestSessionSchema, type Question, type TestResult } from "@shared/schema";
+import { insertTestSessionSchema, updateTestSessionSchema, insertUserSchema, type Question, type TestResult, type User } from "@shared/schema";
 import questionsData from "../attached_assets/human_needs_personality_test_unique_weights_1756051020264.json";
+import emotionalResponseData from "../attached_assets/personality_emotion_maps_certainty_first_1756052442205.json";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
+  // User Authentication Routes
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const { username, password } = req.body;
+      const user = await storage.getUserByUsername(username);
+      
+      if (!user || user.password !== password) {
+        return res.status(401).json({ message: "Invalid credentials" });
+      }
+      
+      res.json({ user: { ...user, password: undefined } });
+    } catch (error) {
+      res.status(500).json({ message: "Login failed" });
+    }
+  });
+
+  app.post("/api/auth/register", async (req, res) => {
+    try {
+      const userData = insertUserSchema.parse(req.body);
+      
+      // Check if user already exists
+      const existingUser = await storage.getUserByUsername(userData.username);
+      if (existingUser) {
+        return res.status(400).json({ message: "Username already exists" });
+      }
+      
+      const user = await storage.createUser(userData);
+      res.json({ user: { ...user, password: undefined } });
+    } catch (error) {
+      res.status(400).json({ message: "Registration failed" });
+    }
+  });
+
+  app.patch("/api/users/:id", async (req, res) => {
+    try {
+      const updates = req.body;
+      const user = await storage.updateUser(req.params.id, updates);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      res.json({ user: { ...user, password: undefined } });
+    } catch (error) {
+      res.status(400).json({ message: "Update failed" });
+    }
+  });
+
+  // Emotional Response Routes
+  app.get("/api/emotional-responses", async (req, res) => {
+    try {
+      res.json(emotionalResponseData);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to load emotional responses" });
+    }
+  });
+
+  app.post("/api/emotional-responses/get-response", async (req, res) => {
+    try {
+      const { personalityType, emotion } = req.body;
+      
+      if (!personalityType || !emotion) {
+        return res.status(400).json({ message: "Personality type and emotion are required" });
+      }
+
+      const mapping = emotionalResponseData.maps[personalityType];
+      if (!mapping) {
+        return res.status(404).json({ message: "Personality type not found" });
+      }
+
+      const response = mapping.entries.find(entry => entry.feeling === emotion);
+      if (!response) {
+        return res.status(404).json({ message: "Emotional response not found" });
+      }
+
+      res.json(response);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get emotional response" });
+    }
+  });
+
   // Get all questions
   app.get("/api/questions", async (req, res) => {
     try {
@@ -83,6 +163,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
         secondary: needsArray[1],
         all: needsArray
       };
+
+      // If session has a userId, update user profile with personality type
+      if (session.userId) {
+        const primary = needsArray[0].name;
+        const secondary = needsArray[1].name;
+        
+        // Create personality type code (e.g., "CV" for Certainty + Variety)
+        const getTypeCode = (need: string) => {
+          const codes: Record<string, string> = {
+            "Certainty": "C",
+            "Variety": "V", 
+            "Significance": "S",
+            "Love/Connection": "L",
+            "Growth": "G",
+            "Contribution": "Co"
+          };
+          return codes[need] || need.charAt(0);
+        };
+        
+        const personalityType = getTypeCode(primary) + getTypeCode(secondary);
+        
+        await storage.updateUser(session.userId, {
+          primaryNeed: primary,
+          secondaryNeed: secondary,
+          personalityType: personalityType,
+          completedTestAt: new Date()
+        });
+      }
 
       res.json(results);
     } catch (error) {
