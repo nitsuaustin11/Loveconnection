@@ -216,6 +216,14 @@ export default function EmotionalResponsePage() {
     });
   };
 
+  const handleEnterChatRoom = (chatRoomId: string) => {
+    toast({
+      title: "Entering Chat Room",
+      description: `Starting couple's dialogue: ${chatRoomId}`,
+    });
+    // Here you could redirect to a dedicated chat room page if needed
+  };
+
   const formatMessage = (message: string) => {
     return message.split('\n').map((line, index) => (
       <p key={index} className="mb-2">{line.trim()}</p>
@@ -322,6 +330,7 @@ export default function EmotionalResponsePage() {
               currentUserId={user.id}
               onViewBubble={handleViewBubble}
               onRequireEmotionCheck={handleRequireEmotionCheck}
+              onEnterChatRoom={handleEnterChatRoom}
             />
           </div>
         )}

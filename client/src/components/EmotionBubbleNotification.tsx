@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { useLocation } from 'wouter';
+import EmotionCheckInPopup from '@/components/EmotionCheckInPopup';
 import { Bell, Heart, MessageCircle, Clock, CheckCircle, Sparkles } from 'lucide-react';
 
 interface EmotionBubble {
@@ -31,17 +31,19 @@ interface EmotionBubbleNotificationProps {
   currentUserId: string;
   onViewBubble: (bubble: EmotionBubble) => void;
   onRequireEmotionCheck: (bubbleId: string) => void;
+  onEnterChatRoom: (chatRoomId: string) => void;
 }
 
 export default function EmotionBubbleNotification({
   bubbles,
   currentUserId,
   onViewBubble,
-  onRequireEmotionCheck
+  onRequireEmotionCheck,
+  onEnterChatRoom
 }: EmotionBubbleNotificationProps) {
   const [selectedBubble, setSelectedBubble] = useState<EmotionBubble | null>(null);
-  const [location, setLocation] = useLocation();
   const [bubbleAnimating, setBubbleAnimating] = useState<string | null>(null);
+  const [showCheckInPopup, setShowCheckInPopup] = useState<EmotionBubble | null>(null);
 
   const receivedBubbles = bubbles.filter(b => b.receiverId === currentUserId && b.status === 'pending');
   const sentBubbles = bubbles.filter(b => b.senderId === currentUserId);
@@ -54,14 +56,19 @@ export default function EmotionBubbleNotification({
     setTimeout(() => setBubbleAnimating(null), 500);
     
     if (!bubble.partnerEmotionCheck) {
-      // Redirect to emotional response page for check-in with bubble context
+      // Show check-in popup instead of redirecting
       setTimeout(() => {
-        setLocation(`/emotional-response?responding_to=${bubble.id}`);
+        setShowCheckInPopup(bubble);
       }, 600);
       onRequireEmotionCheck(bubble.id);
     } else {
       onViewBubble(bubble);
     }
+  };
+
+  const handleCheckInComplete = (chatRoomId: string) => {
+    setShowCheckInPopup(null);
+    onEnterChatRoom(chatRoomId);
   };
 
   const formatTime = (dateString: string) => {
@@ -212,6 +219,15 @@ export default function EmotionBubbleNotification({
             ))}
           </CardContent>
         </Card>
+      )}
+
+      {/* Check-In Popup */}
+      {showCheckInPopup && (
+        <EmotionCheckInPopup
+          bubble={showCheckInPopup}
+          onClose={() => setShowCheckInPopup(null)}
+          onComplete={handleCheckInComplete}
+        />
       )}
     </div>
   );
