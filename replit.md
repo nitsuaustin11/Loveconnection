@@ -1,0 +1,51 @@
+# Human Needs Personality Test Application
+
+## Overview
+
+This is a full-stack personality assessment application that helps users discover their core human needs based on Tony Robbins' Six Human Needs framework. The application presents users with a series of questions to assess their primary driving needs among Certainty, Variety, Significance, Love/Connection, Growth, and Contribution. Users progress through an interactive questionnaire and receive personalized results showing their top two needs with detailed insights.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React with TypeScript using Vite as the build tool
+- **Routing**: Wouter for client-side routing
+- **State Management**: React hooks with TanStack Query for server state management
+- **UI Framework**: shadcn/ui components built on Radix UI primitives
+- **Styling**: Tailwind CSS with custom CSS variables for theming
+- **Form Handling**: React Hook Form with Zod validation
+
+The frontend follows a component-based architecture with three main screens: WelcomeScreen, TestScreen, and ResultsScreen. State is managed through React hooks for local state and TanStack Query for API interactions.
+
+### Backend Architecture
+- **Framework**: Express.js with TypeScript
+- **API Design**: RESTful API with dedicated routes for questions and test sessions
+- **Data Validation**: Zod schemas for request/response validation
+- **Development Tools**: Vite middleware integration for hot module replacement
+- **Error Handling**: Centralized error middleware with structured error responses
+
+The backend uses a layered architecture with route handlers, storage abstraction, and shared schemas between frontend and backend.
+
+### Data Storage Solutions
+- **Database**: PostgreSQL configured through Drizzle ORM
+- **ORM**: Drizzle ORM with TypeScript support
+- **Development Storage**: In-memory storage implementation for development/testing
+- **Database Provider**: Neon Database (serverless PostgreSQL)
+- **Migrations**: Drizzle Kit for database schema management
+
+The storage layer uses an interface-based design allowing for easy switching between in-memory and database implementations.
+
+### Authentication and Authorization
+Currently uses a basic user system with username/password authentication stored in the database. The application creates test sessions that can be associated with users for progress tracking and result persistence.
+
+### External Dependencies
+- **UI Components**: Radix UI for accessible component primitives
+- **Icons**: Lucide React for consistent iconography  
+- **Date Handling**: date-fns for date manipulation
+- **HTTP Client**: Native fetch API with custom wrapper functions
+- **Development Tools**: Replit-specific plugins for development environment integration
+
+The application uses a comprehensive set of UI components from shadcn/ui which provides a complete design system built on top of Radix UI primitives, ensuring accessibility and consistent styling throughout the application.
