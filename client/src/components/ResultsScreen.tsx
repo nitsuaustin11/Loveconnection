@@ -7,9 +7,10 @@ interface ResultsScreenProps {
   results: TestResult;
   onRetakeTest: () => void;
   onShareResults: () => void;
+  showRetakeButton?: boolean;
 }
 
-export default function ResultsScreen({ results, onRetakeTest, onShareResults }: ResultsScreenProps) {
+export default function ResultsScreen({ results, onRetakeTest, onShareResults, showRetakeButton = false }: ResultsScreenProps) {
   const primaryNeed = results.primary;
   const secondaryNeed = results.secondary;
 
@@ -101,14 +102,16 @@ export default function ResultsScreen({ results, onRetakeTest, onShareResults }:
 
           {/* Actions */}
           <div className="text-center space-x-4" data-testid="result-actions">
-            <Button
-              variant="outline"
-              onClick={onRetakeTest}
-              className="bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-6 py-3 rounded-lg btn-transition focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
-              data-testid="button-retake"
-            >
-              Retake Assessment
-            </Button>
+            {showRetakeButton && (
+              <Button
+                variant="outline"
+                onClick={onRetakeTest}
+                className="bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-6 py-3 rounded-lg btn-transition focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
+                data-testid="button-retake"
+              >
+                Retake Assessment
+              </Button>
+            )}
             <Button
               onClick={onShareResults}
               className="bg-primary hover:bg-blue-600 text-white font-medium px-6 py-3 rounded-lg btn-transition focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"

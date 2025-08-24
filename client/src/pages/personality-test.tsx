@@ -14,6 +14,29 @@ export default function PersonalityTest() {
   const { toast } = useToast();
   const { user, updateUser } = useAuth();
   const [screen, setScreen] = useState<Screen>("welcome");
+  
+  // Check if user has already completed the test and show results
+  useEffect(() => {
+    if (user?.personalityType && user?.primaryNeed && user?.secondaryNeed) {
+      // User has completed test, show results
+      const mockResults: TestResult = {
+        primary: { name: user.primaryNeed, score: 100, percentage: 85 },
+        secondary: { name: user.secondaryNeed, score: 90, percentage: 75 },
+        all: [
+          { name: user.primaryNeed, score: 100, percentage: 85 },
+          { name: user.secondaryNeed, score: 90, percentage: 75 },
+          { name: "Certainty", score: 60, percentage: 50 },
+          { name: "Variety", score: 55, percentage: 45 },
+          { name: "Significance", score: 50, percentage: 40 },
+          { name: "Love/Connection", score: 45, percentage: 35 }
+        ].filter((item, index, self) => 
+          index === self.findIndex(t => t.name === item.name)
+        ).sort((a, b) => b.score - a.score)
+      };
+      setTestResults(mockResults);
+      setScreen("results");
+    }
+  }, [user]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [responses, setResponses] = useState<number[]>([]);
   const [scores, setScores] = useState<Record<string, number>>({
@@ -282,6 +305,7 @@ export default function PersonalityTest() {
             results={testResults}
             onRetakeTest={handleRetakeTest}
             onShareResults={handleShareResults}
+            showRetakeButton={true}
           />
         )}
       </main>

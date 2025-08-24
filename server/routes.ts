@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertTestSessionSchema, updateTestSessionSchema, insertUserSchema, type Question, type TestResult, type User } from "@shared/schema";
 import questionsData from "../attached_assets/human_needs_personality_test_unique_weights_1756051020264.json";
-import emotionalResponseData from "../attached_assets/personality_emotion_maps_certainty_first_1756052442205.json";
+import emotionalResponseData from "../attached_assets/240 emotional responses_1756058133631.json";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
@@ -56,7 +56,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Emotional Response Routes
   app.get("/api/emotional-responses", async (req, res) => {
     try {
-      res.json(emotionalResponseData);
+      // Transform the new data format to match expected structure
+      const emotions = [
+        { feeling: "Fear", desired: "Safety / Security" },
+        { feeling: "Anger", desired: "Calm / Peace" },
+        { feeling: "Sadness / Grief", desired: "Joy / Hope" },
+        { feeling: "Shame", desired: "Acceptance / Understood" },
+        { feeling: "Guilt", desired: "Forgiveness / Freedom" },
+        { feeling: "Frustration", desired: "Clarity / Progress" },
+        { feeling: "Loneliness", desired: "Connection / Loved" },
+        { feeling: "Hopelessness", desired: "Confidence / Empowerment" }
+      ];
+      
+      res.json({
+        emotions,
+        maps: emotionalResponseData
+      });
     } catch (error) {
       res.status(500).json({ message: "Failed to load emotional responses" });
     }
@@ -70,7 +85,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Personality type and emotion are required" });
       }
 
-      const mapping = emotionalResponseData.maps[personalityType];
+      const mapping = emotionalResponseData[personalityType];
       if (!mapping) {
         return res.status(404).json({ message: "Personality type not found" });
       }

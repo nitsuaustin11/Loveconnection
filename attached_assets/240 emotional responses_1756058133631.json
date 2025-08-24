@@ -1,0 +1,1383 @@
+
+{
+"VC": {
+    "primary": "Variety",
+    "secondary": "Certainty",
+    "entries": [
+    {
+        "feeling": "Fear",
+        "desired": "Safety / Security",
+        "message": "I feel fear when I sense my freedom or possibilities shrinking. My variety need feels threatened, then my certainty need panics about safety.\nWhat I need is reassurance that I’m safe and that life isn’t closing in on me — we can explore and adapt together."
+    },
+    {
+        "feeling": "Anger",
+        "desired": "Calm / Peace",
+        "message": "I’m angry because I feel boxed in. My variety need hates being controlled; my certainty need then feels unsafe.\nWhat I need is calm that restores my sense of freedom — space to breathe without feeling confined."
+    },
+    {
+        "feeling": "Sadness / Grief",
+        "desired": "Joy / Hope",
+        "message": "I’m sad because life feels empty of excitement.\nI need joy and hope — playful moments and something new ahead, even inside a steady plan."
+    },
+    {
+        "feeling": "Shame",
+        "desired": "Acceptance / Understood",
+        "message": "I feel shame that my craving for change makes me seem unreliable.\nI need acceptance — to know my desire for newness doesn’t mean I don’t value what’s steady with you."
+    },
+    {
+        "feeling": "Guilt",
+        "desired": "Forgiveness / Freedom",
+        "message": "I feel guilt when chasing variety disrupts the stability you need.\nI need forgiveness so I can explore again without fearing I’ll lose your trust."
+    },
+    {
+        "feeling": "Frustration",
+        "desired": "Clarity / Progress",
+        "message": "I’m frustrated being stuck between craving change and needing stability.\nI need clarity and safe experiments — small steps that feel adventurous yet grounded."
+    },
+    {
+        "feeling": "Loneliness",
+        "desired": "Connection / Loved",
+        "message": "I feel lonely when we lack shared experiences.\nI need steady love plus something new to share so I feel both secure and alive with you."
+    },
+    {
+        "feeling": "Hopelessness",
+        "desired": "Confidence / Empowerment",
+        "message": "I feel hopeless when the future looks either too predictable or too unstable.\nI need confidence and empowerment — faith that I can handle change with a stable base beneath me."
+    }
+    ]
+},
+"VS": {
+    "primary": "Variety",
+    "secondary": "Significance",
+    "entries": [
+    {
+        "feeling": "Fear",
+        "desired": "Safety / Security",
+        "message": "I feel fear that change will make me invisible or overlooked.\nI need safety — reassurance that I still matter to you even as things shift."
+    },
+    {
+        "feeling": "Anger",
+        "desired": "Calm / Peace",
+        "message": "I’m angry when I feel trapped and disrespected.\nI need calm and peace through validation and space — see me, then help me breathe so I can settle."
+    },
+    {
+        "feeling": "Sadness / Grief",
+        "desired": "Joy / Hope",
+        "message": "I’m sad when life is dull and I doubt I matter.\nI need joy and hope — shared exploration and reminders that my presence makes a difference."
+    },
+    {
+        "feeling": "Shame",
+        "desired": "Acceptance / Understood",
+        "message": "I feel shame if my excitement looks irresponsible.\nI need acceptance — understand that my desire for adventure doesn’t erase my need to be respected."
+    },
+    {
+        "feeling": "Guilt",
+        "desired": "Forgiveness / Freedom",
+        "message": "I feel guilt when the chase for newness neglects stability or you.\nI need forgiveness so I can explore again knowing you still value me."
+    },
+    {
+        "feeling": "Frustration",
+        "desired": "Clarity / Progress",
+        "message": "I’m frustrated stuck in routine without recognition.\nI need clarity and progress — a path where I can move forward, try something new, and have my effort seen."
+    },
+    {
+        "feeling": "Loneliness",
+        "desired": "Connection / Loved",
+        "message": "I feel lonely when repetition replaces shared experiences and I feel invisible to you.\nI need connection — loving attention and something exciting to bond us."
+    },
+    {
+        "feeling": "Hopelessness",
+        "desired": "Confidence / Empowerment",
+        "message": "I feel hopeless at a future of monotony or disrespect.\nI need confidence and empowerment — assurance of my worth and future adventures."
+    }
+    ]
+},
+"VL": {
+    "primary": "Variety",
+    "secondary": "Love/Connection",
+    "entries": [
+    {
+        "feeling": "Fear",
+        "desired": "Safety / Security",
+        "message": "I feel fear that life is closing in or our bond is fading.\nI need safety — reassurance that our love is steady while we try new things together."
+    },
+    {
+        "feeling": "Anger",
+        "desired": "Calm / Peace",
+        "message": "I feel anger when I’m caged or distant from you.\nI need calm through closeness — meet me with love and openness so I can soften."
+    },
+    {
+        "feeling": "Sadness / Grief",
+        "desired": "Joy / Hope",
+        "message": "I feel sadness when our spark feels gone.\nI need joy and hope — playful moments with you and a reminder that our love still has sparks."
+    },
+    {
+        "feeling": "Shame",
+        "desired": "Acceptance / Understood",
+        "message": "I feel shame if my need for excitement or closeness seems “too much.”\nI need acceptance — please see that both come from loving deeply, not rejecting what we have."
+    },
+    {
+        "feeling": "Guilt",
+        "desired": "Forgiveness / Freedom",
+        "message": "I feel guilt if my hunger for variety makes you feel not enough, or my closeness feels heavy.\nI need forgiveness so I can love and explore with you without shame."
+    },
+    {
+        "feeling": "Frustration",
+        "desired": "Clarity / Progress",
+        "message": "I’m frustrated when life is stuck and we lack direction.\nI need clarity and progress — a small plan and a shared new experience so I feel movement and togetherness."
+    },
+    {
+        "feeling": "Loneliness",
+        "desired": "Connection / Loved",
+        "message": "I feel lonely when life is repetitive and our bond feels far away.\nI need connection — time with you that’s fresh and alive so I feel loved."
+    },
+    {
+        "feeling": "Hopelessness",
+        "desired": "Confidence / Empowerment",
+        "message": "I feel hopeless when love seems to fade and sameness takes over.\nI need confidence and empowerment — faith there’s more to discover with you and strength to help us rekindle it."
+    }
+    ]
+},
+"VG": {
+    "primary": "Variety",
+    "secondary": "Growth",
+    "entries": [
+    {
+        "feeling": "Fear",
+        "desired": "Safety / Security",
+        "message": "I feel fear when I’m losing freedom to explore and grow.\nI need safety — reassurance that there’s still space for me to evolve and try new paths."
+    },
+    {
+        "feeling": "Anger",
+        "desired": "Calm / Peace",
+        "message": "I’m angry when my need for change and progress is blocked.\nI need calm and peace — help me find a way forward that feels open and challenging again."
+    },
+    {
+        "feeling": "Sadness / Grief",
+        "desired": "Joy / Hope",
+        "message": "I feel sadness when life feels stale and my growth has paused.\nI need joy and hope — small sparks of new experience that help me grow again."
+    },
+    {
+        "feeling": "Shame",
+        "desired": "Acceptance / Understood",
+        "message": "I feel shame if my need for change looks restless or ungrateful.\nI need acceptance — see that my craving for newness and progress comes from passion, not rejection."
+    },
+    {
+        "feeling": "Guilt",
+        "desired": "Forgiveness / Freedom",
+        "message": "I feel guilt if my drive to grow or explore neglects the present.\nI need forgiveness so I can learn and move forward without chains."
+    },
+    {
+        "feeling": "Frustration",
+        "desired": "Clarity / Progress",
+        "message": "I’m frustrated when life’s on repeat and I’m not learning.\nI need clarity and a new challenge or perspective to regain momentum."
+    },
+    {
+        "feeling": "Loneliness",
+        "desired": "Connection / Loved",
+        "message": "I feel lonely when I’m craving shared experiences and growth with you.\nI need connection — let’s do something new together that deepens both our bond and our becoming."
+    },
+    {
+        "feeling": "Hopelessness",
+        "desired": "Confidence / Empowerment",
+        "message": "I feel hopeless at a future that never changes.\nI need confidence and empowerment — belief that I can evolve and encouragement to seek experiences that bring life back."
+    }
+    ]
+},
+"VCo": {
+    "primary": "Variety",
+    "secondary": "Contribution",
+    "entries": [
+    {
+        "feeling": "Fear",
+        "desired": "Safety / Security",
+        "message": "I feel fear when I can’t explore, give, or make a difference.\nI need safety — reassurance that I have freedom to contribute in ways that matter."
+    },
+    {
+        "feeling": "Anger",
+        "desired": "Calm / Peace",
+        "message": "I feel anger when I’m restricted or unable to contribute meaningfully.\nI need calm and peace — meet me with understanding and show me new, impactful ways to serve."
+    },
+    {
+        "feeling": "Sadness / Grief",
+        "desired": "Joy / Hope",
+        "message": "I feel sadness when life is stale and I’m not helping anyone.\nI need joy and hope — fresh ways to give and reminders that my presence brightens lives."
+    },
+    {
+        "feeling": "Shame",
+        "desired": "Acceptance / Understood",
+        "message": "I feel shame if my need for novelty makes me seem unreliable, or if I haven’t given enough.\nI need acceptance — please see the good in me even when I stumble."
+    },
+    {
+        "feeling": "Guilt",
+        "desired": "Forgiveness / Freedom",
+        "message": "I feel guilt when chasing variety distracts me from giving consistently.\nI need forgiveness — freedom to serve in new ways without being shackled by mistakes."
+    },
+    {
+        "feeling": "Frustration",
+        "desired": "Clarity / Progress",
+        "message": "I’m frustrated when I’m stuck in sameness, not exploring or giving.\nI need clarity and a new project or direction that excites and helps."
+    },
+    {
+        "feeling": "Loneliness",
+        "desired": "Connection / Loved",
+        "message": "I feel lonely when I’m not sharing new experiences with you or my giving isn’t reaching anyone.\nI need connection — love that shows my giving has value and bonds us."
+    },
+    {
+        "feeling": "Hopelessness",
+        "desired": "Confidence / Empowerment",
+        "message": "I feel hopeless with endless repetition and no impact.\nI need confidence and empowerment — belief that I can create change and serve in meaningful, energizing ways."
+    }
+    ]
+},
+"CV": {
+    "primary": "Certainty",
+    "secondary": "Variety",
+    "entries": [
+    {
+        "feeling": "Fear",
+        "desired": "Safety / Security",
+        "message": "I feel fear when my stability feels shaken, and my certainty side panics. \n          At the same time, my variety side worries I’ll lose the excitement that keeps life alive. \n          What I need is safety — reassurance that I’m secure with you, while also knowing there’s space for healthy variety to keep things fresh."
+    },
+    {
+        "feeling": "Anger",
+        "desired": "Calm / Peace",
+        "message": "I feel anger when things feel unpredictable, chaotic, or beyond my control. \n          My certainty side feels unsafe, and my variety side feels trapped by tension. \n          What I need is calm and peace — for you to ground me with reassurance and remind me that things are okay, so I can relax and trust both stability and freedom again."
+    },
+    {
+        "feeling": "Sadness / Grief",
+        "desired": "Joy / Hope",
+        "message": "I feel sadness when I lose faith in the stability of our relationship or in life itself. \n          My certainty side grieves when things feel unstable, and my variety side mourns when life feels dull or lifeless. \n          What I need is joy and hope — joy in simple reassurances of safety and hope that new, uplifting experiences are ahead of us."
+    },
+    {
+        "feeling": "Shame",
+        "desired": "Acceptance / Understood",
+        "message": "I feel shame when I believe I’ve failed to create stability for myself or for us. \n          My certainty side feels unworthy of security, and my variety side fears that my need for change makes me unreliable. \n          What I need is acceptance and to feel understood — to know you love me as I am, even when I stumble between craving safety and excitement."
+    },
+    {
+        "feeling": "Guilt",
+        "desired": "Forgiveness / Freedom",
+        "message": "I feel guilt when I think I’ve disrupted the sense of security between us or when my search for variety has caused instability. \n          My certainty side hates breaking trust, and my variety side regrets creating chaos. \n          What I need is forgiveness — the freedom to move forward, knowing our foundation is still intact and I am still loved."
+    },
+    {
+        "feeling": "Frustration",
+        "desired": "Clarity / Progress",
+        "message": "I feel frustration when I don’t see stability and when variety feels blocked. \n          My certainty side craves order, and my variety side craves movement. \n          What I need is clarity and progress — a clear plan that shows stability is being restored, while also allowing room for change to bring energy back."
+    },
+    {
+        "feeling": "Loneliness",
+        "desired": "Connection / Loved",
+        "message": "I feel loneliness when I don’t feel securely connected to you, or when life becomes repetitive without meaningful experiences together. \n          My certainty side aches for reassurance, and my variety side aches for excitement. \n          What I need is connection — steady love paired with moments that make me feel alive and close to you."
+    },
+    {
+        "feeling": "Hopelessness",
+        "desired": "Confidence / Empowerment",
+        "message": "I feel hopeless when I can’t see stability in the future, or when life feels like it will never change for the better. \n          My certainty side despairs without security, and my variety side despairs without possibility. \n          What I need is confidence and empowerment — confidence that I’m safe with you, and empowerment that there’s still so much life ahead for us to create and enjoy."
+    }
+    ]
+},
+"CS": {
+    "primary": "Certainty",
+    "secondary": "Significance",
+    "entries": [
+    {
+        "feeling": "Fear",
+        "desired": "Safety / Security",
+        "message": "I feel fear when stability feels out of reach and I also doubt my importance in your eyes. \n          My certainty side panics without security, and my significance side fears being overlooked. \n          What I need is safety — to feel that I’m secure with you and that I’m important and valued in this relationship."
+    },
+    {
+        "feeling": "Anger",
+        "desired": "Calm / Peace",
+        "message": "I feel anger when life feels chaotic and I also feel disrespected. \n          My certainty side is unsettled, and my significance side rages when I feel dismissed. \n          What I need is calm and peace — peace that comes from you reassuring me I’m safe, and calm that comes from knowing my place and value are recognized."
+    },
+    {
+        "feeling": "Sadness / Grief",
+        "desired": "Joy / Hope",
+        "message": "I feel sadness when I can’t count on stability and I feel like I don’t matter. \n          My certainty side mourns instability, and my significance side aches without recognition. \n          What I need is joy and hope — joy in small reassurances of love and security, and hope that my place in your life is strong and meaningful."
+    },
+    {
+        "feeling": "Shame",
+        "desired": "Acceptance / Understood",
+        "message": "I feel shame when I think I’ve failed to be dependable or worthy of respect. \n          My certainty side feels insecure, and my significance side fears I’ve lost value in your eyes. \n          What I need is acceptance and to feel understood — to know you see me as enough, even when I’m not perfect."
+    },
+    {
+        "feeling": "Guilt",
+        "desired": "Forgiveness / Freedom",
+        "message": "I feel guilt when I’ve broken stability or let you down in ways that hurt your trust in me. \n          My certainty side regrets creating insecurity, and my significance side hates disappointing you. \n          What I need is forgiveness — the freedom to start fresh and rebuild both security and respect between us."
+    },
+    {
+        "feeling": "Frustration",
+        "desired": "Clarity / Progress",
+        "message": "I feel frustration when life feels unpredictable and when my efforts to matter aren’t recognized. \n          My certainty side craves order, and my significance side craves acknowledgment. \n          What I need is clarity and progress — clarity that shows I’m safe in your love, and progress that proves my presence and contributions are valued."
+    },
+    {
+        "feeling": "Loneliness",
+        "desired": "Connection / Loved",
+        "message": "I feel loneliness when I don’t feel secure in us and when I don’t feel significant to you. \n          My certainty side needs stability, and my significance side needs to be seen. \n          What I need is connection — to feel your love and steady reassurance that I matter deeply in your world."
+    },
+    {
+        "feeling": "Hopelessness",
+        "desired": "Confidence / Empowerment",
+        "message": "I feel hopeless when I can’t see stability ahead and when I feel like I’ll never be valued enough. \n          My certainty side despairs without safety, and my significance side despairs without importance. \n          What I need is confidence and empowerment — confidence that our foundation is strong, and empowerment to know that my role in your life is meaningful and irreplaceable."
+    }
+    ]
+},
+"CL": {
+    "primary": "Certainty",
+    "secondary": "Love/Connection",
+    "entries": [
+    {
+        "feeling": "Fear",
+        "desired": "Safety / Security",
+        "message": "I feel fear when I sense instability and worry about losing your love. \n          My certainty side panics when I don’t feel safe, and my love side aches when I fear disconnection. \n          What I need is safety — reassurance that I am loved, that our bond is secure, and that I don’t have to fear losing you."
+    },
+    {
+        "feeling": "Anger",
+        "desired": "Calm / Peace",
+        "message": "I feel anger when uncertainty makes me question our connection. \n          My certainty side craves stability, and my love side longs for closeness. \n          What I need is calm and peace — to know that even when things are shaky, your love for me is steady and unchanging."
+    },
+    {
+        "feeling": "Sadness / Grief",
+        "desired": "Joy / Hope",
+        "message": "I feel sadness when our connection feels uncertain or when love feels distant. \n          My certainty side feels unsteady, and my love side mourns the loss of closeness. \n          What I need is joy and hope — joy in feeling your love right now, and hope that our bond is strong enough to last."
+    },
+    {
+        "feeling": "Shame",
+        "desired": "Acceptance / Understood",
+        "message": "I feel shame when I believe I’m not worthy of love or when I fail to bring stability to us. \n          My certainty side doubts my reliability, and my love side fears rejection. \n          What I need is acceptance and to feel understood — to know that you love me as I am, even when I’m struggling."
+    },
+    {
+        "feeling": "Guilt",
+        "desired": "Forgiveness / Freedom",
+        "message": "I feel guilt when I think I’ve damaged our sense of security or hurt our connection. \n          My certainty side hates creating instability, and my love side hates causing distance. \n          What I need is forgiveness — the freedom to move forward, trusting that our love is stronger than my mistakes."
+    },
+    {
+        "feeling": "Frustration",
+        "desired": "Clarity / Progress",
+        "message": "I feel frustration when our relationship feels uncertain or when closeness feels stalled. \n          My certainty side craves security, and my love side craves intimacy. \n          What I need is clarity and progress — clarity about where we stand and steps forward that bring us closer again."
+    },
+    {
+        "feeling": "Loneliness",
+        "desired": "Connection / Loved",
+        "message": "I feel loneliness when I don’t feel safe in your love, when stability is missing, or when closeness feels far away. \n          My certainty side aches for reassurance, and my love side aches for intimacy. \n          What I need is connection — consistent love that grounds me and reminds me I’m cherished."
+    },
+    {
+        "feeling": "Hopelessness",
+        "desired": "Confidence / Empowerment",
+        "message": "I feel hopeless when I can’t see stability or closeness ahead of us. \n          My certainty side despairs without security, and my love side despairs without intimacy. \n          What I need is confidence and empowerment — confidence that our love is steady, and empowerment to believe we can always find our way back to connection."
+    }
+    ]
+},
+"CG": {
+    "primary": "Certainty",
+    "secondary": "Growth",
+    "entries": [
+    {
+        "feeling": "Fear",
+        "desired": "Safety / Security",
+        "message": "I feel fear when the ground feels unstable and I don’t know if I can keep growing. \n          My certainty side needs stability, and my growth side fears stagnation. \n          What I need is safety — reassurance that I’m secure right now, so I can keep learning and becoming more."
+    },
+    {
+        "feeling": "Anger",
+        "desired": "Calm / Peace",
+        "message": "I feel anger when life feels chaotic and my progress feels blocked. \n          My certainty side wants order, and my growth side craves movement. \n          What I need is calm and peace — calm from knowing I’m safe, and peace from knowing I can keep growing with your support."
+    },
+    {
+        "feeling": "Sadness / Grief",
+        "desired": "Joy / Hope",
+        "message": "I feel sadness when I lose stability and also feel stuck in my growth. \n          My certainty side grieves when things fall apart, and my growth side grieves when I can’t evolve. \n          What I need is joy and hope — joy in what we already have together, and hope that I can keep moving forward."
+    },
+    {
+        "feeling": "Shame",
+        "desired": "Acceptance / Understood",
+        "message": "I feel shame when I can’t keep things stable or when I fail to grow. \n          My certainty side feels unreliable, and my growth side feels unworthy. \n          What I need is acceptance and to be understood — to know that even in my struggles, I am still loved and valued."
+    },
+    {
+        "feeling": "Guilt",
+        "desired": "Forgiveness / Freedom",
+        "message": "I feel guilt when I let instability harm us or when I waste opportunities to grow. \n          My certainty side hates creating insecurity, and my growth side hates failing. \n          What I need is forgiveness — freedom to let go of regret so I can keep building stability and becoming better."
+    },
+    {
+        "feeling": "Frustration",
+        "desired": "Clarity / Progress",
+        "message": "I feel frustration when I can’t find stability or growth. \n          My certainty side craves predictability, and my growth side craves evolution. \n          What I need is clarity and progress — clarity about how to restore stability, and progress that proves growth is still happening."
+    },
+    {
+        "feeling": "Loneliness",
+        "desired": "Connection / Loved",
+        "message": "I feel loneliness when I feel unsafe and when my growth feels unseen. \n          My certainty side wants grounding, and my growth side wants to share progress with you. \n          What I need is connection — love that makes me feel secure and encouragement that reminds me I’m evolving with you."
+    },
+    {
+        "feeling": "Hopelessness",
+        "desired": "Confidence / Empowerment",
+        "message": "I feel hopeless when the future feels unstable and I can’t see myself growing. \n          My certainty side despairs without safety, and my growth side despairs without movement. \n          What I need is confidence and empowerment — confidence that I’m secure with you, and empowerment to believe that growth is always possible."
+    }
+    ]
+},
+"CCo": {
+    "primary": "Certainty",
+    "secondary": "Contribution",
+    "entries": [
+    {
+        "feeling": "Fear",
+        "desired": "Safety / Security",
+        "message": "I feel fear when I think I can’t create stability for us, or when my giving feels blocked. \n          My certainty side panics without security, and my contribution side fears being useless. \n          What I need is safety — reassurance that our foundation is steady and that what I give still matters."
+    },
+    {
+        "feeling": "Anger",
+        "desired": "Calm / Peace",
+        "message": "I feel anger when life feels out of control and my efforts to give don’t make a difference. \n          My certainty side craves order, and my contribution side aches to matter. \n          What I need is calm and peace — peace that comes from your reassurance that we’re safe, and calm from knowing my giving is meaningful to you."
+    },
+    {
+        "feeling": "Sadness / Grief",
+        "desired": "Joy / Hope",
+        "message": "I feel sadness when instability threatens our foundation and when my contributions feel unseen. \n          My certainty side mourns when life is shaky, and my contribution side grieves when my giving feels unvalued. \n          What I need is joy and hope — joy in your acknowledgment of what I do, and hope that my giving helps keep us strong."
+    },
+    {
+        "feeling": "Shame",
+        "desired": "Acceptance / Understood",
+        "message": "I feel shame when I believe I’ve failed to provide stability or failed to give enough. \n          My certainty side feels unreliable, and my contribution side feels inadequate. \n          What I need is acceptance and to feel understood — to know that my worth isn’t defined by perfection or performance, but by who I am to you."
+    },
+    {
+        "feeling": "Guilt",
+        "desired": "Forgiveness / Freedom",
+        "message": "I feel guilt when I believe I’ve damaged our stability or fallen short in giving. \n          My certainty side regrets the insecurity, and my contribution side hates letting you down. \n          What I need is forgiveness — freedom to repair, restore, and give again without being chained to my mistakes."
+    },
+    {
+        "feeling": "Frustration",
+        "desired": "Clarity / Progress",
+        "message": "I feel frustration when life feels chaotic and my efforts to give don’t seem to matter. \n          My certainty side craves order, and my contribution side craves purpose. \n          What I need is clarity and progress — a clear way to create stability and give in a way that truly helps."
+    },
+    {
+        "feeling": "Loneliness",
+        "desired": "Connection / Loved",
+        "message": "I feel loneliness when I don’t feel secure in us and when my giving isn’t acknowledged. \n          My certainty side longs for reassurance, and my contribution side longs to be valued. \n          What I need is connection — love that makes me feel safe and appreciation that my giving is making a difference."
+    },
+    {
+        "feeling": "Hopelessness",
+        "desired": "Confidence / Empowerment",
+        "message": "I feel hopeless when I can’t see stability ahead and when my giving feels pointless. \n          My certainty side despairs without security, and my contribution side despairs without purpose. \n          What I need is confidence and empowerment — confidence that our foundation is steady, and empowerment that my giving matters and is making a difference."
+    }
+    ]
+},
+
+"SC": {
+"primary": "Significance",
+"secondary": "Certainty",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel unseen or unimportant. My significance side is loud, and my certainty side needs attention too. What I need is safety / security—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel unseen or unimportant. My significance side is loud, and my certainty side needs attention too. What I need is calm / peace—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel unseen or unimportant. My significance side is loud, and my certainty side needs attention too. What I need is joy / hope—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel unseen or unimportant. My significance side is loud, and my certainty side needs attention too. What I need is acceptance / understood—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel unseen or unimportant. My significance side is loud, and my certainty side needs attention too. What I need is forgiveness / freedom—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel unseen or unimportant. My significance side is loud, and my certainty side needs attention too. What I need is clarity / progress—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel unseen or unimportant. My significance side is loud, and my certainty side needs attention too. What I need is connection / loved—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel unseen or unimportant. My significance side is loud, and my certainty side needs attention too. What I need is confidence / empowerment—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+    ]
+},
+"SV": {
+"primary": "Significance",
+"secondary": "Variety",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel unseen or unimportant. My significance side is loud, and my variety side needs attention too. What I need is safety / security—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel unseen or unimportant. My significance side is loud, and my variety side needs attention too. What I need is calm / peace—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel unseen or unimportant. My significance side is loud, and my variety side needs attention too. What I need is joy / hope—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel unseen or unimportant. My significance side is loud, and my variety side needs attention too. What I need is acceptance / understood—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel unseen or unimportant. My significance side is loud, and my variety side needs attention too. What I need is forgiveness / freedom—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel unseen or unimportant. My significance side is loud, and my variety side needs attention too. What I need is clarity / progress—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel unseen or unimportant. My significance side is loud, and my variety side needs attention too. What I need is connection / loved—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel unseen or unimportant. My significance side is loud, and my variety side needs attention too. What I need is confidence / empowerment—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"SL": {
+"primary": "Significance",
+"secondary": "Love/Connection",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel unseen or unimportant. My significance side is loud, and my love/connection side needs attention too. What I need is safety / security—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel unseen or unimportant. My significance side is loud, and my love/connection side needs attention too. What I need is calm / peace—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel unseen or unimportant. My significance side is loud, and my love/connection side needs attention too. What I need is joy / hope—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel unseen or unimportant. My significance side is loud, and my love/connection side needs attention too. What I need is acceptance / understood—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel unseen or unimportant. My significance side is loud, and my love/connection side needs attention too. What I need is forgiveness / freedom—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel unseen or unimportant. My significance side is loud, and my love/connection side needs attention too. What I need is clarity / progress—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel unseen or unimportant. My significance side is loud, and my love/connection side needs attention too. What I need is connection / loved—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel unseen or unimportant. My significance side is loud, and my love/connection side needs attention too. What I need is confidence / empowerment—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"SG": {
+"primary": "Significance",
+"secondary": "Growth",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel unseen or unimportant. My significance side is loud, and my growth side needs attention too. What I need is safety / security—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel unseen or unimportant. My significance side is loud, and my growth side needs attention too. What I need is calm / peace—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel unseen or unimportant. My significance side is loud, and my growth side needs attention too. What I need is joy / hope—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel unseen or unimportant. My significance side is loud, and my growth side needs attention too. What I need is acceptance / understood—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel unseen or unimportant. My significance side is loud, and my growth side needs attention too. What I need is forgiveness / freedom—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel unseen or unimportant. My significance side is loud, and my growth side needs attention too. What I need is clarity / progress—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel unseen or unimportant. My significance side is loud, and my growth side needs attention too. What I need is connection / loved—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel unseen or unimportant. My significance side is loud, and my growth side needs attention too. What I need is confidence / empowerment—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"SCo": {
+"primary": "Significance",
+"secondary": "Contribution",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel unseen or unimportant. My significance side is loud, and my contribution side needs attention too. What I need is safety / security—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel unseen or unimportant. My significance side is loud, and my contribution side needs attention too. What I need is calm / peace—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel unseen or unimportant. My significance side is loud, and my contribution side needs attention too. What I need is joy / hope—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel unseen or unimportant. My significance side is loud, and my contribution side needs attention too. What I need is acceptance / understood—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel unseen or unimportant. My significance side is loud, and my contribution side needs attention too. What I need is forgiveness / freedom—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel unseen or unimportant. My significance side is loud, and my contribution side needs attention too. What I need is clarity / progress—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel unseen or unimportant. My significance side is loud, and my contribution side needs attention too. What I need is connection / loved—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel unseen or unimportant. My significance side is loud, and my contribution side needs attention too. What I need is confidence / empowerment—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"LC": {
+"primary": "Love/Connection",
+"secondary": "Certainty",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel distant or disconnected. My love/connection side is loud, and my certainty side needs attention too. What I need is safety / security—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel distant or disconnected. My love/connection side is loud, and my certainty side needs attention too. What I need is calm / peace—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel distant or disconnected. My love/connection side is loud, and my certainty side needs attention too. What I need is joy / hope—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel distant or disconnected. My love/connection side is loud, and my certainty side needs attention too. What I need is acceptance / understood—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel distant or disconnected. My love/connection side is loud, and my certainty side needs attention too. What I need is forgiveness / freedom—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel distant or disconnected. My love/connection side is loud, and my certainty side needs attention too. What I need is clarity / progress—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel distant or disconnected. My love/connection side is loud, and my certainty side needs attention too. What I need is connection / loved—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel distant or disconnected. My love/connection side is loud, and my certainty side needs attention too. What I need is confidence / empowerment—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"LV": {
+"primary": "Love/Connection",
+"secondary": "Variety",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel distant or disconnected. My love/connection side is loud, and my variety side needs attention too. What I need is safety / security—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel distant or disconnected. My love/connection side is loud, and my variety side needs attention too. What I need is calm / peace—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel distant or disconnected. My love/connection side is loud, and my variety side needs attention too. What I need is joy / hope—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel distant or disconnected. My love/connection side is loud, and my variety side needs attention too. What I need is acceptance / understood—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel distant or disconnected. My love/connection side is loud, and my variety side needs attention too. What I need is forgiveness / freedom—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel distant or disconnected. My love/connection side is loud, and my variety side needs attention too. What I need is clarity / progress—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel distant or disconnected. My love/connection side is loud, and my variety side needs attention too. What I need is connection / loved—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel distant or disconnected. My love/connection side is loud, and my variety side needs attention too. What I need is confidence / empowerment—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"LS": {
+"primary": "Love/Connection",
+"secondary": "Significance",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel distant or disconnected. My love/connection side is loud, and my significance side needs attention too. What I need is safety / security—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel distant or disconnected. My love/connection side is loud, and my significance side needs attention too. What I need is calm / peace—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel distant or disconnected. My love/connection side is loud, and my significance side needs attention too. What I need is joy / hope—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel distant or disconnected. My love/connection side is loud, and my significance side needs attention too. What I need is acceptance / understood—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel distant or disconnected. My love/connection side is loud, and my significance side needs attention too. What I need is forgiveness / freedom—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel distant or disconnected. My love/connection side is loud, and my significance side needs attention too. What I need is clarity / progress—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel distant or disconnected. My love/connection side is loud, and my significance side needs attention too. What I need is connection / loved—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel distant or disconnected. My love/connection side is loud, and my significance side needs attention too. What I need is confidence / empowerment—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"LG": {
+"primary": "Love/Connection",
+"secondary": "Growth",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel distant or disconnected. My love/connection side is loud, and my growth side needs attention too. What I need is safety / security—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel distant or disconnected. My love/connection side is loud, and my growth side needs attention too. What I need is calm / peace—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel distant or disconnected. My love/connection side is loud, and my growth side needs attention too. What I need is joy / hope—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel distant or disconnected. My love/connection side is loud, and my growth side needs attention too. What I need is acceptance / understood—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel distant or disconnected. My love/connection side is loud, and my growth side needs attention too. What I need is forgiveness / freedom—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel distant or disconnected. My love/connection side is loud, and my growth side needs attention too. What I need is clarity / progress—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel distant or disconnected. My love/connection side is loud, and my growth side needs attention too. What I need is connection / loved—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel distant or disconnected. My love/connection side is loud, and my growth side needs attention too. What I need is confidence / empowerment—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"LCo": {
+"primary": "Love/Connection",
+"secondary": "Contribution",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel distant or disconnected. My love/connection side is loud, and my contribution side needs attention too. What I need is safety / security—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel distant or disconnected. My love/connection side is loud, and my contribution side needs attention too. What I need is calm / peace—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel distant or disconnected. My love/connection side is loud, and my contribution side needs attention too. What I need is joy / hope—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel distant or disconnected. My love/connection side is loud, and my contribution side needs attention too. What I need is acceptance / understood—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel distant or disconnected. My love/connection side is loud, and my contribution side needs attention too. What I need is forgiveness / freedom—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel distant or disconnected. My love/connection side is loud, and my contribution side needs attention too. What I need is clarity / progress—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel distant or disconnected. My love/connection side is loud, and my contribution side needs attention too. What I need is connection / loved—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel distant or disconnected. My love/connection side is loud, and my contribution side needs attention too. What I need is confidence / empowerment—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"GC": {
+"primary": "Growth",
+"secondary": "Certainty",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel stuck or not improving. My growth side is loud, and my certainty side needs attention too. What I need is safety / security—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel stuck or not improving. My growth side is loud, and my certainty side needs attention too. What I need is calm / peace—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel stuck or not improving. My growth side is loud, and my certainty side needs attention too. What I need is joy / hope—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel stuck or not improving. My growth side is loud, and my certainty side needs attention too. What I need is acceptance / understood—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel stuck or not improving. My growth side is loud, and my certainty side needs attention too. What I need is forgiveness / freedom—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel stuck or not improving. My growth side is loud, and my certainty side needs attention too. What I need is clarity / progress—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel stuck or not improving. My growth side is loud, and my certainty side needs attention too. What I need is connection / loved—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel stuck or not improving. My growth side is loud, and my certainty side needs attention too. What I need is confidence / empowerment—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"GV": {
+"primary": "Growth",
+"secondary": "Variety",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel stuck or not improving. My growth side is loud, and my variety side needs attention too. What I need is safety / security—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel stuck or not improving. My growth side is loud, and my variety side needs attention too. What I need is calm / peace—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel stuck or not improving. My growth side is loud, and my variety side needs attention too. What I need is joy / hope—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel stuck or not improving. My growth side is loud, and my variety side needs attention too. What I need is acceptance / understood—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel stuck or not improving. My growth side is loud, and my variety side needs attention too. What I need is forgiveness / freedom—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel stuck or not improving. My growth side is loud, and my variety side needs attention too. What I need is clarity / progress—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel stuck or not improving. My growth side is loud, and my variety side needs attention too. What I need is connection / loved—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel stuck or not improving. My growth side is loud, and my variety side needs attention too. What I need is confidence / empowerment—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"GS": {
+"primary": "Growth",
+"secondary": "Significance",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel stuck or not improving. My growth side is loud, and my significance side needs attention too. What I need is safety / security—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel stuck or not improving. My growth side is loud, and my significance side needs attention too. What I need is calm / peace—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel stuck or not improving. My growth side is loud, and my significance side needs attention too. What I need is joy / hope—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel stuck or not improving. My growth side is loud, and my significance side needs attention too. What I need is acceptance / understood—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel stuck or not improving. My growth side is loud, and my significance side needs attention too. What I need is forgiveness / freedom—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel stuck or not improving. My growth side is loud, and my significance side needs attention too. What I need is clarity / progress—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel stuck or not improving. My growth side is loud, and my significance side needs attention too. What I need is connection / loved—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel stuck or not improving. My growth side is loud, and my significance side needs attention too. What I need is confidence / empowerment—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"GL": {
+"primary": "Growth",
+"secondary": "Love/Connection",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel stuck or not improving. My growth side is loud, and my love/connection side needs attention too. What I need is safety / security—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel stuck or not improving. My growth side is loud, and my love/connection side needs attention too. What I need is calm / peace—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel stuck or not improving. My growth side is loud, and my love/connection side needs attention too. What I need is joy / hope—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel stuck or not improving. My growth side is loud, and my love/connection side needs attention too. What I need is acceptance / understood—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel stuck or not improving. My growth side is loud, and my love/connection side needs attention too. What I need is forgiveness / freedom—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel stuck or not improving. My growth side is loud, and my love/connection side needs attention too. What I need is clarity / progress—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel stuck or not improving. My growth side is loud, and my love/connection side needs attention too. What I need is connection / loved—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel stuck or not improving. My growth side is loud, and my love/connection side needs attention too. What I need is confidence / empowerment—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"GCo": {
+"primary": "Growth",
+"secondary": "Contribution",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel stuck or not improving. My growth side is loud, and my contribution side needs attention too. What I need is safety / security—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel stuck or not improving. My growth side is loud, and my contribution side needs attention too. What I need is calm / peace—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel stuck or not improving. My growth side is loud, and my contribution side needs attention too. What I need is joy / hope—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel stuck or not improving. My growth side is loud, and my contribution side needs attention too. What I need is acceptance / understood—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel stuck or not improving. My growth side is loud, and my contribution side needs attention too. What I need is forgiveness / freedom—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel stuck or not improving. My growth side is loud, and my contribution side needs attention too. What I need is clarity / progress—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel stuck or not improving. My growth side is loud, and my contribution side needs attention too. What I need is connection / loved—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel stuck or not improving. My growth side is loud, and my contribution side needs attention too. What I need is confidence / empowerment—a way to help that truly makes an impact so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"CoC": {
+"primary": "Contribution",
+"secondary": "Certainty",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel like my giving doesn’t matter. My contribution side is loud, and my certainty side needs attention too. What I need is safety / security—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel like my giving doesn’t matter. My contribution side is loud, and my certainty side needs attention too. What I need is calm / peace—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel like my giving doesn’t matter. My contribution side is loud, and my certainty side needs attention too. What I need is joy / hope—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel like my giving doesn’t matter. My contribution side is loud, and my certainty side needs attention too. What I need is acceptance / understood—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel like my giving doesn’t matter. My contribution side is loud, and my certainty side needs attention too. What I need is forgiveness / freedom—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel like my giving doesn’t matter. My contribution side is loud, and my certainty side needs attention too. What I need is clarity / progress—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel like my giving doesn’t matter. My contribution side is loud, and my certainty side needs attention too. What I need is connection / loved—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel like my giving doesn’t matter. My contribution side is loud, and my certainty side needs attention too. What I need is confidence / empowerment—steady reassurance and clear next steps so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"CoV": {
+"primary": "Contribution",
+"secondary": "Variety",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel like my giving doesn’t matter. My contribution side is loud, and my variety side needs attention too. What I need is safety / security—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel like my giving doesn’t matter. My contribution side is loud, and my variety side needs attention too. What I need is calm / peace—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel like my giving doesn’t matter. My contribution side is loud, and my variety side needs attention too. What I need is joy / hope—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel like my giving doesn’t matter. My contribution side is loud, and my variety side needs attention too. What I need is acceptance / understood—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel like my giving doesn’t matter. My contribution side is loud, and my variety side needs attention too. What I need is forgiveness / freedom—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel like my giving doesn’t matter. My contribution side is loud, and my variety side needs attention too. What I need is clarity / progress—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel like my giving doesn’t matter. My contribution side is loud, and my variety side needs attention too. What I need is connection / loved—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel like my giving doesn’t matter. My contribution side is loud, and my variety side needs attention too. What I need is confidence / empowerment—a little freshness and room to choose so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"CoS": {
+"primary": "Contribution",
+"secondary": "Significance",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel like my giving doesn’t matter. My contribution side is loud, and my significance side needs attention too. What I need is safety / security—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel like my giving doesn’t matter. My contribution side is loud, and my significance side needs attention too. What I need is calm / peace—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel like my giving doesn’t matter. My contribution side is loud, and my significance side needs attention too. What I need is joy / hope—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel like my giving doesn’t matter. My contribution side is loud, and my significance side needs attention too. What I need is acceptance / understood—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel like my giving doesn’t matter. My contribution side is loud, and my significance side needs attention too. What I need is forgiveness / freedom—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel like my giving doesn’t matter. My contribution side is loud, and my significance side needs attention too. What I need is clarity / progress—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel like my giving doesn’t matter. My contribution side is loud, and my significance side needs attention too. What I need is connection / loved—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel like my giving doesn’t matter. My contribution side is loud, and my significance side needs attention too. What I need is confidence / empowerment—recognition and respectful acknowledgment so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"CoL": {
+"primary": "Contribution",
+"secondary": "Love/Connection",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel like my giving doesn’t matter. My contribution side is loud, and my love/connection side needs attention too. What I need is safety / security—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel like my giving doesn’t matter. My contribution side is loud, and my love/connection side needs attention too. What I need is calm / peace—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel like my giving doesn’t matter. My contribution side is loud, and my love/connection side needs attention too. What I need is joy / hope—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel like my giving doesn’t matter. My contribution side is loud, and my love/connection side needs attention too. What I need is acceptance / understood—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel like my giving doesn’t matter. My contribution side is loud, and my love/connection side needs attention too. What I need is forgiveness / freedom—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel like my giving doesn’t matter. My contribution side is loud, and my love/connection side needs attention too. What I need is clarity / progress—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel like my giving doesn’t matter. My contribution side is loud, and my love/connection side needs attention too. What I need is connection / loved—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel like my giving doesn’t matter. My contribution side is loud, and my love/connection side needs attention too. What I need is confidence / empowerment—warm closeness and time together so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+},
+"CoG": {
+"primary": "Contribution",
+"secondary": "Growth",
+"entries": [
+    {
+    "feeling": "Fear",
+    "desired": "Safety / Security",
+    "message": "I feel fear when I feel like my giving doesn’t matter. My contribution side is loud, and my growth side needs attention too. What I need is safety / security—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Anger",
+    "desired": "Calm / Peace",
+    "message": "I feel anger when I feel like my giving doesn’t matter. My contribution side is loud, and my growth side needs attention too. What I need is calm / peace—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Sadness / Grief",
+    "desired": "Joy / Hope",
+    "message": "I feel sadness / grief when I feel like my giving doesn’t matter. My contribution side is loud, and my growth side needs attention too. What I need is joy / hope—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Shame",
+    "desired": "Acceptance / Understood",
+    "message": "I feel shame when I feel like my giving doesn’t matter. My contribution side is loud, and my growth side needs attention too. What I need is acceptance / understood—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Guilt",
+    "desired": "Forgiveness / Freedom",
+    "message": "I feel guilt when I feel like my giving doesn’t matter. My contribution side is loud, and my growth side needs attention too. What I need is forgiveness / freedom—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Frustration",
+    "desired": "Clarity / Progress",
+    "message": "I feel frustration when I feel like my giving doesn’t matter. My contribution side is loud, and my growth side needs attention too. What I need is clarity / progress—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Loneliness",
+    "desired": "Connection / Loved",
+    "message": "I feel loneliness when I feel like my giving doesn’t matter. My contribution side is loud, and my growth side needs attention too. What I need is connection / loved—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    },
+    {
+    "feeling": "Hopelessness",
+    "desired": "Confidence / Empowerment",
+    "message": "I feel hopelessness when I feel like my giving doesn’t matter. My contribution side is loud, and my growth side needs attention too. What I need is confidence / empowerment—a small goal that helps me improve so I feel understood and supported. Please meet me there so we can handle this together."
+    }
+]
+}}

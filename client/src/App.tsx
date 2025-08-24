@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import PersonalityTest from "@/pages/personality-test";
 import EmotionalResponse from "@/pages/emotional-response";
+import ProfilePage from "@/pages/profile";
 import NotFound from "@/pages/not-found";
 import LoginForm from "@/components/LoginForm";
 import Navigation from "@/components/Navigation";
@@ -34,6 +35,7 @@ function Router() {
       <Switch>
         <Route path="/" component={PersonalityTest} />
         <Route path="/emotional-response" component={EmotionalResponse} />
+        <Route path="/profile" component={ProfilePage} />
         <Route component={NotFound} />
       </Switch>
     </div>
