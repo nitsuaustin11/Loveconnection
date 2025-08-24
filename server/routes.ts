@@ -1,5 +1,6 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import { insertTestSessionSchema, updateTestSessionSchema, insertUserSchema, insertEmotionBubbleSchema, type Question, type TestResult, type User } from "@shared/schema";
 import questionsData from "../attached_assets/human_needs_personality_test_unique_weights_1756051020264.json";
@@ -105,9 +106,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/emotion-bubbles", async (req, res) => {
     try {
       const bubbleData = insertEmotionBubbleSchema.parse(req.body);
-      const bubble = await storage.createEmotionBubble(bubbleData);
+      
+      // Generate a chat room ID for this bubble
+      const chatRoomId = `room-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+      const bubbleWithRoom = {
+        ...bubbleData,
+        chatRoomId,
+        status: 'pending'
+      };
+      
+      const bubble = await storage.createEmotionBubble(bubbleWithRoom);
       res.json(bubble);
     } catch (error) {
+      console.error("Error creating emotion bubble:", error);
       res.status(400).json({ message: "Failed to create emotion bubble" });
     }
   });
@@ -279,5 +290,94 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   const httpServer = createServer(app);
+  
+  // WebSocket server for chat rooms
+  const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
+  
+  // Track chat rooms and connections
+  const chatRooms = new Map<string, Set<WebSocket>>();
+  const userConnections = new Map<WebSocket, { userId: string; username: string; roomId: string }>();
+  
+  wss.on('connection', (ws) => {
+    console.log('New WebSocket connection');
+    
+    ws.on('message', (message) => {
+      try {
+        const data = JSON.parse(message.toString());
+        
+        if (data.type === 'join') {
+          // Join a chat room
+          const { roomId, userId, username } = data;
+          
+          // Store user info
+          userConnections.set(ws, { userId, username, roomId });
+          
+          // Add to room
+          if (!chatRooms.has(roomId)) {
+            chatRooms.set(roomId, new Set());
+          }
+          chatRooms.get(roomId)!.add(ws);
+          
+          console.log(`User ${username} joined room ${roomId}`);
+          
+          // Notify others in room
+          const joinMessage = {
+            type: 'system',
+            text: `${username} joined the chat`,
+            timestamp: new Date()
+          };
+          
+          chatRooms.get(roomId)!.forEach(client => {
+            if (client !== ws && client.readyState === WebSocket.OPEN) {
+              client.send(JSON.stringify(joinMessage));
+            }
+          });
+        } else if (data.type === 'message') {
+          // Send message to room
+          const userInfo = userConnections.get(ws);
+          if (!userInfo) return;
+          
+          const messageData = {
+            ...data,
+            id: `msg-${Date.now()}-${Math.random()}`,
+            timestamp: new Date()
+          };
+          
+          // Send to all clients in room including sender
+          const room = chatRooms.get(userInfo.roomId);
+          if (room) {
+            room.forEach(client => {
+              if (client.readyState === WebSocket.OPEN) {
+                client.send(JSON.stringify(messageData));
+              }
+            });
+          }
+        }
+      } catch (error) {
+        console.error('WebSocket message error:', error);
+      }
+    });
+    
+    ws.on('close', () => {
+      // Remove from room and cleanup
+      const userInfo = userConnections.get(ws);
+      if (userInfo) {
+        const room = chatRooms.get(userInfo.roomId);
+        if (room) {
+          room.delete(ws);
+          if (room.size === 0) {
+            chatRooms.delete(userInfo.roomId);
+          }
+        }
+        userConnections.delete(ws);
+        console.log(`User ${userInfo.username} left room ${userInfo.roomId}`);
+      }
+    });
+    
+    ws.on('error', (error) => {
+      console.error('WebSocket error:', error);
+    });
+  });
+  
   return httpServer;
 }

@@ -10,6 +10,7 @@ import { needDescriptions } from '@/types/test';
 import EmotionDialogueForm from '@/components/EmotionDialogueForm';
 import EmotionBubbleNotification from '@/components/EmotionBubbleNotification';
 import EmotionBubbleView from '@/components/EmotionBubbleView';
+import EmotionChatRoom from '@/components/EmotionChatRoom';
 import { useLocation } from 'wouter';
 import { Heart, AlertCircle, Users, Reply } from 'lucide-react';
 
@@ -43,6 +44,7 @@ export default function EmotionalResponsePage() {
   const [currentResponse, setCurrentResponse] = useState<EmotionResponse | null>(null);
   const [showDialogueForm, setShowDialogueForm] = useState(false);
   const [viewingBubble, setViewingBubble] = useState<any | null>(null);
+  const [chatRoomBubble, setChatRoomBubble] = useState<any | null>(null);
   
   // Check if we're responding to a specific bubble
   const urlParams = new URLSearchParams(location.split('?')[1] || '');
@@ -108,32 +110,43 @@ export default function EmotionalResponsePage() {
         throw new Error('Partner not connected');
       }
       
-      // Generate a chat room ID for this emotion bubble
-      const chatRoomId = `chat-${user.id}-${Date.now()}`;
-      
-      const response = await apiRequest('POST', '/api/emotion-bubbles', {
+      const bubbleData = {
         senderId: user.id,
         receiverId: user.partnerId,
         emotion: selectedEmotion,
-        chatRoomId,
-        ...data
-      });
+        emotionTiming: data.emotionTiming,
+        emotionIntensity: data.emotionIntensity,
+        dailyEffects: data.dailyEffects,
+        eventDescription: data.eventDescription,
+        emotionTrigger: data.emotionTrigger,
+        personalStory: data.personalStory,
+        constructiveExpression: data.constructiveExpression,
+        partnerContribution: data.partnerContribution,
+        informedMessage: data.informedMessage || '',
+        status: 'pending'
+      };
+      
+      console.log('Sending emotion bubble:', bubbleData);
+      const response = await apiRequest('POST', '/api/emotion-bubbles', bubbleData);
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: (bubble) => {
+      console.log('Bubble created successfully:', bubble);
       toast({
-        title: "Emotion Bubble Sent",
-        description: "Your partner will be notified to view your emotional dialogue.",
+        title: "Emotion Bubble Sent ✓",
+        description: "Your partner will be notified to complete their emotional check-in.",
       });
       setShowDialogueForm(false);
       setSelectedEmotion(null);
       setCurrentResponse(null);
-      queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles', user?.id] });
+      queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles', user?.partnerId] });
     },
-    onError: () => {
+    onError: (error) => {
+      console.error('Failed to create bubble:', error);
       toast({
         title: "Error",
-        description: "Failed to send emotion bubble. Please try again.",
+        description: "Failed to send emotion bubble. Please check your connection and try again.",
         variant: "destructive"
       });
     }
@@ -216,12 +229,12 @@ export default function EmotionalResponsePage() {
     });
   };
 
-  const handleEnterChatRoom = (chatRoomId: string) => {
+  const handleEnterChatRoom = (bubble: any) => {
+    setChatRoomBubble(bubble);
     toast({
       title: "Entering Chat Room",
-      description: `Starting couple's dialogue: ${chatRoomId}`,
+      description: "Starting couple's dialogue...",
     });
-    // Here you could redirect to a dedicated chat room page if needed
   };
 
   const formatMessage = (message: string) => {
@@ -435,7 +448,18 @@ export default function EmotionalResponsePage() {
             bubble={viewingBubble}
             currentUserId={user.id}
             onClose={() => setViewingBubble(null)}
-            onStartDialogue={handleStartDialogue}
+            onStartDialogue={(chatRoomId) => {
+              setViewingBubble(null);
+              setChatRoomBubble(viewingBubble);
+            }}
+          />
+        )}
+        
+        {/* Emotion Chat Room */}
+        {chatRoomBubble && (
+          <EmotionChatRoom
+            bubble={chatRoomBubble}
+            onClose={() => setChatRoomBubble(null)}
           />
         )}
       </main>

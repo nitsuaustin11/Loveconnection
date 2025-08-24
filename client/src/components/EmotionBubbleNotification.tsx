@@ -31,7 +31,7 @@ interface EmotionBubbleNotificationProps {
   currentUserId: string;
   onViewBubble: (bubble: EmotionBubble) => void;
   onRequireEmotionCheck: (bubbleId: string) => void;
-  onEnterChatRoom: (chatRoomId: string) => void;
+  onEnterChatRoom: (bubble: EmotionBubble) => void;
 }
 
 export default function EmotionBubbleNotification({
@@ -66,9 +66,9 @@ export default function EmotionBubbleNotification({
     }
   };
 
-  const handleCheckInComplete = (chatRoomId: string) => {
+  const handleCheckInComplete = (completedBubble: EmotionBubble) => {
     setShowCheckInPopup(null);
-    onEnterChatRoom(chatRoomId);
+    onEnterChatRoom(completedBubble);
   };
 
   const formatTime = (dateString: string) => {

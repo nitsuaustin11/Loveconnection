@@ -32,7 +32,7 @@ interface EmotionBubble {
 interface EmotionCheckInPopupProps {
   bubble: EmotionBubble;
   onClose: () => void;
-  onComplete: (chatRoomId: string) => void;
+  onComplete: (bubble: EmotionBubble) => void;
 }
 
 export default function EmotionCheckInPopup({ 
@@ -96,11 +96,8 @@ export default function EmotionCheckInPopup({
       });
       queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles'] });
       
-      // Enter chat room
-      if (updatedBubble.chatRoomId) {
-        onComplete(updatedBubble.chatRoomId);
-      }
-      onClose();
+      // Pass the complete bubble to parent for chat room
+      onComplete(updatedBubble);
     },
     onError: () => {
       toast({
