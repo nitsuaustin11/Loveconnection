@@ -2,19 +2,26 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Bell, Heart, MessageCircle, Clock, CheckCircle } from 'lucide-react';
+import { useLocation } from 'wouter';
+import { Bell, Heart, MessageCircle, Clock, CheckCircle, Sparkles } from 'lucide-react';
 
 interface EmotionBubble {
   id: string;
   senderId: string;
   receiverId: string;
   emotion: string;
+  emotionTiming: string;
+  emotionIntensity: number;
+  dailyEffects: string[];
+  eventDescription: string;
+  emotionTrigger: string;
   personalStory: string;
   constructiveExpression: string;
-  eventTrigger: string;
   partnerContribution: string;
+  informedMessage: string;
   status: string;
   partnerEmotionCheck?: any;
+  chatRoomId?: string;
   createdAt: string;
   senderName?: string;
 }
@@ -33,13 +40,24 @@ export default function EmotionBubbleNotification({
   onRequireEmotionCheck
 }: EmotionBubbleNotificationProps) {
   const [selectedBubble, setSelectedBubble] = useState<EmotionBubble | null>(null);
+  const [location, setLocation] = useLocation();
+  const [bubbleAnimating, setBubbleAnimating] = useState<string | null>(null);
 
   const receivedBubbles = bubbles.filter(b => b.receiverId === currentUserId && b.status === 'pending');
   const sentBubbles = bubbles.filter(b => b.senderId === currentUserId);
 
   const handleViewAttempt = (bubble: EmotionBubble) => {
     setSelectedBubble(bubble);
+    
+    // Add pop animation
+    setBubbleAnimating(bubble.id);
+    setTimeout(() => setBubbleAnimating(null), 500);
+    
     if (!bubble.partnerEmotionCheck) {
+      // Redirect to emotional response page for check-in
+      setTimeout(() => {
+        setLocation('/emotional-response');
+      }, 600);
       onRequireEmotionCheck();
     } else {
       onViewBubble(bubble);
@@ -80,11 +98,26 @@ export default function EmotionBubbleNotification({
           </CardHeader>
           <CardContent>
             {receivedBubbles.map(bubble => (
-              <div key={bubble.id} className="bg-white rounded-lg p-4 mb-3 border border-blue-100">
+              <div 
+                key={bubble.id} 
+                className={`bg-white rounded-lg p-4 mb-3 border-2 transition-all duration-500 ${
+                  bubbleAnimating === bubble.id 
+                    ? 'scale-110 border-blue-400 shadow-xl' 
+                    : 'border-blue-100 hover:border-blue-300'
+                }`}
+              >
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center space-x-2">
-                    <Heart className="h-4 w-4 text-red-500" />
+                    <div className="relative">
+                      <Heart className="h-5 w-5 text-red-500" />
+                      <Sparkles className="h-3 w-3 text-yellow-500 absolute -top-1 -right-1 animate-pulse" />
+                    </div>
                     <span className="font-medium">Emotion: {bubble.emotion}</span>
+                    {bubble.emotionIntensity >= 7 && (
+                      <Badge variant="destructive" className="text-xs">
+                        High Intensity ({bubble.emotionIntensity}/10)
+                      </Badge>
+                    )}
                   </div>
                   <span className="text-sm text-gray-500">
                     <Clock className="h-3 w-3 inline mr-1" />
@@ -92,8 +125,20 @@ export default function EmotionBubbleNotification({
                   </span>
                 </div>
                 
-                <p className="text-sm text-gray-600 mb-3">
+                <p className="text-sm text-gray-600 mb-2">
                   Your partner wants to share their emotional experience with you.
+                </p>
+                
+                {/* Show timing info */}
+                <p className="text-xs text-gray-500 mb-3">
+                  Started feeling this: {
+                    bubble.emotionTiming === '10min' ? '10 minutes ago' :
+                    bubble.emotionTiming === '1hour' ? 'An hour ago' :
+                    bubble.emotionTiming === 'hours' ? 'Several hours ago' :
+                    bubble.emotionTiming === 'yesterday' ? 'Yesterday' :
+                    bubble.emotionTiming === '2days' ? 'Two days ago' :
+                    'More than 3 days ago'
+                  }
                 </p>
                 
                 {!bubble.partnerEmotionCheck ? (
@@ -113,13 +158,24 @@ export default function EmotionBubbleNotification({
                 
                 <Button
                   onClick={() => handleViewAttempt(bubble)}
-                  className="w-full"
+                  className={`w-full ${
+                    !bubble.partnerEmotionCheck 
+                      ? 'bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600' 
+                      : 'bg-green-600 hover:bg-green-700'
+                  }`}
                   data-testid={`button-view-bubble-${bubble.id}`}
                 >
-                  {!bubble.partnerEmotionCheck ? 
-                    "Complete Emotional Check-in First" : 
-                    "View Emotion Bubble Together"
-                  }
+                  {!bubble.partnerEmotionCheck ? (
+                    <>
+                      <Sparkles className="h-4 w-4 mr-2" />
+                      Click to "Pop" - Complete Your Check-in First
+                    </>
+                  ) : (
+                    <>
+                      <MessageCircle className="h-4 w-4 mr-2" />
+                      View Emotion Bubble Together
+                    </>
+                  )}
                 </Button>
               </div>
             ))}

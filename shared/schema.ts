@@ -30,12 +30,22 @@ export const emotionBubbles = pgTable("emotion_bubbles", {
   senderId: varchar("sender_id").notNull(), // User who created the bubble
   receiverId: varchar("receiver_id").notNull(), // Partner who will receive it
   emotion: text("emotion").notNull(),
+  // Context/Event fields
+  emotionTiming: text("emotion_timing").notNull(), // When emotion started
+  emotionIntensity: integer("emotion_intensity").notNull(), // 1-10 scale
+  dailyEffects: json("daily_effects").$type<string[]>().notNull().default([]), // How it affects daily life
+  eventDescription: text("event_description").notNull(), // Factual event description
+  emotionTrigger: text("emotion_trigger").notNull(), // Specific trigger
+  // Personal Reflection fields
   personalStory: text("personal_story").notNull(), // "What story am I telling myself..."
   constructiveExpression: text("constructive_expression").notNull(), // "Most constructive way..."
-  eventTrigger: text("event_trigger").notNull(), // "What was the event..."
+  // Partner Context
   partnerContribution: text("partner_contribution").notNull(), // "What did my partner do..."
+  // Metadata
+  informedMessage: text("informed_message").notNull(), // Message from JSON response
   status: text("status").notNull().default("pending"), // pending, viewed, resolved
   partnerEmotionCheck: json("partner_emotion_check"), // Partner's own emotion check before viewing
+  chatRoomId: varchar("chat_room_id"), // For couple dialogue
   createdAt: timestamp("created_at").notNull().default(sql`now()`),
 });
 

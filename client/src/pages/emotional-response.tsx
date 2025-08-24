@@ -9,6 +9,7 @@ import { apiRequest, queryClient } from '@/lib/queryClient';
 import { needDescriptions } from '@/types/test';
 import EmotionDialogueForm from '@/components/EmotionDialogueForm';
 import EmotionBubbleNotification from '@/components/EmotionBubbleNotification';
+import EmotionBubbleView from '@/components/EmotionBubbleView';
 import { Heart, AlertCircle, Users } from 'lucide-react';
 
 interface EmotionalResponseData {
@@ -39,6 +40,7 @@ export default function EmotionalResponsePage() {
   const [selectedEmotion, setSelectedEmotion] = useState<string | null>(null);
   const [currentResponse, setCurrentResponse] = useState<EmotionResponse | null>(null);
   const [showDialogueForm, setShowDialogueForm] = useState(false);
+  const [viewingBubble, setViewingBubble] = useState<any | null>(null);
 
   // Fetch emotional response data
   const { data: emotionalData, isLoading } = useQuery<EmotionalResponseData>({
@@ -88,10 +90,15 @@ export default function EmotionalResponsePage() {
       if (!user?.id || !user?.partnerId) {
         throw new Error('Partner not connected');
       }
+      
+      // Generate a chat room ID for this emotion bubble
+      const chatRoomId = `chat-${user.id}-${Date.now()}`;
+      
       const response = await apiRequest('POST', '/api/emotion-bubbles', {
         senderId: user.id,
         receiverId: user.partnerId,
         emotion: selectedEmotion,
+        chatRoomId,
         ...data
       });
       return response.json();
@@ -125,10 +132,13 @@ export default function EmotionalResponsePage() {
   };
 
   const handleViewBubble = (bubble: any) => {
-    // This would open a detailed view of the bubble
+    setViewingBubble(bubble);
+  };
+  
+  const handleStartDialogue = (chatRoomId: string) => {
     toast({
-      title: "Viewing Emotion Bubble",
-      description: "Opening shared emotional dialogue...",
+      title: "Chat Room Connected",
+      description: `Entering dialogue room: ${chatRoomId}`,
     });
   };
 
@@ -316,6 +326,16 @@ export default function EmotionalResponsePage() {
               </div>
             </CardContent>
           </Card>
+        )}
+        
+        {/* Emotion Bubble View Modal */}
+        {viewingBubble && (
+          <EmotionBubbleView
+            bubble={viewingBubble}
+            currentUserId={user.id}
+            onClose={() => setViewingBubble(null)}
+            onStartDialogue={handleStartDialogue}
+          />
         )}
       </main>
     </div>
