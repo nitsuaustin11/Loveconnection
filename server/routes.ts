@@ -530,8 +530,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
   const chatRooms = new Map<string, Set<WebSocket>>();
   const userConnections = new Map<WebSocket, { userId: string; username: string; roomId: string }>();
   
+  // Heartbeat to keep connections alive
+  const heartbeatInterval = setInterval(() => {
+    wss.clients.forEach((ws) => {
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.ping();
+      }
+    });
+  }, 30000);
+  
+  // Cleanup on server shutdown
+  process.on('SIGTERM', () => {
+    clearInterval(heartbeatInterval);
+    wss.clients.forEach((ws) => {
+      ws.close();
+    });
+  });
+  
   wss.on('connection', (ws) => {
-    console.log('New WebSocket connection');
     
     ws.on('message', async (message) => {
       try {
@@ -550,7 +566,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           }
           chatRooms.get(roomId)!.add(ws);
           
-          console.log(`User ${username} joined room ${roomId}`);
+          // User joined room
           
           // Notify others in room
           const joinMessage = {
@@ -636,11 +652,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
               });
             }
           } catch (error) {
-            console.error('AI generation error:', error);
+            if (process.env.NODE_ENV === 'development') {
+              console.error('AI generation error:', error);
+            }
           }
         }
       } catch (error) {
-        console.error('WebSocket message error:', error);
+        if (process.env.NODE_ENV === 'development') {
+          console.error('WebSocket message error:', error);
+        }
       }
     });
     
@@ -656,12 +676,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
           }
         }
         userConnections.delete(ws);
-        console.log(`User ${userInfo.username} left room ${userInfo.roomId}`);
+        // User left room
       }
     });
     
     ws.on('error', (error) => {
-      console.error('WebSocket error:', error);
+      if (process.env.NODE_ENV === 'development') {
+        console.error('WebSocket error:', error);
+      }
     });
   });
   

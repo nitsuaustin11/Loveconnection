@@ -81,6 +81,9 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
   useEffect(() => {
     if (!bubble.chatRoomId || !bubble.partnerEmotionCheck || initialSummariesGenerated) return;
 
+    // Prevent multiple runs
+    setInitialSummariesGenerated(true);
+    
     const generateInitialConversation = async () => {
       try {
         const isInitiator = user?.id === bubble.senderId;
@@ -155,11 +158,15 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
   useEffect(() => {
     if (!bubble.chatRoomId) return;
 
+    let isSubscribed = true;
+    let reconnectTimeout: NodeJS.Timeout;
+    let socket: WebSocket | null = null;
+
     // Load existing messages
     const loadMessages = async () => {
       try {
         const response = await fetch(`/api/chat-messages/${bubble.chatRoomId}`);
-        if (response.ok) {
+        if (response.ok && isSubscribed) {
           const data = await response.json();
           const loadedMessages = data.map((msg: any) => ({
             id: msg.id,
@@ -172,81 +179,108 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
           setMessages(loadedMessages);
         }
       } catch (err) {
-        console.error('Failed to load messages:', err);
+        if (isSubscribed) {
+          toast({
+            title: "Failed to load messages",
+            description: "Please refresh the page",
+            variant: "destructive"
+          });
+        }
       }
     };
 
-    loadMessages();
+    // Connect to WebSocket with reconnection logic
+    const connectWebSocket = () => {
+      if (!isSubscribed) return;
+      
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const wsUrl = `${protocol}//${window.location.host}/ws`;
+      socket = new WebSocket(wsUrl);
 
-    // Connect to WebSocket
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsUrl = `${protocol}//${window.location.host}/ws`;
-    const socket = new WebSocket(wsUrl);
+      socket.onopen = () => {
+        if (!isSubscribed) return;
+        setWsConnected(true);
+        // Join the specific chat room
+        socket?.send(JSON.stringify({
+          type: 'join',
+          roomId: bubble.chatRoomId,
+          userId: user?.id,
+          username: user?.username
+        }));
+      };
 
-    socket.onopen = () => {
-      console.log('WebSocket connected');
-      setWsConnected(true);
-      // Join the specific chat room
-      socket.send(JSON.stringify({
-        type: 'join',
-        roomId: bubble.chatRoomId,
-        userId: user?.id,
-        username: user?.username
-      }));
-    };
-
-    socket.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-        console.log('Received message:', data);
-        
-        if (data.type === 'message') {
-          const newMsg: Message = {
-            id: data.id,
-            text: data.text,
-            senderId: data.senderId,
-            senderName: data.senderName,
-            timestamp: new Date(data.timestamp),
-            isAI: data.isAI || false
-          };
+      socket.onmessage = (event) => {
+        if (!isSubscribed) return;
+        try {
+          const data = JSON.parse(event.data);
           
-          // Remove loading indicator if this is an AI message
-          if (data.isAI) {
-            setMessages(prev => prev.filter(m => !m.isLoading));
-          }
-          
-          setMessages(prev => [...prev, newMsg]);
-        } else if (data.type === 'system') {
-          // Handle system messages
-          const sysMsg: Message = {
-            id: `sys-${Date.now()}`,
-            text: data.text,
-            senderId: 'system',
-            senderName: 'System',
-            timestamp: new Date(),
-            isAI: false
-          };
-          setMessages(prev => [...prev, sysMsg]);
+          if (data.type === 'message') {
+            const newMsg: Message = {
+              id: data.id,
+              text: data.text,
+              senderId: data.senderId,
+              senderName: data.senderName,
+              timestamp: new Date(data.timestamp),
+              isAI: data.isAI || false
+            };
+            
+            // Remove loading indicator if this is an AI message
+            if (data.isAI) {
+              setMessages(prev => prev.filter(m => !m.isLoading));
+            }
+            
+            // Prevent duplicate messages
+            setMessages(prev => {
+              const exists = prev.some(m => m.id === newMsg.id);
+              return exists ? prev : [...prev, newMsg];
+            });
+          } else if (data.type === 'system') {
+            // Handle system messages
+            const sysMsg: Message = {
+              id: `sys-${Date.now()}-${Math.random()}`,
+              text: data.text,
+              senderId: 'system',
+              senderName: 'System',
+              timestamp: new Date(),
+              isAI: false
+            };
+            setMessages(prev => [...prev, sysMsg]);
         }
       } catch (error) {
         console.error('Error parsing message:', error);
       }
     };
 
-    socket.onerror = (error) => {
-      console.error('WebSocket error:', error);
-      setWsConnected(false);
+      socket.onerror = (error) => {
+        if (isSubscribed) {
+          setWsConnected(false);
+        }
+      };
+
+      socket.onclose = () => {
+        if (isSubscribed) {
+          setWsConnected(false);
+          // Attempt to reconnect after 3 seconds
+          reconnectTimeout = setTimeout(() => {
+            if (isSubscribed) {
+              connectWebSocket();
+            }
+          }, 3000);
+        }
+      };
+
+      setWs(socket);
     };
 
-    socket.onclose = () => {
-      console.log('WebSocket disconnected');
-      setWsConnected(false);
-    };
-
-    setWs(socket);
+    loadMessages();
+    connectWebSocket();
 
     return () => {
-      socket.close();
+      isSubscribed = false;
+      clearTimeout(reconnectTimeout);
+      if (socket && socket.readyState === WebSocket.OPEN) {
+        socket.close();
+      }
     };
   }, [bubble.chatRoomId, user?.id, user?.username]);
 
@@ -262,16 +296,25 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
       return;
     }
 
+    const trimmedMessage = newMessage.trim();
+    if (trimmedMessage.length > 1000) {
+      toast({
+        title: "Message too long",
+        description: "Please keep messages under 1000 characters",
+        variant: "destructive"
+      });
+      return;
+    }
+
     const message = {
       type: 'message',
       roomId: bubble.chatRoomId,
-      text: newMessage,
+      text: trimmedMessage,
       senderId: user?.id,
       senderName: user?.username,
       timestamp: new Date()
     };
 
-    console.log('Sending message:', message);
     ws.send(JSON.stringify(message));
     setNewMessage('');
   };
