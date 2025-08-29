@@ -5,6 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { needDescriptions } from '@/types/test';
 import { User, Calendar, Award, ArrowLeft } from 'lucide-react';
 import { Link } from 'wouter';
+import PartnerConnection from '@/components/PartnerConnection';
 
 export default function ProfilePage() {
   const { user, logout } = useAuth();
@@ -141,6 +142,11 @@ export default function ProfilePage() {
               )}
             </CardContent>
           </Card>
+        </div>
+
+        {/* Partner Connection Section */}
+        <div className="mt-6">
+          <PartnerConnection />
         </div>
 
         {/* Quick Actions */}

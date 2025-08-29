@@ -25,6 +25,15 @@ export const testSessions = pgTable("test_sessions", {
   updatedAt: timestamp("updated_at").notNull().default(sql`now()`),
 });
 
+export const partnerRequests = pgTable("partner_requests", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  fromUserId: varchar("from_user_id").notNull(), // User who sent the request
+  toUserId: varchar("to_user_id").notNull(), // User who will receive the request
+  status: text("status").notNull().default("pending"), // pending, accepted, rejected
+  createdAt: timestamp("created_at").notNull().default(sql`now()`),
+  respondedAt: timestamp("responded_at"),
+});
+
 export const emotionBubbles = pgTable("emotion_bubbles", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   senderId: varchar("sender_id").notNull(), // User who created the bubble
@@ -75,6 +84,15 @@ export const insertEmotionBubbleSchema = createInsertSchema(emotionBubbles).omit
 });
 
 export type InsertEmotionBubble = z.infer<typeof insertEmotionBubbleSchema>;
+
+export const insertPartnerRequestSchema = createInsertSchema(partnerRequests).omit({
+  id: true,
+  createdAt: true,
+  respondedAt: true,
+});
+
+export type PartnerRequest = typeof partnerRequests.$inferSelect;
+export type InsertPartnerRequest = z.infer<typeof insertPartnerRequestSchema>;
 
 export const questionSchema = z.object({
   id: z.number(),

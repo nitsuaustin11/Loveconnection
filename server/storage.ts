@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type TestSession, type InsertTestSession, type UpdateTestSession, type EmotionBubble, type InsertEmotionBubble } from "@shared/schema";
+import { type User, type InsertUser, type TestSession, type InsertTestSession, type UpdateTestSession, type EmotionBubble, type InsertEmotionBubble, type PartnerRequest, type InsertPartnerRequest } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -13,17 +13,23 @@ export interface IStorage {
   createEmotionBubble(bubble: InsertEmotionBubble): Promise<EmotionBubble>;
   getEmotionBubbles(userId: string): Promise<EmotionBubble[]>;
   updateEmotionBubble(id: string, updates: Partial<EmotionBubble>): Promise<EmotionBubble | undefined>;
+  createPartnerRequest(request: InsertPartnerRequest): Promise<PartnerRequest>;
+  getPartnerRequests(userId: string): Promise<PartnerRequest[]>;
+  updatePartnerRequest(id: string, updates: Partial<PartnerRequest>): Promise<PartnerRequest | undefined>;
+  getPartnerRequestByUsers(fromUserId: string, toUserId: string): Promise<PartnerRequest | undefined>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
   private testSessions: Map<string, TestSession>;
   private emotionBubbles: Map<string, EmotionBubble>;
+  private partnerRequests: Map<string, PartnerRequest>;
 
   constructor() {
     this.users = new Map();
     this.testSessions = new Map();
     this.emotionBubbles = new Map();
+    this.partnerRequests = new Map();
     
     // Create a pre-generated fake user for testing
     this.createFakeUser();
@@ -41,7 +47,7 @@ export class MemStorage implements IStorage {
       secondaryNeed: "Variety",
       personalityType: "CV",
       completedTestAt: new Date("2024-01-15T10:30:00Z"),
-      partnerId: partnerUserId,
+      partnerId: null, // Not connected by default
     };
     
     const partnerUser: User = {
@@ -52,7 +58,7 @@ export class MemStorage implements IStorage {
       secondaryNeed: "Growth",
       personalityType: "LG",
       completedTestAt: new Date("2024-01-15T10:30:00Z"),
-      partnerId: fakeUserId,
+      partnerId: null, // Not connected by default
     };
     
     this.users.set(fakeUserId, fakeUser);
@@ -174,6 +180,46 @@ export class MemStorage implements IStorage {
     
     this.emotionBubbles.set(id, updated);
     return updated;
+  }
+
+  async createPartnerRequest(request: InsertPartnerRequest): Promise<PartnerRequest> {
+    const id = randomUUID();
+    const partnerRequest: PartnerRequest = {
+      id,
+      ...request,
+      status: request.status || "pending",
+      createdAt: new Date(),
+      respondedAt: null,
+    };
+    this.partnerRequests.set(id, partnerRequest);
+    return partnerRequest;
+  }
+
+  async getPartnerRequests(userId: string): Promise<PartnerRequest[]> {
+    return Array.from(this.partnerRequests.values()).filter(
+      request => request.toUserId === userId || request.fromUserId === userId
+    );
+  }
+
+  async updatePartnerRequest(id: string, updates: Partial<PartnerRequest>): Promise<PartnerRequest | undefined> {
+    const existing = this.partnerRequests.get(id);
+    if (!existing) {
+      return undefined;
+    }
+
+    const updated: PartnerRequest = {
+      ...existing,
+      ...updates,
+    };
+    
+    this.partnerRequests.set(id, updated);
+    return updated;
+  }
+
+  async getPartnerRequestByUsers(fromUserId: string, toUserId: string): Promise<PartnerRequest | undefined> {
+    return Array.from(this.partnerRequests.values()).find(
+      request => request.fromUserId === fromUserId && request.toUserId === toUserId
+    );
   }
 }
 

@@ -154,23 +154,111 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Partner Connection Routes
-  app.post("/api/users/:id/connect-partner", async (req, res) => {
+  // Partner Request Routes
+  app.post("/api/partner-requests", async (req, res) => {
     try {
-      const { partnerUsername } = req.body;
-      const partner = await storage.getUserByUsername(partnerUsername);
+      const { fromUserId, toUsername } = req.body;
       
-      if (!partner) {
-        return res.status(404).json({ message: "Partner not found" });
+      // Find the target user by username
+      const toUser = await storage.getUserByUsername(toUsername);
+      if (!toUser) {
+        return res.status(404).json({ message: "User not found" });
       }
       
-      // Update both users to link them
-      await storage.updateUser(req.params.id, { partnerId: partner.id });
-      await storage.updateUser(partner.id, { partnerId: req.params.id });
+      // Check if request already exists
+      const existingRequest = await storage.getPartnerRequestByUsers(fromUserId, toUser.id);
+      if (existingRequest) {
+        return res.status(400).json({ message: "Partner request already sent" });
+      }
       
-      res.json({ message: "Partner connected successfully", partnerId: partner.id });
+      // Check if users are already partners
+      const fromUser = await storage.getUser(fromUserId);
+      if (fromUser?.partnerId === toUser.id) {
+        return res.status(400).json({ message: "Already partners" });
+      }
+      
+      // Create the partner request
+      const request = await storage.createPartnerRequest({
+        fromUserId,
+        toUserId: toUser.id,
+        status: "pending"
+      });
+      
+      res.json(request);
     } catch (error) {
-      res.status(400).json({ message: "Failed to connect partner" });
+      console.error("Error creating partner request:", error);
+      res.status(500).json({ message: "Failed to send partner request" });
+    }
+  });
+
+  app.get("/api/partner-requests/:userId", async (req, res) => {
+    try {
+      const requests = await storage.getPartnerRequests(req.params.userId);
+      
+      // Enrich with usernames
+      const enrichedRequests = await Promise.all(requests.map(async request => {
+        const fromUser = await storage.getUser(request.fromUserId);
+        const toUser = await storage.getUser(request.toUserId);
+        return {
+          ...request,
+          fromUsername: fromUser?.username,
+          toUsername: toUser?.username
+        };
+      }));
+      
+      res.json(enrichedRequests);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get partner requests" });
+    }
+  });
+
+  app.patch("/api/partner-requests/:id/respond", async (req, res) => {
+    try {
+      const { status, userId } = req.body; // status should be "accepted" or "rejected"
+      
+      if (status !== "accepted" && status !== "rejected") {
+        return res.status(400).json({ message: "Invalid status" });
+      }
+      
+      // Update the request
+      const updatedRequest = await storage.updatePartnerRequest(req.params.id, {
+        status,
+        respondedAt: new Date()
+      });
+      
+      if (!updatedRequest) {
+        return res.status(404).json({ message: "Partner request not found" });
+      }
+      
+      // If accepted, update both users to be partners
+      if (status === "accepted") {
+        await storage.updateUser(updatedRequest.fromUserId, { partnerId: updatedRequest.toUserId });
+        await storage.updateUser(updatedRequest.toUserId, { partnerId: updatedRequest.fromUserId });
+      }
+      
+      res.json(updatedRequest);
+    } catch (error) {
+      console.error("Error responding to partner request:", error);
+      res.status(500).json({ message: "Failed to respond to partner request" });
+    }
+  });
+
+  app.delete("/api/partner-connections/:userId", async (req, res) => {
+    try {
+      const user = await storage.getUser(req.params.userId);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      
+      if (user.partnerId) {
+        // Disconnect both users
+        await storage.updateUser(user.id, { partnerId: null });
+        await storage.updateUser(user.partnerId, { partnerId: null });
+      }
+      
+      res.json({ message: "Partner disconnected successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to disconnect partner" });
     }
   });
 
