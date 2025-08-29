@@ -43,33 +43,17 @@ export default function EmotionDialogueForm({
   isPartnerResponse = false
 }: EmotionDialogueFormProps) {
   const { user } = useAuth();
-  
-  // Check if we're in dev mode
-  const isDevMode = process.env.NODE_ENV === 'development';
-  
-  // Dev mode auto-fill data
-  const devData = {
-    timing: '1hour',
-    intensity: 7,
-    effects: ['distracted', 'energy', 'irritable'],
-    event: 'Had a disagreement about weekend plans. I wanted to relax at home after a long work week, but my partner wanted to go out and socialize.',
-    trigger: 'My partner seemed dismissive when I expressed feeling exhausted and needing downtime.',
-    story: 'I\'ve been working overtime all week and was looking forward to recharging. When my partner pushed for going out anyway, I felt unheard and like my needs didn\'t matter.',
-    expression: 'I would like us to find a compromise where we both feel heard. Maybe we could have a quiet morning together and go out in the evening.',
-    contribution: 'They\'ve also been stressed at work and probably needed to blow off steam in their own way. They might not have realized how exhausted I really was.'
-  };
-  
-  // Context/Event state - with dev mode defaults
-  const [emotionTiming, setEmotionTiming] = useState(isDevMode ? devData.timing : '');
-  const [emotionIntensity, setEmotionIntensity] = useState([isDevMode ? devData.intensity : 5]);
-  const [dailyEffects, setDailyEffects] = useState<string[]>(isDevMode ? devData.effects : []);
-  const [eventDescription, setEventDescription] = useState(isDevMode ? devData.event : '');
-  const [emotionTrigger, setEmotionTrigger] = useState(isDevMode ? devData.trigger : '');
-  // Personal Reflection state - with dev mode defaults
-  const [personalStory, setPersonalStory] = useState(isDevMode ? devData.story : '');
-  const [constructiveExpression, setConstructiveExpression] = useState(isDevMode ? devData.expression : '');
-  // Partner Context state - with dev mode defaults
-  const [partnerContribution, setPartnerContribution] = useState(isDevMode ? devData.contribution : '');
+  // Context/Event state
+  const [emotionTiming, setEmotionTiming] = useState('');
+  const [emotionIntensity, setEmotionIntensity] = useState([5]);
+  const [dailyEffects, setDailyEffects] = useState<string[]>([]);
+  const [eventDescription, setEventDescription] = useState('');
+  const [emotionTrigger, setEmotionTrigger] = useState('');
+  // Personal Reflection state
+  const [personalStory, setPersonalStory] = useState('');
+  const [constructiveExpression, setConstructiveExpression] = useState('');
+  // Partner Context state
+  const [partnerContribution, setPartnerContribution] = useState('');
 
   const timingOptions = [
     { value: '10min', label: '10 minutes ago' },
@@ -131,16 +115,9 @@ export default function EmotionDialogueForm({
   return (
     <Card className="w-full max-w-3xl mx-auto">
       <CardHeader>
-        <CardTitle className="flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <MessageCircle className="h-6 w-6 text-blue-500" />
-            <span>{isPartnerResponse ? 'Your Emotional Check-In Response' : 'Create Emotion Dialogue'}</span>
-          </div>
-          {isDevMode && (
-            <span className="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">
-              Dev Mode - Auto-filled
-            </span>
-          )}
+        <CardTitle className="flex items-center space-x-2">
+          <MessageCircle className="h-6 w-6 text-blue-500" />
+          <span>{isPartnerResponse ? 'Your Emotional Check-In Response' : 'Create Emotion Dialogue'}</span>
         </CardTitle>
         <div className="text-sm text-secondary mt-2">
           <p>Current emotion: <strong>{emotion}</strong> - Seeking: <strong>{emotionData.desired}</strong></p>

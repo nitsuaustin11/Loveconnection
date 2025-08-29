@@ -83,34 +83,27 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
 
     const generateInitialSummaries = async () => {
       try {
-        // Get unified partner summary with both partners' data
+        // Generate summary for each partner
+        const isInitiator = user?.id === bubble.senderId;
+        
+        // Get partner summary
         const response = await fetch('/api/partner-summary', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            userId: user?.id,
-            bubbleId: bubble.id
+            userId: isInitiator ? bubble.receiverId : bubble.senderId,
+            bubbleId: bubble.id,
+            isInitiator: !isInitiator
           })
         });
 
         if (response.ok) {
           const { summary } = await response.json();
-          if (summary && ws && wsConnected) {
-            // Send the summary as an AI message through WebSocket so both partners see it
-            ws.send(JSON.stringify({
-              type: 'ai-message',
-              roomId: bubble.chatRoomId,
-              text: summary,
-              senderId: 'ai-therapist',
-              senderName: 'Therapist',
-              timestamp: new Date(),
-              isAI: true
-            }));
-          } else if (summary) {
-            // Fallback: Add locally if WebSocket not ready
+          if (summary) {
+            // Add AI-generated summary message
             const summaryMessage: Message = {
               id: `summary-${Date.now()}`,
-              text: summary,
+              text: `Here's what your partner wants you to know: ${summary}`,
               senderId: 'ai-therapist',
               senderName: 'Therapist',
               timestamp: new Date(),
@@ -125,9 +118,8 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
       }
     };
 
-    // Delay slightly to ensure WebSocket is connected
-    setTimeout(generateInitialSummaries, 1000);
-  }, [bubble, user?.id, bubble.partnerEmotionCheck, wsConnected, ws]);
+    generateInitialSummaries();
+  }, [bubble, user?.id, initialSummariesGenerated]);
 
   // WebSocket connection and message handling
   useEffect(() => {
@@ -456,8 +448,8 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 overflow-hidden">
-      <Card className="w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+      <Card className="w-full max-w-6xl h-[90vh] flex flex-col">
         <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50 py-3">
           <CardTitle className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
@@ -476,9 +468,9 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
         </CardHeader>
 
         <CardContent className="flex-1 flex flex-col p-0 overflow-hidden">
-          <div className="flex flex-1 min-h-0">
+          <div className="flex flex-1 overflow-hidden">
             {/* Chat Messages - Left Side */}
-            <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+            <div className="flex-1 flex flex-col min-w-0">
               {/* Emotion Context Header */}
               <div className="p-3 bg-blue-50 border-b">
                 <div className="flex items-center justify-between">
@@ -590,7 +582,7 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
             </div>
 
             {/* Right Sidebar with Both Partners' Responses */}
-            <div className="w-80 bg-gray-50 border-l flex flex-col overflow-hidden">
+            <div className="w-80 bg-gray-50 border-l overflow-hidden flex flex-col">
               <div className="p-3 bg-white border-b">
                 <h3 className="font-semibold text-sm flex items-center">
                   <Heart className="h-4 w-4 mr-2 text-red-500" />

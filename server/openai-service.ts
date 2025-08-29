@@ -39,12 +39,9 @@ You analyze relationship dynamics based on each partner's core needs:
 - Growth: Need to expand, develop, and evolve
 - Contribution: Need to serve and give beyond oneself
 
-Provide empathetic, practical guidance that honors both partners' perspectives.
-IMPORTANT: Compile and analyze BOTH partners' complete emotional data to provide comprehensive insights.`;
+Provide empathetic, practical guidance that honors both partners' perspectives.`;
 
-  const partnerCheck = bubble.partnerEmotionCheck as any;
-  
-  const userPrompt = `Analyze this couple's current situation by compiling BOTH partners' emotional experiences:
+  const userPrompt = `Analyze this couple's current situation:
 
 Partner 1 (${user1.username}):
 - Primary Need: ${user1.primaryNeed}
@@ -52,28 +49,20 @@ Partner 1 (${user1.username}):
 - Current Emotion: ${bubble.emotion}
 - Emotion Intensity: ${bubble.emotionIntensity}/10
 - Started: ${bubble.emotionTiming}
-- Daily Effects: ${bubble.dailyEffects?.join(', ') || 'Not specified'}
-- Event Description: ${bubble.eventDescription}
-- Emotional Trigger: ${bubble.emotionTrigger}
+- Event: ${bubble.eventDescription}
+- Trigger: ${bubble.emotionTrigger}
 - Personal Story: ${bubble.personalStory}
 - How they want to express: ${bubble.constructiveExpression}
 - Partner's contribution to emotion: ${bubble.partnerContribution}
-- Informed Message: ${bubble.informedMessage || 'Not provided'}
 
 Partner 2 (${user2.username}):
 - Primary Need: ${user2.primaryNeed}
 - Secondary Need: ${user2.secondaryNeed}
-${partnerCheck ? `
-- Current Emotion: ${partnerCheck.emotion}
-- Emotion Intensity: ${partnerCheck.emotionIntensity}/10
-- Started: ${partnerCheck.emotionTiming}
-- Daily Effects: ${partnerCheck.dailyEffects?.join(', ') || 'Not specified'}
-- Event Description: ${partnerCheck.eventDescription}
-- Emotional Trigger: ${partnerCheck.emotionTrigger}
-- Personal Story: ${partnerCheck.personalStory}
-- How they want to express: ${partnerCheck.constructiveExpression}
-- Partner's contribution: ${partnerCheck.partnerContribution}
-- Informed Message: ${partnerCheck.informedMessage || 'Not provided'}
+${bubble.partnerEmotionCheck ? `
+- Current Emotion: ${(bubble.partnerEmotionCheck as any).emotion}
+- Emotion Intensity: ${(bubble.partnerEmotionCheck as any).emotionIntensity}/10
+- Event: ${(bubble.partnerEmotionCheck as any).eventDescription}
+- Personal Story: ${(bubble.partnerEmotionCheck as any).personalStory}
 ` : '- Has not yet shared their emotional state'}
 
 ${recentMessages ? `Recent conversation:
@@ -156,38 +145,23 @@ Provide a brief, natural therapist response that joins this conversation support
 }
 
 export async function generatePartnerSummary(
-  user1: User,
-  user2: User,
-  bubble: EmotionBubble
+  user: User,
+  bubble: EmotionBubble,
+  isInitiator: boolean
 ): Promise<string> {
-  const partnerCheck = bubble.partnerEmotionCheck as any;
+  const emotionData = isInitiator ? bubble : (bubble.partnerEmotionCheck as any);
+  if (!emotionData) return "";
   
-  if (!bubble || !partnerCheck) {
-    return "Waiting for both partners to share their emotional states.";
-  }
-  
-  const systemPrompt = `You are a warm, empathetic couples therapist.
-Create a personalized opening message that acknowledges BOTH partners' emotional states.
-Synthesize their experiences into a compassionate, unified summary that helps them understand each other.
-Keep it to 3-4 sentences that validate both perspectives and encourage healthy dialogue.`;
+  const systemPrompt = `You are helping someone understand their partner's emotional state.
+Create a brief, compassionate summary that helps them understand what their partner is experiencing.
+Focus on empathy and understanding. Keep it to 2-3 sentences.`;
 
-  const userPrompt = `Create a personalized summary that acknowledges BOTH partners' emotional experiences:
-
-${user1.username} (${user1.primaryNeed}/${user1.secondaryNeed}):
-- Feeling: ${bubble.emotion} (intensity ${bubble.emotionIntensity}/10)
-- Trigger: ${bubble.emotionTrigger}
-- Story: ${bubble.personalStory}
-- Needs: ${bubble.constructiveExpression}
-- Daily effects: ${bubble.dailyEffects?.join(', ')}
-
-${user2.username} (${user2.primaryNeed}/${user2.secondaryNeed}):
-- Feeling: ${partnerCheck.emotion} (intensity ${partnerCheck.emotionIntensity}/10)
-- Trigger: ${partnerCheck.emotionTrigger}
-- Story: ${partnerCheck.personalStory}
-- Needs: ${partnerCheck.constructiveExpression}
-- Daily effects: ${partnerCheck.dailyEffects?.join(', ')}
-
-Create a unified, personalized message that helps both partners understand each other's experiences.`
+  const userPrompt = `Summarize this emotional state for their partner to understand:
+- Feeling: ${emotionData.emotion} (intensity ${emotionData.emotionIntensity}/10)
+- Trigger: ${emotionData.emotionTrigger}
+- Their story: ${emotionData.personalStory}
+- What they need: ${emotionData.constructiveExpression}
+- Human needs: ${user.primaryNeed} and ${user.secondaryNeed}`;
 
   try {
     const response = await openai.chat.completions.create({
@@ -203,6 +177,6 @@ Create a unified, personalized message that helps both partners understand each 
     return response.choices[0].message.content || "";
   } catch (error) {
     console.error("Error generating partner summary:", error);
-    return `Both partners have shared their emotional experiences and are ready to connect.`;
+    return `Your partner is feeling ${emotionData.emotion} and would like to talk about what happened.`;
   }
 }

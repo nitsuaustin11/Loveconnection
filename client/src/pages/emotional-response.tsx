@@ -162,7 +162,7 @@ export default function EmotionalResponsePage() {
       
       toast({
         title: "Emotion Bubble Sent ✓",
-        description: "Your partner will be notified to complete their emotional check-in.",
+        description: "Your partner will be notified to complete their emotional check-in. You can access the chat room from the Chat Rooms page.",
       });
       
       // Reset all form state to allow sending another bubble
@@ -170,19 +170,12 @@ export default function EmotionalResponsePage() {
       setSelectedEmotion(null);
       setCurrentResponse(null);
       
-      // If partner has already checked in, open chat room immediately
-      if (bubble.partnerEmotionCheck) {
-        setTimeout(() => {
-          setChatRoomBubble(bubble);
-        }, 1500);
-      }
-      
       // Force refetch all bubble queries
       queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles', user?.id] });
       queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles', user?.partnerId] });
       queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles'] });
       
-      // Reload bubbles after a short delay to ensure data is fresh
+      // Optional: Reload bubbles after a short delay to ensure data is fresh
       setTimeout(() => {
         queryClient.refetchQueries({ queryKey: ['/api/emotion-bubbles', user?.id] });
       }, 500);
@@ -216,16 +209,16 @@ export default function EmotionalResponsePage() {
     },
     onSuccess: (updatedBubble) => {
       toast({
-        title: "Check-in Complete ✓",
-        description: "Opening chat room to connect with your partner...",
+        title: "Check-in Complete",
+        description: "You can now view your partner's emotion bubble together.",
       });
       setShowDialogueForm(false);
       setSelectedEmotion(null);
       setCurrentResponse(null);
       setRespondingToBubble(null);
       
-      // Immediately open the chat room
-      setChatRoomBubble(updatedBubble);
+      // Show the complete bubble view
+      setViewingBubble(updatedBubble);
       
       queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles'] });
       

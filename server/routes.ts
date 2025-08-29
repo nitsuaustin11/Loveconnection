@@ -149,7 +149,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Generate partner summary
   app.post("/api/partner-summary", async (req, res) => {
     try {
-      const { userId, bubbleId } = req.body;
+      const { userId, bubbleId, isInitiator } = req.body;
       
       const user = await storage.getUser(userId);
       const bubbles = await storage.getEmotionBubbles(userId);
@@ -159,15 +159,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Data not found" });
       }
       
-      // Get the partner user
-      const partnerId = bubble.senderId === userId ? bubble.receiverId : bubble.senderId;
-      const partner = await storage.getUser(partnerId);
-      
-      if (!partner) {
-        return res.status(404).json({ message: "Partner not found" });
-      }
-      
-      const summary = await generatePartnerSummary(user, partner, bubble);
+      const summary = await generatePartnerSummary(user, bubble, isInitiator);
       res.json({ summary });
     } catch (error) {
       console.error("Partner summary error:", error);
@@ -572,40 +564,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
           });
           
           // Send to all clients in room including sender
-          const room = chatRooms.get(userInfo.roomId);
-          if (room) {
-            room.forEach(client => {
-              if (client.readyState === WebSocket.OPEN) {
-                client.send(JSON.stringify(messageData));
-              }
-            });
-          }
-        } else if (data.type === 'ai-message') {
-          // Handle AI-generated summary messages
-          const userInfo = userConnections.get(ws);
-          if (!userInfo) return;
-          
-          // Save AI message
-          const aiMessage = await storage.createChatMessage({
-            roomId: data.roomId || userInfo.roomId,
-            senderId: data.senderId || "ai-therapist",
-            senderName: data.senderName || "Therapist",
-            text: data.text,
-            type: "ai",
-            metadata: null
-          });
-          
-          // Broadcast to all in room
-          const messageData = {
-            type: 'message',
-            id: aiMessage.id,
-            text: aiMessage.text,
-            senderId: aiMessage.senderId,
-            senderName: aiMessage.senderName,
-            timestamp: aiMessage.createdAt,
-            isAI: true
-          };
-          
           const room = chatRooms.get(userInfo.roomId);
           if (room) {
             room.forEach(client => {
