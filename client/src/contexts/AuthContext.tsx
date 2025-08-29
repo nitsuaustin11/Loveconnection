@@ -17,7 +17,6 @@ interface AuthContextType {
   register: (username: string, password: string) => Promise<boolean>;
   logout: () => void;
   updateUser: (updates: Partial<User>) => Promise<void>;
-  refreshUser: () => Promise<void>;
   isLoading: boolean;
 }
 
@@ -38,54 +37,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = async (username: string, password: string): Promise<boolean> => {
     try {
-      console.log('Attempting login for:', username);
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
-        credentials: 'include',
-      });
+      const response = await apiRequest('POST', '/api/auth/login', { username, password });
+      const data = await response.json();
       
       if (response.ok) {
-        const data = await response.json();
-        console.log('Login successful, user data:', data.user);
         setUser(data.user);
         localStorage.setItem('user', JSON.stringify(data.user));
         return true;
-      } else {
-        const errorData = await response.text();
-        console.error('Login failed:', response.status, errorData);
-        return false;
       }
+      return false;
     } catch (error) {
-      console.error('Login error:', error);
       return false;
     }
   };
 
   const register = async (username: string, password: string): Promise<boolean> => {
     try {
-      console.log('Attempting registration for:', username);
-      const response = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
-        credentials: 'include',
-      });
+      const response = await apiRequest('POST', '/api/auth/register', { username, password });
+      const data = await response.json();
       
       if (response.ok) {
-        const data = await response.json();
-        console.log('Registration successful, user data:', data.user);
         setUser(data.user);
         localStorage.setItem('user', JSON.stringify(data.user));
         return true;
-      } else {
-        const errorData = await response.text();
-        console.error('Registration failed:', response.status, errorData);
-        return false;
       }
+      return false;
     } catch (error) {
-      console.error('Registration error:', error);
       return false;
     }
   };
@@ -113,25 +90,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const refreshUser = async () => {
-    if (!user) return;
-    
-    try {
-      const response = await apiRequest('GET', `/api/users/${user.id}`);
-      const data = await response.json();
-      
-      if (response.ok) {
-        setUser(data);
-        localStorage.setItem('user', JSON.stringify(data));
-        console.log('User refreshed successfully:', data);
-      }
-    } catch (error) {
-      console.error('Failed to refresh user:', error);
-    }
-  };
-
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, updateUser, refreshUser, isLoading }}>
+    <AuthContext.Provider value={{ user, login, register, logout, updateUser, isLoading }}>
       {children}
     </AuthContext.Provider>
   );

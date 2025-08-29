@@ -22,7 +22,7 @@ interface PartnerRequest {
 }
 
 export default function PartnerConnection() {
-  const { user, refreshUser } = useAuth();
+  const { user } = useAuth();
   const { toast } = useToast();
   const [partnerUsername, setPartnerUsername] = useState('');
   const [showSendRequest, setShowSendRequest] = useState(false);
@@ -84,7 +84,7 @@ export default function PartnerConnection() {
       });
       return response.json();
     },
-    onSuccess: async (data, variables) => {
+    onSuccess: (data, variables) => {
       const action = variables.status === 'accepted' ? 'accepted' : 'rejected';
       toast({
         title: `Partner Request ${action}`,
@@ -93,12 +93,8 @@ export default function PartnerConnection() {
           : "Partner request has been declined.",
       });
       refetchRequests();
-      
-      // Refresh user data if accepted
-      if (variables.status === 'accepted') {
-        await refreshUser();
-        queryClient.invalidateQueries({ queryKey: ['/api/users', user?.partnerId] });
-      }
+      queryClient.invalidateQueries({ queryKey: ['/api/users/me'] });
+      window.location.reload(); // Reload to update partner status
     },
     onError: () => {
       toast({
@@ -115,13 +111,13 @@ export default function PartnerConnection() {
       const response = await apiRequest('DELETE', `/api/partner-connections/${user?.id}`);
       return response.json();
     },
-    onSuccess: async () => {
+    onSuccess: () => {
       toast({
         title: "Partner Disconnected",
         description: "You have been disconnected from your partner.",
       });
-      await refreshUser();
-      queryClient.invalidateQueries({ queryKey: ['/api/users', user?.partnerId] });
+      queryClient.invalidateQueries({ queryKey: ['/api/users/me'] });
+      window.location.reload(); // Reload to update partner status
     },
     onError: () => {
       toast({
