@@ -8,10 +8,36 @@ import emotionalResponseData from "../attached_assets/240 emotional responses_17
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
+  // Health check endpoint
+  app.get("/api/health", async (req, res) => {
+    try {
+      // Test database connection
+      const testQuery = await storage.getUserByUsername("__test__");
+      res.json({ 
+        status: "healthy",
+        database: "connected",
+        timestamp: new Date().toISOString()
+      });
+    } catch (error) {
+      console.error("Health check failed:", error);
+      res.status(503).json({ 
+        status: "unhealthy",
+        database: "disconnected",
+        error: error instanceof Error ? error.message : "Unknown error",
+        timestamp: new Date().toISOString()
+      });
+    }
+  });
+  
   // User Authentication Routes
   app.post("/api/auth/login", async (req, res) => {
     try {
       const { username, password } = req.body;
+      
+      if (!username || !password) {
+        return res.status(400).json({ message: "Username and password are required" });
+      }
+      
       const user = await storage.getUserByUsername(username);
       
       if (!user || user.password !== password) {
@@ -20,7 +46,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json({ user: { ...user, password: undefined } });
     } catch (error) {
-      res.status(500).json({ message: "Login failed" });
+      console.error("Login error:", error);
+      res.status(500).json({ 
+        message: "Login failed. Database connection may be unavailable.",
+        error: process.env.NODE_ENV === 'development' && error instanceof Error ? error.message : undefined
+      });
     }
   });
 
@@ -37,7 +67,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const user = await storage.createUser(userData);
       res.json({ user: { ...user, password: undefined } });
     } catch (error) {
-      res.status(400).json({ message: "Registration failed" });
+      console.error("Registration error:", error);
+      res.status(400).json({ 
+        message: "Registration failed. Database connection may be unavailable.",
+        error: process.env.NODE_ENV === 'development' && error instanceof Error ? error.message : undefined
+      });
     }
   });
 
