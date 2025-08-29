@@ -52,7 +52,14 @@ export class DatabaseStorage implements IStorage {
   async createTestSession(insertSession: InsertTestSession): Promise<TestSession> {
     const [session] = await db
       .insert(testSessions)
-      .values(insertSession)
+      .values({
+        ...insertSession,
+        responses: insertSession.responses || [],
+        scores: insertSession.scores || {},
+        currentQuestionIndex: insertSession.currentQuestionIndex || 0,
+        completed: insertSession.completed || 0,
+        userId: insertSession.userId || null
+      })
       .returning();
     return session;
   }
@@ -63,12 +70,22 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateTestSession(id: string, updates: UpdateTestSession): Promise<TestSession | undefined> {
+    const updateData: any = {
+      ...updates,
+      updatedAt: new Date(),
+    };
+    
+    // Ensure arrays are properly formatted
+    if (updates.responses) {
+      updateData.responses = updates.responses;
+    }
+    if (updates.scores) {
+      updateData.scores = updates.scores;
+    }
+    
     const [updated] = await db
       .update(testSessions)
-      .set({
-        ...updates,
-        updatedAt: new Date(),
-      })
+      .set(updateData)
       .where(eq(testSessions.id, id))
       .returning();
     return updated || undefined;
@@ -85,7 +102,12 @@ export class DatabaseStorage implements IStorage {
   async createEmotionBubble(insertBubble: InsertEmotionBubble): Promise<EmotionBubble> {
     const [bubble] = await db
       .insert(emotionBubbles)
-      .values(insertBubble)
+      .values({
+        ...insertBubble,
+        dailyEffects: insertBubble.dailyEffects || [],
+        status: insertBubble.status || "pending",
+        partnerEmotionCheck: insertBubble.partnerEmotionCheck || null
+      })
       .returning();
     return bubble;
   }
