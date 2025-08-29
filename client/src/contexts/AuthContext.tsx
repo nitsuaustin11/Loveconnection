@@ -39,17 +39,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = async (username: string, password: string): Promise<boolean> => {
     try {
       console.log('Attempting login for:', username);
-      const response = await apiRequest('POST', '/api/auth/login', { username, password });
-      const data = await response.json();
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+        credentials: 'include',
+      });
       
       if (response.ok) {
+        const data = await response.json();
         console.log('Login successful, user data:', data.user);
         setUser(data.user);
         localStorage.setItem('user', JSON.stringify(data.user));
         return true;
+      } else {
+        const errorData = await response.text();
+        console.error('Login failed:', response.status, errorData);
+        return false;
       }
-      console.log('Login response not ok:', response.status);
-      return false;
     } catch (error) {
       console.error('Login error:', error);
       return false;
@@ -59,17 +66,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const register = async (username: string, password: string): Promise<boolean> => {
     try {
       console.log('Attempting registration for:', username);
-      const response = await apiRequest('POST', '/api/auth/register', { username, password });
-      const data = await response.json();
+      const response = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+        credentials: 'include',
+      });
       
       if (response.ok) {
+        const data = await response.json();
         console.log('Registration successful, user data:', data.user);
         setUser(data.user);
         localStorage.setItem('user', JSON.stringify(data.user));
         return true;
+      } else {
+        const errorData = await response.text();
+        console.error('Registration failed:', response.status, errorData);
+        return false;
       }
-      console.log('Registration response not ok:', response.status);
-      return false;
     } catch (error) {
       console.error('Registration error:', error);
       return false;
