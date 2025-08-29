@@ -180,3 +180,83 @@ Focus on empathy and understanding. Keep it to 2-3 sentences.`;
     return `Your partner is feeling ${emotionData.emotion} and would like to talk about what happened.`;
   }
 }
+
+export async function generateConversationStarter(
+  sender: User,
+  receiver: User,
+  bubble: EmotionBubble
+): Promise<{ senderIntro: string; receiverIntro: string; starterPrompts: string[] }> {
+  // the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
+  const senderEmotion = bubble;
+  const receiverEmotion = bubble.partnerEmotionCheck as any;
+  
+  if (!senderEmotion || !receiverEmotion) {
+    return {
+      senderIntro: "Let's talk about how you're feeling.",
+      receiverIntro: "Your partner wants to share their feelings with you.",
+      starterPrompts: ["How are you feeling right now?", "What's on your mind?"]
+    };
+  }
+
+  const systemPrompt = `You are a compassionate couples therapist helping two partners start a difficult conversation.
+Both partners have shared their emotional states and need help bridging understanding.
+Create personalized introductions and conversation starters that acknowledge both perspectives.
+Be warm, validating, and focus on fostering connection.`;
+
+  const userPrompt = `Help these partners start their conversation:
+
+Partner 1 (${sender.primaryNeed}/${sender.secondaryNeed} personality):
+- Feeling: ${senderEmotion.emotion} (${senderEmotion.emotionIntensity}/10 intensity)
+- Situation: ${senderEmotion.eventDescription}
+- Trigger: ${senderEmotion.emotionTrigger}
+- Their need: ${senderEmotion.constructiveExpression}
+- Internal experience: ${senderEmotion.personalStory}
+
+Partner 2 (${receiver.primaryNeed}/${receiver.secondaryNeed} personality):
+- Feeling: ${receiverEmotion.emotion} (${receiverEmotion.emotionIntensity}/10 intensity)
+- Situation: ${receiverEmotion.eventDescription}
+- Trigger: ${receiverEmotion.emotionTrigger}
+- Their need: ${receiverEmotion.constructiveExpression}
+- Internal experience: ${receiverEmotion.personalStory}
+
+Create a JSON response with:
+1. "senderIntro": A 2-3 sentence message for Partner 1 that validates their feelings and helps them understand Partner 2's perspective
+2. "receiverIntro": A 2-3 sentence message for Partner 2 that validates their feelings and helps them understand Partner 1's perspective
+3. "starterPrompts": An array of 3 gentle conversation starters that could help them connect`;
+
+  try {
+    const response = await openai.chat.completions.create({
+      model: "gpt-5",
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt }
+      ],
+      response_format: { type: "json_object" },
+      temperature: 0.8,
+      max_tokens: 400
+    });
+
+    const result = JSON.parse(response.choices[0].message.content || "{}");
+    
+    return {
+      senderIntro: result.senderIntro || "Your feelings are valid. Let's explore this together.",
+      receiverIntro: result.receiverIntro || "Your partner is reaching out. Let's listen with an open heart.",
+      starterPrompts: result.starterPrompts || [
+        "Can you help me understand what you're experiencing?",
+        "What do you need from me right now?",
+        "How can we work through this together?"
+      ]
+    };
+  } catch (error) {
+    console.error("Error generating conversation starter:", error);
+    return {
+      senderIntro: `You're feeling ${senderEmotion.emotion} and your partner is feeling ${receiverEmotion.emotion}. Both of your feelings are valid.`,
+      receiverIntro: `Your partner is feeling ${senderEmotion.emotion} while you're feeling ${receiverEmotion.emotion}. Let's explore this together.`,
+      starterPrompts: [
+        "How are you feeling about what happened?",
+        "What would help you feel heard right now?",
+        "Can we take turns sharing our perspectives?"
+      ]
+    };
+  }
+}

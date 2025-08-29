@@ -5,7 +5,7 @@ import { storage } from "./storage";
 import { insertTestSessionSchema, updateTestSessionSchema, insertUserSchema, insertEmotionBubbleSchema, type Question, type TestResult, type User } from "@shared/schema";
 import questionsData from "../attached_assets/human_needs_personality_test_unique_weights_1756051020264.json";
 import emotionalResponseData from "../attached_assets/240 emotional responses_1756058133631.json";
-import { analyzeCouplesDynamics, generateTherapistMessage, generatePartnerSummary } from "./openai-service";
+import { analyzeCouplesDynamics, generateTherapistMessage, generatePartnerSummary, generateConversationStarter } from "./openai-service";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
@@ -164,6 +164,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Partner summary error:", error);
       res.status(500).json({ message: "Failed to generate partner summary" });
+    }
+  });
+
+  // Generate conversation starters
+  app.post("/api/conversation-starter", async (req, res) => {
+    try {
+      const { senderId, receiverId, bubbleId } = req.body;
+      
+      const sender = await storage.getUser(senderId);
+      const receiver = await storage.getUser(receiverId);
+      const bubbles = await storage.getEmotionBubbles(senderId);
+      const bubble = bubbles.find(b => b.id === bubbleId);
+      
+      if (!sender || !receiver || !bubble) {
+        return res.status(404).json({ message: "Data not found" });
+      }
+      
+      const starters = await generateConversationStarter(sender, receiver, bubble);
+      res.json(starters);
+    } catch (error) {
+      console.error("Conversation starter error:", error);
+      res.status(500).json({ message: "Failed to generate conversation starters" });
     }
   });
 

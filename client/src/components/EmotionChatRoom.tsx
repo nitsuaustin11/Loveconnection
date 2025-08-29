@@ -77,48 +77,78 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
     scrollToBottom();
   }, [messages]);
 
-  // Generate initial AI summaries when both partners have checked in
+  // Generate initial AI conversation starters when both partners have checked in
   useEffect(() => {
     if (!bubble.chatRoomId || !bubble.partnerEmotionCheck || initialSummariesGenerated) return;
 
-    const generateInitialSummaries = async () => {
+    const generateInitialConversation = async () => {
       try {
-        // Generate summary for each partner
         const isInitiator = user?.id === bubble.senderId;
+        const senderId = bubble.senderId;
+        const receiverId = bubble.receiverId;
         
-        // Get partner summary
-        const response = await fetch('/api/partner-summary', {
+        // Get conversation starters
+        const response = await fetch('/api/conversation-starter', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            userId: isInitiator ? bubble.receiverId : bubble.senderId,
-            bubbleId: bubble.id,
-            isInitiator: !isInitiator
+            senderId,
+            receiverId,
+            bubbleId: bubble.id
           })
         });
 
         if (response.ok) {
-          const { summary } = await response.json();
-          if (summary) {
-            // Add AI-generated summary message
-            const summaryMessage: Message = {
-              id: `summary-${Date.now()}`,
-              text: `Here's what your partner wants you to know: ${summary}`,
+          const starters = await response.json();
+          const messages: Message[] = [];
+          
+          // Add welcome message
+          messages.push({
+            id: `welcome-${Date.now()}`,
+            text: "Both of you have shared your emotional states. I'm here to help you connect and understand each other better.",
+            senderId: 'ai-therapist',
+            senderName: 'Therapist',
+            timestamp: new Date(),
+            isAI: true
+          });
+          
+          // Add personalized intro for current user
+          const intro = isInitiator ? starters.senderIntro : starters.receiverIntro;
+          if (intro) {
+            messages.push({
+              id: `intro-${Date.now()}-${Math.random()}`,
+              text: intro,
+              senderId: 'ai-therapist',
+              senderName: 'Therapist (to you)',
+              timestamp: new Date(),
+              isAI: true
+            });
+          }
+          
+          // Add conversation starters
+          if (starters.starterPrompts && starters.starterPrompts.length > 0) {
+            const promptsText = "Here are some ways to start your conversation:\n\n" + 
+              starters.starterPrompts.map((p: string, i: number) => `${i + 1}. "${p}"`).join('\n');
+            
+            messages.push({
+              id: `prompts-${Date.now()}`,
+              text: promptsText,
               senderId: 'ai-therapist',
               senderName: 'Therapist',
               timestamp: new Date(),
               isAI: true
-            };
-            setMessages(prev => [...prev, summaryMessage]);
+            });
           }
+          
+          setMessages(prev => [...prev, ...messages]);
         }
         setInitialSummariesGenerated(true);
       } catch (error) {
-        console.error('Failed to generate initial summaries:', error);
+        console.error('Failed to generate initial conversation:', error);
       }
     };
 
-    generateInitialSummaries();
+    generateInitialConversation();
   }, [bubble, user?.id, initialSummariesGenerated]);
 
   // WebSocket connection and message handling
@@ -275,7 +305,16 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
     };
     setMessages(prev => [...prev, loadingMsg]);
     
-    const context = `Both partners have shared their emotions. ${user?.username} feels ${bubble.emotion}, while their partner feels ${bubble.partnerEmotionCheck?.emotion || 'unknown'}.`;
+    const isInitiator = user?.id === bubble.senderId;
+    const myEmotion = isInitiator ? bubble : bubble.partnerEmotionCheck;
+    const partnerEmotion = isInitiator ? bubble.partnerEmotionCheck : bubble;
+    
+    const context = `Context: Both partners are experiencing emotional challenges.
+${user?.username} is feeling ${myEmotion?.emotion} (intensity ${myEmotion?.emotionIntensity}/10) due to: "${myEmotion?.emotionTrigger}".
+Their partner is feeling ${partnerEmotion?.emotion} (intensity ${partnerEmotion?.emotionIntensity}/10) due to: "${partnerEmotion?.emotionTrigger}".
+${user?.username} wants: "${myEmotion?.constructiveExpression}".
+Partner wants: "${partnerEmotion?.constructiveExpression}".
+Help them bridge understanding and connect.`;
     
     ws.send(JSON.stringify({
       type: 'ai-request',
