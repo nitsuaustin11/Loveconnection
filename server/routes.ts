@@ -5,6 +5,7 @@ import { storage } from "./storage";
 import { insertTestSessionSchema, updateTestSessionSchema, insertUserSchema, insertEmotionBubbleSchema, type Question, type TestResult, type User } from "@shared/schema";
 import questionsData from "../attached_assets/human_needs_personality_test_unique_weights_1756051020264.json";
 import emotionalResponseData from "../attached_assets/240 emotional responses_1756058133631.json";
+import { analyzeCouplesDynamics, generateTherapistMessage } from "./openai-service";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
@@ -132,6 +133,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(response);
     } catch (error) {
       res.status(500).json({ message: "Failed to get emotional response" });
+    }
+  });
+
+  // Get chat messages for a room
+  app.get("/api/chat-messages/:roomId", async (req, res) => {
+    try {
+      const messages = await storage.getChatMessages(req.params.roomId);
+      res.json(messages);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch chat messages" });
+    }
+  });
+
+  // Get AI analysis for a couple
+  app.post("/api/ai-analysis", async (req, res) => {
+    try {
+      const { userId1, userId2, bubbleId } = req.body;
+      
+      const user1 = await storage.getUser(userId1);
+      const user2 = await storage.getUser(userId2);
+      const bubbles = await storage.getEmotionBubbles(userId1);
+      const bubble = bubbles.find(b => b.id === bubbleId);
+      
+      if (!user1 || !user2 || !bubble) {
+        return res.status(404).json({ message: "Data not found" });
+      }
+      
+      // Get recent chat messages if available
+      let recentMessages: string[] = [];
+      if (bubble.chatRoomId) {
+        const messages = await storage.getChatMessages(bubble.chatRoomId);
+        recentMessages = messages.slice(-10).map(m => `${m.senderName}: ${m.text}`);
+      }
+      
+      const analysis = await analyzeCouplesDynamics(user1, user2, bubble, recentMessages);
+      res.json(analysis);
+    } catch (error) {
+      console.error("AI analysis error:", error);
+      res.status(500).json({ message: "Failed to generate AI analysis" });
     }
   });
 
@@ -450,7 +490,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   wss.on('connection', (ws) => {
     console.log('New WebSocket connection');
     
-    ws.on('message', (message) => {
+    ws.on('message', async (message) => {
       try {
         const data = JSON.parse(message.toString());
         
@@ -492,6 +532,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
             timestamp: new Date()
           };
           
+          // Persist message to database
+          await storage.createChatMessage({
+            roomId: userInfo.roomId,
+            senderId: data.senderId,
+            senderName: data.senderName,
+            text: data.text,
+            type: "user",
+            metadata: null
+          });
+          
           // Send to all clients in room including sender
           const room = chatRooms.get(userInfo.roomId);
           if (room) {
@@ -500,6 +550,50 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 client.send(JSON.stringify(messageData));
               }
             });
+          }
+        } else if (data.type === 'ai-request') {
+          // Generate AI therapist message
+          const userInfo = userConnections.get(ws);
+          if (!userInfo) return;
+          
+          try {
+            // Get recent messages for context
+            const messages = await storage.getChatMessages(userInfo.roomId);
+            const recentMessages = messages.slice(-10).map(m => `${m.senderName}: ${m.text}`);
+            
+            const aiResponse = await generateTherapistMessage(data.context || "", recentMessages);
+            
+            // Save AI message
+            const aiMessage = await storage.createChatMessage({
+              roomId: userInfo.roomId,
+              senderId: "ai-therapist",
+              senderName: "Therapist",
+              text: aiResponse,
+              type: "ai",
+              metadata: { context: data.context }
+            });
+            
+            // Broadcast AI message to room
+            const messageData = {
+              type: 'message',
+              id: aiMessage.id,
+              text: aiMessage.text,
+              senderId: aiMessage.senderId,
+              senderName: aiMessage.senderName,
+              timestamp: aiMessage.createdAt,
+              isAI: true
+            };
+            
+            const room = chatRooms.get(userInfo.roomId);
+            if (room) {
+              room.forEach(client => {
+                if (client.readyState === WebSocket.OPEN) {
+                  client.send(JSON.stringify(messageData));
+                }
+              });
+            }
+          } catch (error) {
+            console.error('AI generation error:', error);
           }
         }
       } catch (error) {

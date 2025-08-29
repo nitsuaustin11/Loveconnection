@@ -58,6 +58,18 @@ export const emotionBubbles = pgTable("emotion_bubbles", {
   createdAt: timestamp("created_at").notNull().default(sql`now()`),
 });
 
+// Chat messages table for persisting chat room messages
+export const chatMessages = pgTable("chat_messages", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  roomId: varchar("room_id").notNull(), // Chat room ID
+  senderId: varchar("sender_id").notNull(), // User who sent the message
+  senderName: text("sender_name").notNull(),
+  text: text("text").notNull(),
+  type: text("type").notNull().default("user"), // user, ai, system
+  metadata: json("metadata"), // For AI analysis data
+  createdAt: timestamp("created_at").notNull().default(sql`now()`),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
@@ -93,6 +105,15 @@ export const insertPartnerRequestSchema = createInsertSchema(partnerRequests).om
 
 export type PartnerRequest = typeof partnerRequests.$inferSelect;
 export type InsertPartnerRequest = z.infer<typeof insertPartnerRequestSchema>;
+
+// Chat message types
+export const insertChatMessageSchema = createInsertSchema(chatMessages).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type ChatMessage = typeof chatMessages.$inferSelect;
+export type InsertChatMessage = z.infer<typeof insertChatMessageSchema>;
 
 export const questionSchema = z.object({
   id: z.number(),

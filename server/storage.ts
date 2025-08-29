@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type TestSession, type InsertTestSession, type UpdateTestSession, type EmotionBubble, type InsertEmotionBubble, type PartnerRequest, type InsertPartnerRequest } from "@shared/schema";
+import { type User, type InsertUser, type TestSession, type InsertTestSession, type UpdateTestSession, type EmotionBubble, type InsertEmotionBubble, type PartnerRequest, type InsertPartnerRequest, type ChatMessage, type InsertChatMessage } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -17,6 +17,8 @@ export interface IStorage {
   getPartnerRequests(userId: string): Promise<PartnerRequest[]>;
   updatePartnerRequest(id: string, updates: Partial<PartnerRequest>): Promise<PartnerRequest | undefined>;
   getPartnerRequestByUsers(fromUserId: string, toUserId: string): Promise<PartnerRequest | undefined>;
+  createChatMessage(message: InsertChatMessage): Promise<ChatMessage>;
+  getChatMessages(roomId: string): Promise<ChatMessage[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -24,12 +26,14 @@ export class MemStorage implements IStorage {
   private testSessions: Map<string, TestSession>;
   private emotionBubbles: Map<string, EmotionBubble>;
   private partnerRequests: Map<string, PartnerRequest>;
+  private chatMessages: Map<string, ChatMessage>;
 
   constructor() {
     this.users = new Map();
     this.testSessions = new Map();
     this.emotionBubbles = new Map();
     this.partnerRequests = new Map();
+    this.chatMessages = new Map();
     
     // Create a pre-generated fake user for testing
     this.createFakeUser();
@@ -236,6 +240,25 @@ export class MemStorage implements IStorage {
     return Array.from(this.partnerRequests.values()).find(
       request => request.fromUserId === fromUserId && request.toUserId === toUserId
     );
+  }
+
+  async createChatMessage(message: InsertChatMessage): Promise<ChatMessage> {
+    const id = randomUUID();
+    const chatMessage: ChatMessage = {
+      id,
+      ...message,
+      type: message.type || "user",
+      metadata: message.metadata || null,
+      createdAt: new Date(),
+    };
+    this.chatMessages.set(id, chatMessage);
+    return chatMessage;
+  }
+
+  async getChatMessages(roomId: string): Promise<ChatMessage[]> {
+    return Array.from(this.chatMessages.values())
+      .filter(msg => msg.roomId === roomId)
+      .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
   }
 }
 

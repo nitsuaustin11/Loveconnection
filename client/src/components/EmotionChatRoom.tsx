@@ -7,7 +7,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
-import { MessageCircle, Send, Heart, Users, X, Info, User, Clock, AlertCircle } from 'lucide-react';
+import { MessageCircle, Send, Heart, Users, X, Info, User, Clock, AlertCircle, Brain, Sparkles } from 'lucide-react';
 
 interface Message {
   id: string;
@@ -15,6 +15,7 @@ interface Message {
   senderId: string;
   senderName: string;
   timestamp: Date;
+  isAI?: boolean;
 }
 
 interface EmotionChatRoomProps {
@@ -58,6 +59,9 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
   const [newMessage, setNewMessage] = useState('');
   const [ws, setWs] = useState<WebSocket | null>(null);
   const [activeResponseTab, setActiveResponseTab] = useState<'sender' | 'partner'>('sender');
+  const [showAIAnalysis, setShowAIAnalysis] = useState(false);
+  const [aiAnalysis, setAIAnalysis] = useState<any>(null);
+  const [loadingAI, setLoadingAI] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -70,6 +74,21 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
 
   useEffect(() => {
     if (!bubble.chatRoomId) return;
+
+    // Load existing messages
+    fetch(`/api/chat-messages/${bubble.chatRoomId}`)
+      .then(res => res.json())
+      .then(data => {
+        setMessages(data.map((msg: any) => ({
+          id: msg.id,
+          text: msg.text,
+          senderId: msg.senderId,
+          senderName: msg.senderName,
+          timestamp: new Date(msg.createdAt),
+          isAI: msg.type === 'ai'
+        })));
+      })
+      .catch(err => console.error('Failed to load messages:', err));
 
     // Connect to WebSocket
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -96,7 +115,8 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
             text: data.text,
             senderId: data.senderId,
             senderName: data.senderName,
-            timestamp: new Date(data.timestamp)
+            timestamp: new Date(data.timestamp),
+            isAI: data.isAI || false
           }]);
         }
       } catch (error) {
@@ -144,6 +164,54 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       sendMessage();
+    }
+  };
+
+  const requestAIHelp = () => {
+    if (!ws || !bubble.chatRoomId) return;
+    
+    const context = `Both partners have shared their emotions. ${user?.username} feels ${bubble.emotion}, while their partner feels ${bubble.partnerEmotionCheck?.emotion || 'unknown'}.`;
+    
+    ws.send(JSON.stringify({
+      type: 'ai-request',
+      roomId: bubble.chatRoomId,
+      context: context
+    }));
+    
+    toast({
+      title: "Therapist is joining",
+      description: "The AI therapist is analyzing your conversation..."
+    });
+  };
+
+  const getAIAnalysis = async () => {
+    setLoadingAI(true);
+    try {
+      const partnerId = bubble.senderId === user?.id ? bubble.receiverId : bubble.senderId;
+      const response = await fetch('/api/ai-analysis', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          userId1: user?.id,
+          userId2: partnerId,
+          bubbleId: bubble.id
+        })
+      });
+      
+      if (response.ok) {
+        const analysis = await response.json();
+        setAIAnalysis(analysis);
+        setShowAIAnalysis(true);
+      }
+    } catch (error) {
+      console.error('Failed to get AI analysis:', error);
+      toast({
+        title: "Analysis Error",
+        description: "Failed to get therapist analysis",
+        variant: "destructive"
+      });
+    } finally {
+      setLoadingAI(false);
     }
   };
 
@@ -337,16 +405,22 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
                 {messages.map((message) => (
                   <div
                     key={message.id}
-                    className={`mb-4 flex ${message.senderId === user?.id ? 'justify-end' : 'justify-start'}`}
+                    className={`mb-4 flex ${
+                      message.isAI ? 'justify-center' : 
+                      message.senderId === user?.id ? 'justify-end' : 'justify-start'
+                    }`}
                   >
                     <div
                       className={`max-w-[70%] rounded-lg p-3 ${
-                        message.senderId === user?.id
+                        message.isAI
+                          ? 'bg-gradient-to-r from-purple-100 to-pink-100 text-purple-900 border border-purple-200'
+                          : message.senderId === user?.id
                           ? 'bg-blue-500 text-white'
                           : 'bg-gray-100 text-gray-900'
                       }`}
                     >
-                      <div className="text-xs opacity-75 mb-1">
+                      <div className="text-xs opacity-75 mb-1 flex items-center">
+                        {message.isAI && <Brain className="h-3 w-3 mr-1" />}
                         {message.senderName}
                       </div>
                       <div className="break-words">{message.text}</div>
@@ -361,7 +435,7 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
 
               {/* Message Input */}
               <div className="p-4 border-t bg-white">
-                <div className="flex space-x-2">
+                <div className="flex space-x-2 mb-2">
                   <Input
                     value={newMessage}
                     onChange={(e) => setNewMessage(e.target.value)}
@@ -374,6 +448,27 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
                     disabled={!newMessage.trim()}
                   >
                     <Send className="h-4 w-4" />
+                  </Button>
+                </div>
+                {/* AI Controls */}
+                <div className="flex gap-2">
+                  <Button
+                    onClick={requestAIHelp}
+                    variant="outline"
+                    className="flex-1"
+                    disabled={!bubble.partnerEmotionCheck}
+                  >
+                    <Sparkles className="h-4 w-4 mr-2" />
+                    Ask Therapist to Join
+                  </Button>
+                  <Button
+                    onClick={getAIAnalysis}
+                    variant="outline"
+                    className="flex-1"
+                    disabled={loadingAI || !bubble.partnerEmotionCheck}
+                  >
+                    <Brain className="h-4 w-4 mr-2" />
+                    {loadingAI ? 'Analyzing...' : 'Get Full Analysis'}
                   </Button>
                 </div>
               </div>
@@ -425,6 +520,141 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
           </div>
         </CardContent>
       </Card>
+      
+      {/* AI Analysis Modal */}
+      {showAIAnalysis && aiAnalysis && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-[60]">
+          <Card className="w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <CardHeader className="bg-gradient-to-r from-purple-100 to-pink-100">
+              <CardTitle className="flex items-center justify-between">
+                <div className="flex items-center space-x-2">
+                  <Brain className="h-6 w-6 text-purple-600" />
+                  <span>Therapist's Relationship Analysis</span>
+                </div>
+                <Button variant="ghost" size="sm" onClick={() => setShowAIAnalysis(false)}>
+                  <X className="h-4 w-4" />
+                </Button>
+              </CardTitle>
+            </CardHeader>
+            
+            <CardContent className="space-y-6 pt-6">
+              {/* Summary */}
+              <div className="bg-blue-50 p-4 rounded-lg">
+                <h3 className="font-semibold text-blue-900 mb-2">Overview</h3>
+                <p className="text-sm text-blue-800">{aiAnalysis.summary}</p>
+              </div>
+              
+              {/* Individual Analysis */}
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="bg-green-50 p-4 rounded-lg">
+                  <h3 className="font-semibold text-green-900 mb-3">Your Analysis</h3>
+                  <div className="space-y-2">
+                    <div>
+                      <p className="text-xs text-gray-600">Emotional State:</p>
+                      <p className="text-sm">{aiAnalysis.person1Analysis?.emotionalState}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-600">Core Need Impact:</p>
+                      <p className="text-sm">{aiAnalysis.person1Analysis?.coreNeedImpact}</p>
+                    </div>
+                    {aiAnalysis.person1Analysis?.recommendations?.length > 0 && (
+                      <div>
+                        <p className="text-xs text-gray-600">Recommendations:</p>
+                        <ul className="text-sm list-disc list-inside">
+                          {aiAnalysis.person1Analysis.recommendations.map((rec: string, i: number) => (
+                            <li key={i}>{rec}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                </div>
+                
+                <div className="bg-orange-50 p-4 rounded-lg">
+                  <h3 className="font-semibold text-orange-900 mb-3">Partner's Analysis</h3>
+                  <div className="space-y-2">
+                    <div>
+                      <p className="text-xs text-gray-600">Emotional State:</p>
+                      <p className="text-sm">{aiAnalysis.person2Analysis?.emotionalState}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-gray-600">Core Need Impact:</p>
+                      <p className="text-sm">{aiAnalysis.person2Analysis?.coreNeedImpact}</p>
+                    </div>
+                    {aiAnalysis.person2Analysis?.recommendations?.length > 0 && (
+                      <div>
+                        <p className="text-xs text-gray-600">Recommendations:</p>
+                        <ul className="text-sm list-disc list-inside">
+                          {aiAnalysis.person2Analysis.recommendations.map((rec: string, i: number) => (
+                            <li key={i}>{rec}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+              
+              {/* Relationship Insights */}
+              <div className="bg-purple-50 p-4 rounded-lg">
+                <h3 className="font-semibold text-purple-900 mb-3">Relationship Insights</h3>
+                <div className="space-y-3">
+                  {aiAnalysis.relationshipInsights?.discrepancies?.length > 0 && (
+                    <div>
+                      <p className="text-sm font-medium text-gray-700">Discrepancies to Address:</p>
+                      <ul className="text-sm list-disc list-inside text-gray-600">
+                        {aiAnalysis.relationshipInsights.discrepancies.map((item: string, i: number) => (
+                          <li key={i}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  
+                  {aiAnalysis.relationshipInsights?.strengths?.length > 0 && (
+                    <div>
+                      <p className="text-sm font-medium text-gray-700">Relationship Strengths:</p>
+                      <ul className="text-sm list-disc list-inside text-gray-600">
+                        {aiAnalysis.relationshipInsights.strengths.map((item: string, i: number) => (
+                          <li key={i}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  
+                  {aiAnalysis.relationshipInsights?.areasForGrowth?.length > 0 && (
+                    <div>
+                      <p className="text-sm font-medium text-gray-700">Areas for Growth:</p>
+                      <ul className="text-sm list-disc list-inside text-gray-600">
+                        {aiAnalysis.relationshipInsights.areasForGrowth.map((item: string, i: number) => (
+                          <li key={i}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </div>
+              
+              {/* Therapist Recommendations */}
+              {aiAnalysis.therapistRecommendations?.length > 0 && (
+                <div className="bg-yellow-50 p-4 rounded-lg">
+                  <h3 className="font-semibold text-yellow-900 mb-3 flex items-center">
+                    <Sparkles className="h-4 w-4 mr-2" />
+                    Therapist's Recommendations
+                  </h3>
+                  <ul className="space-y-2">
+                    {aiAnalysis.therapistRecommendations.map((rec: string, i: number) => (
+                      <li key={i} className="text-sm flex items-start">
+                        <span className="text-yellow-600 mr-2">•</span>
+                        <span>{rec}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      )}
     </div>
   );
 }
