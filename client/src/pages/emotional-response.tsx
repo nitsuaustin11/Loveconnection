@@ -121,7 +121,6 @@ export default function EmotionalResponsePage() {
         emotionTrigger: data.emotionTrigger,
         personalStory: data.personalStory,
         constructiveExpression: data.constructiveExpression,
-        unspokenFears: data.unspokenFears,
         partnerContribution: data.partnerContribution,
         informedMessage: data.informedMessage || '',
         status: 'pending'

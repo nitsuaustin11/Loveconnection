@@ -28,7 +28,6 @@ interface EmotionBubbleViewProps {
     emotionTrigger: string;
     personalStory: string;
     constructiveExpression: string;
-    unspokenFears?: string;
     partnerContribution: string;
     informedMessage: string;
     status: string;
@@ -139,9 +138,6 @@ export default function EmotionBubbleView({
                   <div className="text-sm text-green-700 space-y-2">
                     <p><strong>Their story:</strong> {bubble.partnerEmotionCheck.personalStory}</p>
                     <p><strong>Their constructive approach:</strong> {bubble.partnerEmotionCheck.constructiveExpression}</p>
-                    {bubble.partnerEmotionCheck.unspokenFears && (
-                      <p><strong>What they're not saying out of fear:</strong> {bubble.partnerEmotionCheck.unspokenFears}</p>
-                    )}
                     <p><strong>What they noticed:</strong> {bubble.partnerEmotionCheck.partnerContribution}</p>
                   </div>
                 </div>
@@ -195,13 +191,6 @@ export default function EmotionBubbleView({
                 <Label className="text-sm font-medium">Constructive expression:</Label>
                 <p className="mt-1 p-3 bg-green-50 rounded text-sm">{bubble.constructiveExpression}</p>
               </div>
-              
-              {bubble.unspokenFears && (
-                <div>
-                  <Label className="text-sm font-medium">What I'm not saying out of fear:</Label>
-                  <p className="mt-1 p-3 bg-orange-50 rounded text-sm italic">{bubble.unspokenFears}</p>
-                </div>
-              )}
             </div>
           </div>
 

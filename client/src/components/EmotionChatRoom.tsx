@@ -30,7 +30,6 @@ interface EmotionChatRoomProps {
     emotionTrigger: string;
     personalStory: string;
     constructiveExpression: string;
-    unspokenFears?: string;
     partnerContribution: string;
     informedMessage: string;
     status: string;
@@ -43,7 +42,6 @@ interface EmotionChatRoomProps {
       emotionTrigger: string;
       personalStory: string;
       constructiveExpression: string;
-      unspokenFears?: string;
       partnerContribution: string;
       informedMessage: string;
     };
@@ -251,13 +249,6 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
               <p className="text-xs text-gray-600 mb-1">Constructive approach:</p>
               <p className="text-sm bg-white p-2 rounded">{response.constructiveExpression}</p>
             </div>
-            
-            {response.unspokenFears && (
-              <div>
-                <p className="text-xs text-gray-600 mb-1">What I'm not saying out of fear:</p>
-                <p className="text-sm bg-white p-2 rounded italic">{response.unspokenFears}</p>
-              </div>
-            )}
           </div>
         </div>
 

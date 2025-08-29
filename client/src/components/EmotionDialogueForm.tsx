@@ -26,7 +26,6 @@ interface EmotionDialogueFormProps {
     // Personal Reflection
     personalStory: string;
     constructiveExpression: string;
-    unspokenFears: string;
     // Partner Context
     partnerContribution: string;
     // Include the emotional response message
@@ -53,7 +52,6 @@ export default function EmotionDialogueForm({
   // Personal Reflection state
   const [personalStory, setPersonalStory] = useState('');
   const [constructiveExpression, setConstructiveExpression] = useState('');
-  const [unspokenFears, setUnspokenFears] = useState('');
   // Partner Context state
   const [partnerContribution, setPartnerContribution] = useState('');
 
@@ -89,7 +87,7 @@ export default function EmotionDialogueForm({
     e.preventDefault();
     
     if (!emotionTiming || !eventDescription || !emotionTrigger || 
-        !personalStory || !constructiveExpression || !unspokenFears || !partnerContribution) {
+        !personalStory || !constructiveExpression || !partnerContribution) {
       return;
     }
 
@@ -101,7 +99,6 @@ export default function EmotionDialogueForm({
       emotionTrigger,
       personalStory,
       constructiveExpression,
-      unspokenFears,
       partnerContribution,
       informedMessage: emotionData.message
     });
@@ -278,24 +275,6 @@ export default function EmotionDialogueForm({
                 Focus on how to communicate in a way that brings you closer
               </p>
             </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="unspoken-fears">
-                What are you not saying about your emotional experience out of fear of hurting the other person?
-              </Label>
-              <Textarea
-                id="unspoken-fears"
-                placeholder="Example: I'm afraid to say that I feel unimportant because I don't want them to feel guilty..."
-                value={unspokenFears}
-                onChange={(e) => setUnspokenFears(e.target.value)}
-                className="min-h-[100px] bg-white"
-                required
-                data-testid="input-unspoken-fears"
-              />
-              <p className="text-xs text-gray-600">
-                Be honest about what you're holding back - this creates authentic understanding
-              </p>
-            </div>
           </div>
 
           {/* Partner Context Section - THIRD */}
@@ -338,7 +317,7 @@ export default function EmotionDialogueForm({
             <Button
               type="submit"
               disabled={!emotionTiming || !eventDescription || !emotionTrigger || 
-                       !personalStory || !constructiveExpression || !unspokenFears || !partnerContribution}
+                       !personalStory || !constructiveExpression || !partnerContribution}
               data-testid="button-send-bubble"
             >
               {isPartnerResponse ? 'Complete Check-In & View Together' : 'Send Emotion Bubble to Partner'}

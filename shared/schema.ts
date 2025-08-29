@@ -48,7 +48,6 @@ export const emotionBubbles = pgTable("emotion_bubbles", {
   // Personal Reflection fields
   personalStory: text("personal_story").notNull(), // "What story am I telling myself..."
   constructiveExpression: text("constructive_expression").notNull(), // "Most constructive way..."
-  unspokenFears: text("unspoken_fears").notNull().default(""), // "What are you not saying out of fear..."
   // Partner Context
   partnerContribution: text("partner_contribution").notNull(), // "What did my partner do..."
   // Metadata
