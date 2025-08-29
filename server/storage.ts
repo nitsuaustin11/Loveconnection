@@ -54,8 +54,8 @@ export class DatabaseStorage implements IStorage {
       .insert(testSessions)
       .values({
         ...insertSession,
-        responses: insertSession.responses || [],
-        scores: insertSession.scores || {},
+        responses: (insertSession.responses || []) as number[],
+        scores: (insertSession.scores || {}) as Record<string, number>,
         currentQuestionIndex: insertSession.currentQuestionIndex || 0,
         completed: insertSession.completed || 0,
         userId: insertSession.userId || null
@@ -104,7 +104,7 @@ export class DatabaseStorage implements IStorage {
       .insert(emotionBubbles)
       .values({
         ...insertBubble,
-        dailyEffects: insertBubble.dailyEffects || [],
+        dailyEffects: (insertBubble.dailyEffects || []) as string[],
         status: insertBubble.status || "pending",
         partnerEmotionCheck: insertBubble.partnerEmotionCheck || null
       })
@@ -268,13 +268,12 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const now = new Date();
     const session: TestSession = {
-      responses: [] as number[],
-      scores: {} as Record<string, number>,
-      currentQuestionIndex: 0,
-      completed: 0,
-      userId: null,
-      ...insertSession,
       id,
+      userId: insertSession.userId || null,
+      responses: (insertSession.responses || []) as number[],
+      scores: (insertSession.scores || {}) as Record<string, number>,
+      currentQuestionIndex: insertSession.currentQuestionIndex || 0,
+      completed: insertSession.completed || 0,
       createdAt: now,
       updatedAt: now,
     };
@@ -295,6 +294,8 @@ export class MemStorage implements IStorage {
     const updated: TestSession = {
       ...existing,
       ...updates,
+      responses: updates.responses ? (updates.responses as number[]) : existing.responses,
+      scores: updates.scores ? (updates.scores as Record<string, number>) : existing.scores,
       updatedAt: new Date(),
     };
     
@@ -310,10 +311,22 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const now = new Date();
     const bubble: EmotionBubble = {
-      ...insertBubble,
       id,
+      senderId: insertBubble.senderId,
+      receiverId: insertBubble.receiverId,
+      emotion: insertBubble.emotion,
+      emotionTiming: insertBubble.emotionTiming,
+      emotionIntensity: insertBubble.emotionIntensity,
+      dailyEffects: (insertBubble.dailyEffects || []) as string[],
+      eventDescription: insertBubble.eventDescription,
+      emotionTrigger: insertBubble.emotionTrigger,
+      personalStory: insertBubble.personalStory,
+      constructiveExpression: insertBubble.constructiveExpression,
+      partnerContribution: insertBubble.partnerContribution,
+      informedMessage: insertBubble.informedMessage,
       status: insertBubble.status || "pending",
       partnerEmotionCheck: insertBubble.partnerEmotionCheck || null,
+      chatRoomId: insertBubble.chatRoomId || null,
       createdAt: now,
     };
     this.emotionBubbles.set(id, bubble);
