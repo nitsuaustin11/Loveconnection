@@ -44,7 +44,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(401).json({ message: "Invalid credentials" });
       }
       
-      res.json({ user: { ...user, password: undefined } });
+      const userData = { ...user, password: undefined };
+      console.log('Login successful for user:', userData.username);
+      res.json({ user: userData });
     } catch (error) {
       console.error("Login error:", error);
       res.status(500).json({ 

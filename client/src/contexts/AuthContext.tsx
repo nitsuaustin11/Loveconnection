@@ -38,32 +38,40 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = async (username: string, password: string): Promise<boolean> => {
     try {
+      console.log('Attempting login for:', username);
       const response = await apiRequest('POST', '/api/auth/login', { username, password });
       const data = await response.json();
       
       if (response.ok) {
+        console.log('Login successful, user data:', data.user);
         setUser(data.user);
         localStorage.setItem('user', JSON.stringify(data.user));
         return true;
       }
+      console.log('Login response not ok:', response.status);
       return false;
     } catch (error) {
+      console.error('Login error:', error);
       return false;
     }
   };
 
   const register = async (username: string, password: string): Promise<boolean> => {
     try {
+      console.log('Attempting registration for:', username);
       const response = await apiRequest('POST', '/api/auth/register', { username, password });
       const data = await response.json();
       
       if (response.ok) {
+        console.log('Registration successful, user data:', data.user);
         setUser(data.user);
         localStorage.setItem('user', JSON.stringify(data.user));
         return true;
       }
+      console.log('Registration response not ok:', response.status);
       return false;
     } catch (error) {
+      console.error('Registration error:', error);
       return false;
     }
   };
