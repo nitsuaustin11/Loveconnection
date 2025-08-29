@@ -86,12 +86,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Personality type and emotion are required" });
       }
 
-      const mapping = emotionalResponseData[personalityType];
+      const mapping = (emotionalResponseData as any)[personalityType];
       if (!mapping) {
         return res.status(404).json({ message: "Personality type not found" });
       }
 
-      const response = mapping.entries.find(entry => entry.feeling === emotion);
+      const response = mapping.entries.find((entry: any) => entry.feeling === emotion);
       if (!response) {
         return res.status(404).json({ message: "Emotional response not found" });
       }
@@ -126,7 +126,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/emotion-bubbles/:userId", async (req, res) => {
     try {
       const bubbles = await storage.getEmotionBubbles(req.params.userId);
-      res.json(bubbles);
+      // Add sender and receiver names
+      const enrichedBubbles = await Promise.all(bubbles.map(async bubble => {
+        const sender = await storage.getUser(bubble.senderId);
+        const receiver = await storage.getUser(bubble.receiverId);
+        return {
+          ...bubble,
+          senderName: sender?.username,
+          receiverName: receiver?.username
+        };
+      }));
+      res.json(enrichedBubbles);
     } catch (error) {
       res.status(500).json({ message: "Failed to get emotion bubbles" });
     }

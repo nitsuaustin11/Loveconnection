@@ -4,9 +4,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
-import { MessageCircle, Send, Heart, Users, X, Info } from 'lucide-react';
+import { MessageCircle, Send, Heart, Users, X, Info, User, Clock, AlertCircle } from 'lucide-react';
 
 interface Message {
   id: string;
@@ -32,7 +33,18 @@ interface EmotionChatRoomProps {
     partnerContribution: string;
     informedMessage: string;
     status: string;
-    partnerEmotionCheck?: any;
+    partnerEmotionCheck?: {
+      emotion: string;
+      emotionTiming: string;
+      emotionIntensity: number;
+      dailyEffects: string[];
+      eventDescription: string;
+      emotionTrigger: string;
+      personalStory: string;
+      constructiveExpression: string;
+      partnerContribution: string;
+      informedMessage: string;
+    };
     chatRoomId?: string;
     createdAt: string;
   };
@@ -45,6 +57,7 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
   const [messages, setMessages] = useState<Message[]>([]);
   const [newMessage, setNewMessage] = useState('');
   const [ws, setWs] = useState<WebSocket | null>(null);
+  const [activeResponseTab, setActiveResponseTab] = useState<'sender' | 'partner'>('sender');
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -134,9 +147,141 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
     }
   };
 
+  // Determine which response belongs to which partner
+  const isSender = user?.id === bubble.senderId;
+  const myResponse = isSender ? bubble : bubble.partnerEmotionCheck;
+  const partnerResponse = isSender ? bubble.partnerEmotionCheck : bubble;
+
+  const formatTiming = (timing: string) => {
+    const timingLabels: { [key: string]: string } = {
+      '10min': '10 minutes ago',
+      '1hour': 'An hour ago',
+      'hours': 'Several hours ago',
+      'yesterday': 'Yesterday',
+      '2days': 'Two days ago',
+      '3days+': 'More than 3 days ago'
+    };
+    return timingLabels[timing] || timing;
+  };
+
+  const formatEffects = (effects: string[]) => {
+    const effectLabels: { [key: string]: string } = {
+      'distracted': "Can't focus",
+      'energy': 'Feeling drained',
+      'motivation': 'Lost motivation',
+      'irritable': 'More irritable',
+      'withdrawn': 'Withdrawing from others',
+      'physical': 'Physical tension',
+      'sleep': 'Affecting sleep',
+      'appetite': 'Changed appetite'
+    };
+    return effects.map(e => effectLabels[e] || e).join(', ');
+  };
+
+  const renderEmotionResponse = (response: any, label: string) => {
+    if (!response) return null;
+
+    return (
+      <div className="space-y-4">
+        {/* Emotion Overview */}
+        <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg">
+          <div className="flex items-center justify-between mb-2">
+            <h4 className="font-semibold flex items-center">
+              <Heart className="h-4 w-4 mr-2 text-red-500" />
+              {label}'s Emotional State
+            </h4>
+            <Badge className="ml-2">{response.emotion}</Badge>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-3 text-sm">
+            <div>
+              <span className="text-gray-600">Intensity:</span>
+              <span className="ml-2 font-medium">{response.emotionIntensity}/10</span>
+            </div>
+            <div>
+              <span className="text-gray-600">Started:</span>
+              <span className="ml-2 font-medium">{formatTiming(response.emotionTiming)}</span>
+            </div>
+          </div>
+          
+          {response.dailyEffects?.length > 0 && (
+            <div className="mt-2">
+              <span className="text-gray-600 text-sm">Effects:</span>
+              <p className="text-sm font-medium mt-1">{formatEffects(response.dailyEffects)}</p>
+            </div>
+          )}
+        </div>
+
+        {/* Context & Event */}
+        <div className="bg-orange-50 p-4 rounded-lg">
+          <h5 className="font-medium text-orange-900 mb-2 flex items-center">
+            <Clock className="h-4 w-4 mr-2" />
+            Context & Event
+          </h5>
+          
+          <div className="space-y-3">
+            <div>
+              <p className="text-xs text-gray-600 mb-1">What happened:</p>
+              <p className="text-sm bg-white p-2 rounded">{response.eventDescription}</p>
+            </div>
+            
+            <div>
+              <p className="text-xs text-gray-600 mb-1">Trigger point:</p>
+              <p className="text-sm bg-white p-2 rounded">{response.emotionTrigger}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Personal Reflection */}
+        <div className="bg-blue-50 p-4 rounded-lg">
+          <h5 className="font-medium text-blue-900 mb-2 flex items-center">
+            <User className="h-4 w-4 mr-2" />
+            Personal Reflection
+          </h5>
+          
+          <div className="space-y-3">
+            <div>
+              <p className="text-xs text-gray-600 mb-1">Internal story:</p>
+              <p className="text-sm bg-white p-2 rounded">{response.personalStory}</p>
+            </div>
+            
+            <div>
+              <p className="text-xs text-gray-600 mb-1">Constructive approach:</p>
+              <p className="text-sm bg-white p-2 rounded">{response.constructiveExpression}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Partner Context */}
+        <div className="bg-green-50 p-4 rounded-lg">
+          <h5 className="font-medium text-green-900 mb-2 flex items-center">
+            <Users className="h-4 w-4 mr-2" />
+            Partner Context
+          </h5>
+          
+          <div>
+            <p className="text-xs text-gray-600 mb-1">Partner's contribution:</p>
+            <p className="text-sm bg-white p-2 rounded">{response.partnerContribution}</p>
+          </div>
+        </div>
+
+        {/* Informed Message */}
+        {response.informedMessage && (
+          <div className="bg-purple-50 p-4 rounded-lg">
+            <h5 className="font-medium text-purple-900 mb-2 flex items-center">
+              <Info className="h-4 w-4 mr-2" />
+              Understanding Message
+            </h5>
+            <p className="text-sm">{response.informedMessage}</p>
+          </div>
+        )}
+      </div>
+    );
+  };
+
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-      <Card className="w-full max-w-4xl h-[80vh] flex flex-col">
+      <Card className="w-full max-w-6xl h-[90vh] flex flex-col">
         <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50">
           <CardTitle className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
@@ -154,26 +299,27 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
 
         <CardContent className="flex-1 flex flex-col p-0">
           <div className="flex flex-1 overflow-hidden">
-            {/* Chat Messages */}
+            {/* Chat Messages - Left Side */}
             <div className="flex-1 flex flex-col">
               {/* Emotion Context Header */}
               <div className="p-4 bg-blue-50 border-b">
                 <div className="flex items-center space-x-2 mb-2">
                   <Info className="h-4 w-4 text-blue-600" />
-                  <span className="text-sm font-medium text-blue-900">Emotion Context</span>
+                  <span className="text-sm font-medium text-blue-900">Quick Emotion Summary</span>
                 </div>
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
                     <span className="text-gray-600">Your emotion:</span>
-                    <span className="ml-2 font-medium">
-                      {user?.id === bubble.senderId ? bubble.emotion : bubble.partnerEmotionCheck?.emotion}
-                    </span>
+                    <Badge className="ml-2" variant="outline">
+                      {myResponse?.emotion} ({myResponse?.emotionIntensity}/10)
+                    </Badge>
                   </div>
                   <div>
                     <span className="text-gray-600">Partner's emotion:</span>
-                    <span className="ml-2 font-medium">
-                      {user?.id === bubble.senderId ? bubble.partnerEmotionCheck?.emotion : bubble.emotion}
-                    </span>
+                    <Badge className="ml-2" variant="outline">
+                      {partnerResponse?.emotion || 'Waiting'} 
+                      {partnerResponse && ` (${partnerResponse.emotionIntensity}/10)`}
+                    </Badge>
                   </div>
                 </div>
               </div>
@@ -233,42 +379,48 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
               </div>
             </div>
 
-            {/* Sidebar with Emotion Details */}
-            <div className="w-80 bg-gray-50 p-4 border-l overflow-y-auto">
-              <h3 className="font-semibold mb-3 flex items-center">
-                <Heart className="h-4 w-4 mr-2 text-red-500" />
-                Emotion Details
-              </h3>
-              
-              <div className="space-y-4 text-sm">
-                <div>
-                  <h4 className="font-medium text-gray-700 mb-1">Event Description</h4>
-                  <p className="text-gray-600 bg-white p-2 rounded">
-                    {bubble.eventDescription}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="font-medium text-gray-700 mb-1">Your Story</h4>
-                  <p className="text-gray-600 bg-white p-2 rounded">
-                    {user?.id === bubble.senderId ? bubble.personalStory : bubble.partnerEmotionCheck?.personalStory}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="font-medium text-gray-700 mb-1">Constructive Approach</h4>
-                  <p className="text-gray-600 bg-white p-2 rounded">
-                    {user?.id === bubble.senderId ? bubble.constructiveExpression : bubble.partnerEmotionCheck?.constructiveExpression}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="font-medium text-gray-700 mb-1">Partner's Story</h4>
-                  <p className="text-gray-600 bg-white p-2 rounded">
-                    {user?.id === bubble.senderId ? bubble.partnerEmotionCheck?.personalStory : bubble.personalStory}
-                  </p>
-                </div>
+            {/* Right Sidebar with Both Partners' Responses */}
+            <div className="w-96 bg-gray-50 border-l overflow-hidden flex flex-col">
+              <div className="p-4 bg-white border-b">
+                <h3 className="font-semibold flex items-center">
+                  <Heart className="h-4 w-4 mr-2 text-red-500" />
+                  Complete Emotional Responses
+                </h3>
               </div>
+              
+              <Tabs value={activeResponseTab} onValueChange={(v) => setActiveResponseTab(v as any)} className="flex-1 flex flex-col">
+                <TabsList className="grid w-full grid-cols-2 px-4 pt-2">
+                  <TabsTrigger value="sender">
+                    {isSender ? 'Your Response' : 'Partner\'s Response'}
+                  </TabsTrigger>
+                  <TabsTrigger value="partner" disabled={!partnerResponse}>
+                    {isSender ? 'Partner\'s Response' : 'Your Response'}
+                  </TabsTrigger>
+                </TabsList>
+                
+                <div className="flex-1 overflow-y-auto">
+                  <TabsContent value="sender" className="px-4 pb-4">
+                    {renderEmotionResponse(
+                      isSender ? bubble : bubble.partnerEmotionCheck,
+                      isSender ? 'You' : 'Partner'
+                    )}
+                  </TabsContent>
+                  
+                  <TabsContent value="partner" className="px-4 pb-4">
+                    {partnerResponse ? (
+                      renderEmotionResponse(
+                        isSender ? bubble.partnerEmotionCheck : bubble,
+                        isSender ? 'Partner' : 'You'
+                      )
+                    ) : (
+                      <div className="text-center py-8">
+                        <AlertCircle className="h-12 w-12 text-gray-300 mx-auto mb-2" />
+                        <p className="text-gray-500">Waiting for partner's emotional check-in</p>
+                      </div>
+                    )}
+                  </TabsContent>
+                </div>
+              </Tabs>
             </div>
           </div>
         </CardContent>

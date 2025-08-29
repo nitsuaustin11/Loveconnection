@@ -45,7 +45,8 @@ export default function EmotionBubbleNotification({
   const [bubbleAnimating, setBubbleAnimating] = useState<string | null>(null);
   const [showCheckInPopup, setShowCheckInPopup] = useState<EmotionBubble | null>(null);
 
-  const receivedBubbles = bubbles.filter(b => b.receiverId === currentUserId && b.status === 'pending');
+  // Show both received and sent bubbles
+  const receivedBubbles = bubbles.filter(b => b.receiverId === currentUserId);
   const sentBubbles = bubbles.filter(b => b.senderId === currentUserId);
 
   const handleViewAttempt = (bubble: EmotionBubble) => {
@@ -202,7 +203,7 @@ export default function EmotionBubbleNotification({
           <CardContent>
             {sentBubbles.map(bubble => (
               <div key={bubble.id} className="bg-gray-50 rounded-lg p-3 mb-2">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between mb-2">
                   <div>
                     <span className="font-medium text-sm">
                       {bubble.emotion}
@@ -211,10 +212,22 @@ export default function EmotionBubbleNotification({
                       {formatTime(bubble.createdAt)}
                     </span>
                   </div>
-                  <Badge variant={bubble.status === 'viewed' ? 'default' : 'outline'}>
-                    {bubble.status}
+                  <Badge variant={bubble.partnerEmotionCheck ? 'default' : 'outline'}>
+                    {bubble.partnerEmotionCheck ? 'Ready' : 'Waiting'}
                   </Badge>
                 </div>
+                {bubble.partnerEmotionCheck && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => onEnterChatRoom(bubble)}
+                    className="w-full"
+                    data-testid={`button-open-sent-chat-${bubble.id}`}
+                  >
+                    <MessageCircle className="h-4 w-4 mr-2" />
+                    Open Chat Room
+                  </Button>
+                )}
               </div>
             ))}
           </CardContent>

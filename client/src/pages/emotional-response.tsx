@@ -134,13 +134,16 @@ export default function EmotionalResponsePage() {
       console.log('Bubble created successfully:', bubble);
       toast({
         title: "Emotion Bubble Sent ✓",
-        description: "Your partner will be notified to complete their emotional check-in.",
+        description: "Your partner will be notified to complete their emotional check-in. You can access the chat room from the Chat Rooms page.",
       });
       setShowDialogueForm(false);
       setSelectedEmotion(null);
       setCurrentResponse(null);
       queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles', user?.id] });
       queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles', user?.partnerId] });
+      
+      // Show the created bubble in the list so sender can access it
+      queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles'] });
     },
     onError: (error) => {
       console.error('Failed to create bubble:', error);

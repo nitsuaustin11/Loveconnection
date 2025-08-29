@@ -1,0 +1,305 @@
+import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useAuth } from '@/contexts/AuthContext';
+import { useToast } from '@/hooks/use-toast';
+import EmotionChatRoom from '@/components/EmotionChatRoom';
+import { MessageSquare, Clock, Users, Heart, AlertCircle, ChevronRight, History } from 'lucide-react';
+
+interface EmotionBubble {
+  id: string;
+  senderId: string;
+  receiverId: string;
+  emotion: string;
+  emotionTiming: string;
+  emotionIntensity: number;
+  dailyEffects: string[];
+  eventDescription: string;
+  emotionTrigger: string;
+  personalStory: string;
+  constructiveExpression: string;
+  partnerContribution: string;
+  informedMessage: string;
+  status: string;
+  partnerEmotionCheck?: any;
+  chatRoomId?: string;
+  createdAt: string;
+  senderName?: string;
+  receiverName?: string;
+}
+
+export default function ChatRoomsPage() {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [selectedBubble, setSelectedBubble] = useState<EmotionBubble | null>(null);
+  const [activeTab, setActiveTab] = useState<'active' | 'completed' | 'all'>('active');
+
+  // Fetch all emotion bubbles for current user
+  const { data: emotionBubbles = [], isLoading } = useQuery<EmotionBubble[]>({
+    queryKey: ['/api/emotion-bubbles', user?.id],
+    enabled: !!user?.id,
+  });
+
+  // Filter bubbles where user is either sender or receiver
+  const userBubbles = emotionBubbles.filter(
+    bubble => bubble.senderId === user?.id || bubble.receiverId === user?.id
+  );
+
+  // Categorize bubbles
+  const activeBubbles = userBubbles.filter(
+    bubble => bubble.status === 'pending' || (bubble.status === 'viewed' && bubble.partnerEmotionCheck)
+  );
+  
+  const completedBubbles = userBubbles.filter(
+    bubble => bubble.status === 'completed' || (bubble.status === 'viewed' && bubble.partnerEmotionCheck)
+  );
+
+  const formatTime = (dateString: string) => {
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffMs = now.getTime() - date.getTime();
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMs / 3600000);
+    const diffDays = Math.floor(diffMs / 86400000);
+
+    if (diffMins < 60) return `${diffMins} min ago`;
+    if (diffHours < 24) return `${diffHours} hours ago`;
+    if (diffDays < 7) return `${diffDays} days ago`;
+    return date.toLocaleDateString();
+  };
+
+  const getEmotionColor = (emotion: string) => {
+    const colors: { [key: string]: string } = {
+      Angry: 'bg-red-100 text-red-700',
+      Anxious: 'bg-yellow-100 text-yellow-700',
+      Sad: 'bg-blue-100 text-blue-700',
+      Lonely: 'bg-purple-100 text-purple-700',
+      Frustrated: 'bg-orange-100 text-orange-700',
+      Overwhelmed: 'bg-pink-100 text-pink-700',
+      Hurt: 'bg-indigo-100 text-indigo-700',
+      Depressed: 'bg-gray-100 text-gray-700'
+    };
+    return colors[emotion] || 'bg-gray-100 text-gray-700';
+  };
+
+  const handleOpenChatRoom = (bubble: EmotionBubble) => {
+    if (!bubble.partnerEmotionCheck) {
+      toast({
+        title: "Chat Room Not Ready",
+        description: "Your partner needs to complete their emotional check-in first.",
+        variant: "destructive"
+      });
+      return;
+    }
+    setSelectedBubble(bubble);
+  };
+
+  const renderBubbleCard = (bubble: EmotionBubble) => {
+    const isSender = bubble.senderId === user?.id;
+    const partnerName = isSender ? bubble.receiverName : bubble.senderName;
+    const canOpenChat = bubble.partnerEmotionCheck !== undefined;
+    
+    return (
+      <Card 
+        key={bubble.id} 
+        className={`cursor-pointer transition-all hover:shadow-lg ${!canOpenChat ? 'opacity-75' : ''}`}
+        onClick={() => handleOpenChatRoom(bubble)}
+      >
+        <CardHeader className="pb-3">
+          <div className="flex items-start justify-between">
+            <div className="flex items-center space-x-2">
+              <Badge className={getEmotionColor(bubble.emotion)}>
+                {bubble.emotion}
+              </Badge>
+              {bubble.partnerEmotionCheck && (
+                <Badge className={getEmotionColor(bubble.partnerEmotionCheck.emotion)}>
+                  {bubble.partnerEmotionCheck.emotion}
+                </Badge>
+              )}
+            </div>
+            <span className="text-xs text-gray-500">{formatTime(bubble.createdAt)}</span>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-2">
+                <Users className="h-4 w-4 text-gray-400" />
+                <span className="text-sm">
+                  {isSender ? 'You → ' : ''}{partnerName || 'Partner'}{!isSender ? ' → You' : ''}
+                </span>
+              </div>
+              <div className="flex items-center space-x-1">
+                <Heart className="h-4 w-4 text-red-400" />
+                <span className="text-sm font-medium">{bubble.emotionIntensity}/10</span>
+              </div>
+            </div>
+            
+            <p className="text-sm text-gray-600 line-clamp-2">
+              {bubble.eventDescription}
+            </p>
+            
+            <div className="flex items-center justify-between pt-2">
+              {canOpenChat ? (
+                <Button size="sm" variant="outline" className="w-full">
+                  <MessageSquare className="h-4 w-4 mr-2" />
+                  Open Chat Room
+                  <ChevronRight className="h-4 w-4 ml-auto" />
+                </Button>
+              ) : (
+                <div className="flex items-center space-x-2 text-sm text-amber-600 w-full justify-center">
+                  <Clock className="h-4 w-4" />
+                  <span>Waiting for partner's check-in</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  };
+
+  if (isLoading) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <div className="text-center">Loading chat rooms...</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <div className="max-w-6xl mx-auto">
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold mb-2 flex items-center">
+            <History className="h-8 w-8 mr-3 text-purple-600" />
+            Emotional Chat Rooms
+          </h1>
+          <p className="text-gray-600">
+            View and continue your emotional dialogues with your partner
+          </p>
+        </div>
+
+        {/* Stats */}
+        <div className="grid grid-cols-3 gap-4 mb-8">
+          <Card>
+            <CardContent className="pt-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-gray-600">Active Chats</p>
+                  <p className="text-2xl font-bold">{activeBubbles.length}</p>
+                </div>
+                <MessageSquare className="h-8 w-8 text-blue-500" />
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardContent className="pt-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-gray-600">Completed</p>
+                  <p className="text-2xl font-bold">{completedBubbles.length}</p>
+                </div>
+                <Heart className="h-8 w-8 text-green-500" />
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardContent className="pt-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-gray-600">Total Dialogues</p>
+                  <p className="text-2xl font-bold">{userBubbles.length}</p>
+                </div>
+                <Users className="h-8 w-8 text-purple-500" />
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Chat Room Tabs */}
+        <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as any)}>
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="active">
+              Active ({activeBubbles.length})
+            </TabsTrigger>
+            <TabsTrigger value="completed">
+              Completed ({completedBubbles.length})
+            </TabsTrigger>
+            <TabsTrigger value="all">
+              All ({userBubbles.length})
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="active" className="mt-6">
+            {activeBubbles.length === 0 ? (
+              <Card>
+                <CardContent className="pt-6 text-center">
+                  <AlertCircle className="h-12 w-12 text-gray-300 mx-auto mb-4" />
+                  <p className="text-gray-600">No active emotional dialogues</p>
+                  <p className="text-sm text-gray-500 mt-2">
+                    Start a new dialogue from the Emotional Response page
+                  </p>
+                </CardContent>
+              </Card>
+            ) : (
+              <div className="grid gap-4 md:grid-cols-2">
+                {activeBubbles.map(renderBubbleCard)}
+              </div>
+            )}
+          </TabsContent>
+
+          <TabsContent value="completed" className="mt-6">
+            {completedBubbles.length === 0 ? (
+              <Card>
+                <CardContent className="pt-6 text-center">
+                  <Heart className="h-12 w-12 text-gray-300 mx-auto mb-4" />
+                  <p className="text-gray-600">No completed dialogues yet</p>
+                </CardContent>
+              </Card>
+            ) : (
+              <div className="grid gap-4 md:grid-cols-2">
+                {completedBubbles.map(renderBubbleCard)}
+              </div>
+            )}
+          </TabsContent>
+
+          <TabsContent value="all" className="mt-6">
+            {userBubbles.length === 0 ? (
+              <Card>
+                <CardContent className="pt-6 text-center">
+                  <MessageSquare className="h-12 w-12 text-gray-300 mx-auto mb-4" />
+                  <p className="text-gray-600">No emotional dialogues yet</p>
+                  <p className="text-sm text-gray-500 mt-2">
+                    Start your first dialogue from the Emotional Response page
+                  </p>
+                </CardContent>
+              </Card>
+            ) : (
+              <ScrollArea className="h-[600px]">
+                <div className="grid gap-4 md:grid-cols-2">
+                  {userBubbles.map(renderBubbleCard)}
+                </div>
+              </ScrollArea>
+            )}
+          </TabsContent>
+        </Tabs>
+
+        {/* Chat Room Modal */}
+        {selectedBubble && (
+          <EmotionChatRoom
+            bubble={selectedBubble}
+            onClose={() => setSelectedBubble(null)}
+          />
+        )}
+      </div>
+    </div>
+  );
+}

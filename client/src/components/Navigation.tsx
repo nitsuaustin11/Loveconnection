@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
-import { User, Heart, Settings, LogOut } from 'lucide-react';
+import { User, Heart, Settings, LogOut, MessageSquare } from 'lucide-react';
 
 export default function Navigation() {
   const [location] = useLocation();
@@ -12,6 +12,7 @@ export default function Navigation() {
   const navItems = [
     { path: '/', label: 'Personality Test', icon: User },
     { path: '/emotional-response', label: 'Emotional Response', icon: Heart },
+    { path: '/chat-rooms', label: 'Chat Rooms', icon: MessageSquare },
     { path: '/profile', label: 'Profile', icon: Settings },
   ];
 
