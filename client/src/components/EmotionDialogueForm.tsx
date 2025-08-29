@@ -91,7 +91,8 @@ export default function EmotionDialogueForm({
       return;
     }
 
-    onSubmit({
+    // Log submission data for debugging
+    const submissionData = {
       emotionTiming,
       emotionIntensity: emotionIntensity[0],
       dailyEffects,
@@ -101,7 +102,14 @@ export default function EmotionDialogueForm({
       constructiveExpression,
       partnerContribution,
       informedMessage: emotionData.message
-    });
+    };
+    
+    console.log('=== EMOTION DIALOGUE FORM SUBMISSION ===');
+    console.log('Emotion:', emotion);
+    console.log('Submission Data:', submissionData);
+    console.log('========================================');
+
+    onSubmit(submissionData);
   };
 
   return (

@@ -109,13 +109,12 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const now = new Date();
     const session: TestSession = {
-      responses: [] as number[],
-      scores: {} as Record<string, number>,
-      currentQuestionIndex: 0,
-      completed: 0,
-      userId: null,
-      ...insertSession,
       id,
+      userId: insertSession.userId || null,
+      responses: insertSession.responses || [],
+      scores: insertSession.scores || {},
+      currentQuestionIndex: insertSession.currentQuestionIndex || 0,
+      completed: insertSession.completed || 0,
       createdAt: now,
       updatedAt: now,
     };
@@ -134,8 +133,13 @@ export class MemStorage implements IStorage {
     }
 
     const updated: TestSession = {
-      ...existing,
-      ...updates,
+      id: existing.id,
+      userId: updates.userId !== undefined ? updates.userId : existing.userId,
+      responses: updates.responses !== undefined ? updates.responses : existing.responses,
+      scores: updates.scores !== undefined ? updates.scores : existing.scores,
+      currentQuestionIndex: updates.currentQuestionIndex !== undefined ? updates.currentQuestionIndex : existing.currentQuestionIndex,
+      completed: updates.completed !== undefined ? updates.completed : existing.completed,
+      createdAt: existing.createdAt,
       updatedAt: new Date(),
     };
     
@@ -151,10 +155,22 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const now = new Date();
     const bubble: EmotionBubble = {
-      ...insertBubble,
       id,
+      senderId: insertBubble.senderId,
+      receiverId: insertBubble.receiverId,
+      emotion: insertBubble.emotion,
+      emotionTiming: insertBubble.emotionTiming,
+      emotionIntensity: insertBubble.emotionIntensity,
+      dailyEffects: insertBubble.dailyEffects || [],
+      eventDescription: insertBubble.eventDescription,
+      emotionTrigger: insertBubble.emotionTrigger,
+      personalStory: insertBubble.personalStory,
+      constructiveExpression: insertBubble.constructiveExpression,
+      partnerContribution: insertBubble.partnerContribution,
+      informedMessage: insertBubble.informedMessage,
       status: insertBubble.status || "pending",
       partnerEmotionCheck: insertBubble.partnerEmotionCheck || null,
+      chatRoomId: insertBubble.chatRoomId || null,
       createdAt: now,
     };
     this.emotionBubbles.set(id, bubble);

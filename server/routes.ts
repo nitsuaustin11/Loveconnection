@@ -138,7 +138,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Emotion Bubble Routes
   app.post("/api/emotion-bubbles", async (req, res) => {
     try {
+      console.log("=== EMOTION BUBBLE CREATE REQUEST ===");
+      console.log("Request body:", req.body);
+      
+      // Parse and validate the bubble data
       const bubbleData = insertEmotionBubbleSchema.parse(req.body);
+      console.log("Validated bubble data:", bubbleData);
       
       // Generate a chat room ID for this bubble
       const chatRoomId = `room-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
@@ -148,11 +153,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
         status: 'pending'
       };
       
+      console.log("Creating bubble with room:", bubbleWithRoom);
       const bubble = await storage.createEmotionBubble(bubbleWithRoom);
+      console.log("Bubble created successfully:", bubble);
+      console.log("=====================================");
+      
       res.json(bubble);
     } catch (error) {
-      console.error("Error creating emotion bubble:", error);
-      res.status(400).json({ message: "Failed to create emotion bubble" });
+      console.error("=== ERROR CREATING EMOTION BUBBLE ===");
+      console.error("Error details:", error);
+      if (error instanceof Error) {
+        console.error("Error message:", error.message);
+        console.error("Error stack:", error.stack);
+      }
+      console.error("Request body was:", req.body);
+      console.error("=====================================");
+      
+      const errorMessage = error instanceof Error ? error.message : "Failed to create emotion bubble";
+      res.status(400).json({ message: errorMessage });
     }
   });
 

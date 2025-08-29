@@ -57,15 +57,17 @@ export default function EmotionalResponsePage() {
   });
 
   // Fetch emotion bubbles
-  const { data: emotionBubbles = [] } = useQuery({
+  const { data: emotionBubbles = [], refetch: refetchBubbles } = useQuery({
     queryKey: ['/api/emotion-bubbles', user?.id],
     queryFn: async () => {
       if (!user?.id) return [];
       const response = await fetch(`/api/emotion-bubbles/${user.id}`);
-      return response.json();
+      const data = await response.json();
+      console.log('Fetched emotion bubbles:', data);
+      return data;
     },
     enabled: !!user?.id,
-    refetchInterval: 30000, // Refresh every 30 seconds
+    refetchInterval: 10000, // Refresh every 10 seconds for real-time updates
   });
 
   // Set responding bubble when URL parameter changes
@@ -126,24 +128,57 @@ export default function EmotionalResponsePage() {
         status: 'pending'
       };
       
-      console.log('Sending emotion bubble:', bubbleData);
+      // Enhanced console logging with user data and response details
+      console.log('=== EMOTIONAL BUBBLE SUBMISSION ===');
+      console.log('User:', {
+        username: user.username,
+        primaryNeed: user.primaryNeed,
+        secondaryNeed: user.secondaryNeed,
+        personalityType: user.personalityType
+      });
+      console.log('Selected Emotion:', selectedEmotion);
+      console.log('Emotional Response Data:', {
+        emotionTiming: data.emotionTiming,
+        emotionIntensity: data.emotionIntensity,
+        dailyEffects: data.dailyEffects,
+        eventDescription: data.eventDescription,
+        emotionTrigger: data.emotionTrigger,
+        personalStory: data.personalStory,
+        constructiveExpression: data.constructiveExpression,
+        partnerContribution: data.partnerContribution,
+        informedMessage: data.informedMessage
+      });
+      console.log('Full Bubble Data:', bubbleData);
+      console.log('=================================');
       const response = await apiRequest('POST', '/api/emotion-bubbles', bubbleData);
       return response.json();
     },
     onSuccess: (bubble) => {
-      console.log('Bubble created successfully:', bubble);
+      console.log('=== BUBBLE CREATED SUCCESSFULLY ===');
+      console.log('Created Bubble:', bubble);
+      console.log('Bubble ID:', bubble.id);
+      console.log('Chat Room ID:', bubble.chatRoomId);
+      console.log('===================================');
+      
       toast({
         title: "Emotion Bubble Sent ✓",
         description: "Your partner will be notified to complete their emotional check-in. You can access the chat room from the Chat Rooms page.",
       });
+      
+      // Reset all form state to allow sending another bubble
       setShowDialogueForm(false);
       setSelectedEmotion(null);
       setCurrentResponse(null);
+      
+      // Force refetch all bubble queries
       queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles', user?.id] });
       queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles', user?.partnerId] });
-      
-      // Show the created bubble in the list so sender can access it
       queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles'] });
+      
+      // Optional: Reload bubbles after a short delay to ensure data is fresh
+      setTimeout(() => {
+        queryClient.refetchQueries({ queryKey: ['/api/emotion-bubbles', user?.id] });
+      }, 500);
     },
     onError: (error) => {
       console.error('Failed to create bubble:', error);
