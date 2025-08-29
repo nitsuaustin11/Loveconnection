@@ -41,6 +41,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get user by ID
+  app.get("/api/users/:id", async (req, res) => {
+    try {
+      const user = await storage.getUser(req.params.id);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      res.json({ ...user, password: undefined });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get user" });
+    }
+  });
+
+  // Get current user (me) - using userId from body for simplicity
+  app.get("/api/users/me", async (req, res) => {
+    try {
+      // In a real app, you'd get this from session/JWT
+      // For now, we'll accept it as a query parameter
+      const userId = req.query.userId as string;
+      if (!userId) {
+        return res.status(401).json({ message: "User ID required" });
+      }
+      
+      const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      res.json({ ...user, password: undefined });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get user" });
+    }
+  });
+
   app.patch("/api/users/:id", async (req, res) => {
     try {
       const updates = req.body;

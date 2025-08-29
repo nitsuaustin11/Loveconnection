@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { useAuth } from '@/contexts/AuthContext';
+import { useAuth, type User } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest, queryClient } from '@/lib/queryClient';
 import { Users, UserPlus, Send, Check, X, Heart, AlertCircle, Link as LinkIcon, Unlink } from 'lucide-react';
@@ -22,13 +22,26 @@ interface PartnerRequest {
 }
 
 export default function PartnerConnection() {
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
   const { toast } = useToast();
   const [partnerUsername, setPartnerUsername] = useState('');
   const [showSendRequest, setShowSendRequest] = useState(false);
 
+  // Periodically check for partner updates
+  useEffect(() => {
+    if (!user?.id) return;
+    
+    // Check for updates every 10 seconds
+    const interval = setInterval(() => {
+      refreshUser();
+      refetchRequests();
+    }, 10000);
+    
+    return () => clearInterval(interval);
+  }, [user?.id]);
+
   // Fetch current partner info
-  const { data: partner } = useQuery({
+  const { data: partner } = useQuery<User>({
     queryKey: ['/api/users', user?.partnerId],
     enabled: !!user?.partnerId,
   });
@@ -84,7 +97,7 @@ export default function PartnerConnection() {
       });
       return response.json();
     },
-    onSuccess: (data, variables) => {
+    onSuccess: async (data, variables) => {
       const action = variables.status === 'accepted' ? 'accepted' : 'rejected';
       toast({
         title: `Partner Request ${action}`,
@@ -92,9 +105,16 @@ export default function PartnerConnection() {
           ? "You are now connected as partners!" 
           : "Partner request has been declined.",
       });
-      refetchRequests();
-      queryClient.invalidateQueries({ queryKey: ['/api/users/me'] });
-      window.location.reload(); // Reload to update partner status
+      
+      // Refresh user data and requests
+      await refreshUser();
+      await refetchRequests();
+      
+      // Invalidate partner query if accepted
+      if (variables.status === 'accepted') {
+        queryClient.invalidateQueries({ queryKey: ['/api/users', data.fromUserId] });
+        queryClient.invalidateQueries({ queryKey: ['/api/users', data.toUserId] });
+      }
     },
     onError: () => {
       toast({
@@ -111,13 +131,18 @@ export default function PartnerConnection() {
       const response = await apiRequest('DELETE', `/api/partner-connections/${user?.id}`);
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: async () => {
       toast({
         title: "Partner Disconnected",
         description: "You have been disconnected from your partner.",
       });
-      queryClient.invalidateQueries({ queryKey: ['/api/users/me'] });
-      window.location.reload(); // Reload to update partner status
+      
+      // Refresh user data
+      await refreshUser();
+      await refetchRequests();
+      
+      // Clear partner query cache
+      queryClient.invalidateQueries({ queryKey: ['/api/users'] });
     },
     onError: () => {
       toast({
