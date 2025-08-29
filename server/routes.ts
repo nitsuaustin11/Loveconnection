@@ -5,7 +5,7 @@ import { storage } from "./storage";
 import { insertTestSessionSchema, updateTestSessionSchema, insertUserSchema, insertEmotionBubbleSchema, type Question, type TestResult, type User } from "@shared/schema";
 import questionsData from "../attached_assets/human_needs_personality_test_unique_weights_1756051020264.json";
 import emotionalResponseData from "../attached_assets/240 emotional responses_1756058133631.json";
-import { analyzeCouplesDynamics, generateTherapistMessage } from "./openai-service";
+import { analyzeCouplesDynamics, generateTherapistMessage, generatePartnerSummary } from "./openai-service";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
@@ -143,6 +143,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(messages);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch chat messages" });
+    }
+  });
+
+  // Generate partner summary
+  app.post("/api/partner-summary", async (req, res) => {
+    try {
+      const { userId, bubbleId, isInitiator } = req.body;
+      
+      const user = await storage.getUser(userId);
+      const bubbles = await storage.getEmotionBubbles(userId);
+      const bubble = bubbles.find(b => b.id === bubbleId);
+      
+      if (!user || !bubble) {
+        return res.status(404).json({ message: "Data not found" });
+      }
+      
+      const summary = await generatePartnerSummary(user, bubble, isInitiator);
+      res.json({ summary });
+    } catch (error) {
+      console.error("Partner summary error:", error);
+      res.status(500).json({ message: "Failed to generate partner summary" });
     }
   });
 

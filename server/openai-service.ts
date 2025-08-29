@@ -143,3 +143,40 @@ Provide a brief, natural therapist response that joins this conversation support
     return "I'm here to support you both through this.";
   }
 }
+
+export async function generatePartnerSummary(
+  user: User,
+  bubble: EmotionBubble,
+  isInitiator: boolean
+): Promise<string> {
+  const emotionData = isInitiator ? bubble : (bubble.partnerEmotionCheck as any);
+  if (!emotionData) return "";
+  
+  const systemPrompt = `You are helping someone understand their partner's emotional state.
+Create a brief, compassionate summary that helps them understand what their partner is experiencing.
+Focus on empathy and understanding. Keep it to 2-3 sentences.`;
+
+  const userPrompt = `Summarize this emotional state for their partner to understand:
+- Feeling: ${emotionData.emotion} (intensity ${emotionData.emotionIntensity}/10)
+- Trigger: ${emotionData.emotionTrigger}
+- Their story: ${emotionData.personalStory}
+- What they need: ${emotionData.constructiveExpression}
+- Human needs: ${user.primaryNeed} and ${user.secondaryNeed}`;
+
+  try {
+    const response = await openai.chat.completions.create({
+      model: "gpt-5",
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt }
+      ],
+      temperature: 0.7,
+      max_tokens: 150
+    });
+
+    return response.choices[0].message.content || "";
+  } catch (error) {
+    console.error("Error generating partner summary:", error);
+    return `Your partner is feeling ${emotionData.emotion} and would like to talk about what happened.`;
+  }
+}

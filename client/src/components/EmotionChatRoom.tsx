@@ -7,7 +7,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
-import { MessageCircle, Send, Heart, Users, X, Info, User, Clock, AlertCircle, Brain, Sparkles } from 'lucide-react';
+import { MessageCircle, Send, Heart, Users, X, Info, User, Clock, AlertCircle, Brain, Sparkles, Loader2 } from 'lucide-react';
 
 interface Message {
   id: string;
@@ -16,6 +16,7 @@ interface Message {
   senderName: string;
   timestamp: Date;
   isAI?: boolean;
+  isLoading?: boolean;
 }
 
 interface EmotionChatRoomProps {
@@ -58,37 +59,94 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
   const [messages, setMessages] = useState<Message[]>([]);
   const [newMessage, setNewMessage] = useState('');
   const [ws, setWs] = useState<WebSocket | null>(null);
+  const [wsConnected, setWsConnected] = useState(false);
   const [activeResponseTab, setActiveResponseTab] = useState<'sender' | 'partner'>('sender');
   const [showAIAnalysis, setShowAIAnalysis] = useState(false);
   const [aiAnalysis, setAIAnalysis] = useState<any>(null);
   const [loadingAI, setLoadingAI] = useState(false);
+  const [initialSummariesGenerated, setInitialSummariesGenerated] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
   };
 
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
 
+  // Generate initial AI summaries when both partners have checked in
+  useEffect(() => {
+    if (!bubble.chatRoomId || !bubble.partnerEmotionCheck || initialSummariesGenerated) return;
+
+    const generateInitialSummaries = async () => {
+      try {
+        // Generate summary for each partner
+        const isInitiator = user?.id === bubble.senderId;
+        
+        // Get partner summary
+        const response = await fetch('/api/partner-summary', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            userId: isInitiator ? bubble.receiverId : bubble.senderId,
+            bubbleId: bubble.id,
+            isInitiator: !isInitiator
+          })
+        });
+
+        if (response.ok) {
+          const { summary } = await response.json();
+          if (summary) {
+            // Add AI-generated summary message
+            const summaryMessage: Message = {
+              id: `summary-${Date.now()}`,
+              text: `Here's what your partner wants you to know: ${summary}`,
+              senderId: 'ai-therapist',
+              senderName: 'Therapist',
+              timestamp: new Date(),
+              isAI: true
+            };
+            setMessages(prev => [...prev, summaryMessage]);
+          }
+        }
+        setInitialSummariesGenerated(true);
+      } catch (error) {
+        console.error('Failed to generate initial summaries:', error);
+      }
+    };
+
+    generateInitialSummaries();
+  }, [bubble, user?.id, initialSummariesGenerated]);
+
+  // WebSocket connection and message handling
   useEffect(() => {
     if (!bubble.chatRoomId) return;
 
     // Load existing messages
-    fetch(`/api/chat-messages/${bubble.chatRoomId}`)
-      .then(res => res.json())
-      .then(data => {
-        setMessages(data.map((msg: any) => ({
-          id: msg.id,
-          text: msg.text,
-          senderId: msg.senderId,
-          senderName: msg.senderName,
-          timestamp: new Date(msg.createdAt),
-          isAI: msg.type === 'ai'
-        })));
-      })
-      .catch(err => console.error('Failed to load messages:', err));
+    const loadMessages = async () => {
+      try {
+        const response = await fetch(`/api/chat-messages/${bubble.chatRoomId}`);
+        if (response.ok) {
+          const data = await response.json();
+          const loadedMessages = data.map((msg: any) => ({
+            id: msg.id,
+            text: msg.text,
+            senderId: msg.senderId,
+            senderName: msg.senderName,
+            timestamp: new Date(msg.createdAt),
+            isAI: msg.type === 'ai'
+          }));
+          setMessages(loadedMessages);
+        }
+      } catch (err) {
+        console.error('Failed to load messages:', err);
+      }
+    };
+
+    loadMessages();
 
     // Connect to WebSocket
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -96,7 +154,8 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
     const socket = new WebSocket(wsUrl);
 
     socket.onopen = () => {
-      console.log('Connected to chat room');
+      console.log('WebSocket connected');
+      setWsConnected(true);
       // Join the specific chat room
       socket.send(JSON.stringify({
         type: 'join',
@@ -109,15 +168,35 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
     socket.onmessage = (event) => {
       try {
         const data = JSON.parse(event.data);
+        console.log('Received message:', data);
+        
         if (data.type === 'message') {
-          setMessages(prev => [...prev, {
+          const newMsg: Message = {
             id: data.id,
             text: data.text,
             senderId: data.senderId,
             senderName: data.senderName,
             timestamp: new Date(data.timestamp),
             isAI: data.isAI || false
-          }]);
+          };
+          
+          // Remove loading indicator if this is an AI message
+          if (data.isAI) {
+            setMessages(prev => prev.filter(m => !m.isLoading));
+          }
+          
+          setMessages(prev => [...prev, newMsg]);
+        } else if (data.type === 'system') {
+          // Handle system messages
+          const sysMsg: Message = {
+            id: `sys-${Date.now()}`,
+            text: data.text,
+            senderId: 'system',
+            senderName: 'System',
+            timestamp: new Date(),
+            isAI: false
+          };
+          setMessages(prev => [...prev, sysMsg]);
         }
       } catch (error) {
         console.error('Error parsing message:', error);
@@ -126,15 +205,12 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
 
     socket.onerror = (error) => {
       console.error('WebSocket error:', error);
-      toast({
-        title: "Connection Error",
-        description: "Failed to connect to chat room",
-        variant: "destructive"
-      });
+      setWsConnected(false);
     };
 
     socket.onclose = () => {
-      console.log('Disconnected from chat room');
+      console.log('WebSocket disconnected');
+      setWsConnected(false);
     };
 
     setWs(socket);
@@ -142,10 +218,19 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
     return () => {
       socket.close();
     };
-  }, [bubble.chatRoomId, user?.id, user?.username, toast]);
+  }, [bubble.chatRoomId, user?.id, user?.username]);
 
   const sendMessage = () => {
-    if (!newMessage.trim() || !ws) return;
+    if (!newMessage.trim() || !ws || !wsConnected) {
+      if (!wsConnected) {
+        toast({
+          title: "Connection Issue",
+          description: "Please wait for connection to establish",
+          variant: "destructive"
+        });
+      }
+      return;
+    }
 
     const message = {
       type: 'message',
@@ -156,6 +241,7 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
       timestamp: new Date()
     };
 
+    console.log('Sending message:', message);
     ws.send(JSON.stringify(message));
     setNewMessage('');
   };
@@ -168,7 +254,26 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
   };
 
   const requestAIHelp = () => {
-    if (!ws || !bubble.chatRoomId) return;
+    if (!ws || !bubble.chatRoomId || !wsConnected) {
+      toast({
+        title: "Connection Issue",
+        description: "Please wait for connection to establish",
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    // Add loading indicator
+    const loadingMsg: Message = {
+      id: `loading-${Date.now()}`,
+      text: "Therapist is thinking...",
+      senderId: 'ai-therapist',
+      senderName: 'Therapist',
+      timestamp: new Date(),
+      isAI: true,
+      isLoading: true
+    };
+    setMessages(prev => [...prev, loadingMsg]);
     
     const context = `Both partners have shared their emotions. ${user?.username} feels ${bubble.emotion}, while their partner feels ${bubble.partnerEmotionCheck?.emotion || 'unknown'}.`;
     
@@ -177,11 +282,6 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
       roomId: bubble.chatRoomId,
       context: context
     }));
-    
-    toast({
-      title: "Therapist is joining",
-      description: "The AI therapist is analyzing your conversation..."
-    });
   };
 
   const getAIAnalysis = async () => {
@@ -294,7 +394,7 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
             </div>
             
             <div>
-              <p className="text-xs text-gray-600 mb-1">Trigger point:</p>
+              <p className="text-xs text-gray-600 mb-1">Specific trigger:</p>
               <p className="text-sm bg-white p-2 rounded">{response.emotionTrigger}</p>
             </div>
           </div>
@@ -309,12 +409,12 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
           
           <div className="space-y-3">
             <div>
-              <p className="text-xs text-gray-600 mb-1">Internal story:</p>
+              <p className="text-xs text-gray-600 mb-1">Their internal story:</p>
               <p className="text-sm bg-white p-2 rounded">{response.personalStory}</p>
             </div>
             
             <div>
-              <p className="text-xs text-gray-600 mb-1">Constructive approach:</p>
+              <p className="text-xs text-gray-600 mb-1">How they want to express:</p>
               <p className="text-sm bg-white p-2 rounded">{response.constructiveExpression}</p>
             </div>
           </div>
@@ -350,14 +450,16 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
       <Card className="w-full max-w-6xl h-[90vh] flex flex-col">
-        <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50">
+        <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50 py-3">
           <CardTitle className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <Users className="h-6 w-6 text-purple-600" />
               <span>Emotion Chat Room</span>
-              <Badge variant="outline">
-                {bubble.emotion} + {bubble.partnerEmotionCheck?.emotion || 'Waiting'}
-              </Badge>
+              {wsConnected ? (
+                <Badge variant="outline" className="bg-green-50">Connected</Badge>
+              ) : (
+                <Badge variant="outline" className="bg-red-50">Connecting...</Badge>
+              )}
             </div>
             <Button variant="ghost" size="sm" onClick={onClose}>
               <X className="h-4 w-4" />
@@ -365,27 +467,23 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
           </CardTitle>
         </CardHeader>
 
-        <CardContent className="flex-1 flex flex-col p-0">
+        <CardContent className="flex-1 flex flex-col p-0 overflow-hidden">
           <div className="flex flex-1 overflow-hidden">
             {/* Chat Messages - Left Side */}
-            <div className="flex-1 flex flex-col">
+            <div className="flex-1 flex flex-col min-w-0">
               {/* Emotion Context Header */}
-              <div className="p-4 bg-blue-50 border-b">
-                <div className="flex items-center space-x-2 mb-2">
-                  <Info className="h-4 w-4 text-blue-600" />
-                  <span className="text-sm font-medium text-blue-900">Quick Emotion Summary</span>
-                </div>
-                <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div>
-                    <span className="text-gray-600">Your emotion:</span>
-                    <Badge className="ml-2" variant="outline">
-                      {myResponse?.emotion} ({myResponse?.emotionIntensity}/10)
-                    </Badge>
+              <div className="p-3 bg-blue-50 border-b">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <Info className="h-4 w-4 text-blue-600 flex-shrink-0" />
+                    <span className="text-sm font-medium text-blue-900">Emotion Summary</span>
                   </div>
-                  <div>
-                    <span className="text-gray-600">Partner's emotion:</span>
-                    <Badge className="ml-2" variant="outline">
-                      {partnerResponse?.emotion || 'Waiting'} 
+                  <div className="flex gap-2">
+                    <Badge variant="outline" className="text-xs">
+                      You: {myResponse?.emotion || 'Unknown'} ({myResponse?.emotionIntensity || 0}/10)
+                    </Badge>
+                    <Badge variant="outline" className="text-xs">
+                      Partner: {partnerResponse?.emotion || 'Waiting'} 
                       {partnerResponse && ` (${partnerResponse.emotionIntensity}/10)`}
                     </Badge>
                   </div>
@@ -398,29 +496,35 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
                   <div className="text-center text-gray-500 mt-8">
                     <MessageCircle className="h-12 w-12 mx-auto mb-2 text-gray-300" />
                     <p>Start your emotional dialogue</p>
-                    <p className="text-sm mt-2">Remember to be open, honest, and compassionate</p>
+                    <p className="text-sm mt-2">Messages will appear here</p>
                   </div>
                 )}
                 
                 {messages.map((message) => (
                   <div
                     key={message.id}
-                    className={`mb-4 flex ${
+                    className={`mb-3 flex ${
                       message.isAI ? 'justify-center' : 
-                      message.senderId === user?.id ? 'justify-end' : 'justify-start'
+                      message.senderId === user?.id ? 'justify-end' : 
+                      message.senderId === 'system' ? 'justify-center' : 'justify-start'
                     }`}
                   >
                     <div
                       className={`max-w-[70%] rounded-lg p-3 ${
-                        message.isAI
+                        message.isLoading
+                          ? 'bg-gradient-to-r from-purple-100 to-pink-100 animate-pulse'
+                          : message.isAI
                           ? 'bg-gradient-to-r from-purple-100 to-pink-100 text-purple-900 border border-purple-200'
+                          : message.senderId === 'system'
+                          ? 'bg-gray-100 text-gray-600 text-sm italic'
                           : message.senderId === user?.id
                           ? 'bg-blue-500 text-white'
                           : 'bg-gray-100 text-gray-900'
                       }`}
                     >
                       <div className="text-xs opacity-75 mb-1 flex items-center">
-                        {message.isAI && <Brain className="h-3 w-3 mr-1" />}
+                        {message.isLoading && <Loader2 className="h-3 w-3 mr-1 animate-spin" />}
+                        {message.isAI && !message.isLoading && <Brain className="h-3 w-3 mr-1" />}
                         {message.senderName}
                       </div>
                       <div className="break-words">{message.text}</div>
@@ -434,18 +538,19 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
               </ScrollArea>
 
               {/* Message Input */}
-              <div className="p-4 border-t bg-white">
+              <div className="p-3 border-t bg-white">
                 <div className="flex space-x-2 mb-2">
                   <Input
                     value={newMessage}
                     onChange={(e) => setNewMessage(e.target.value)}
                     onKeyPress={handleKeyPress}
-                    placeholder="Share your feelings..."
+                    placeholder={wsConnected ? "Share your feelings..." : "Connecting..."}
                     className="flex-1"
+                    disabled={!wsConnected}
                   />
                   <Button 
                     onClick={sendMessage}
-                    disabled={!newMessage.trim()}
+                    disabled={!newMessage.trim() || !wsConnected}
                   >
                     <Send className="h-4 w-4" />
                   </Button>
@@ -455,8 +560,9 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
                   <Button
                     onClick={requestAIHelp}
                     variant="outline"
+                    size="sm"
                     className="flex-1"
-                    disabled={!bubble.partnerEmotionCheck}
+                    disabled={!bubble.partnerEmotionCheck || !wsConnected}
                   >
                     <Sparkles className="h-4 w-4 mr-2" />
                     Ask Therapist to Join
@@ -464,6 +570,7 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
                   <Button
                     onClick={getAIAnalysis}
                     variant="outline"
+                    size="sm"
                     className="flex-1"
                     disabled={loadingAI || !bubble.partnerEmotionCheck}
                   >
@@ -475,33 +582,33 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
             </div>
 
             {/* Right Sidebar with Both Partners' Responses */}
-            <div className="w-96 bg-gray-50 border-l overflow-hidden flex flex-col">
-              <div className="p-4 bg-white border-b">
-                <h3 className="font-semibold flex items-center">
+            <div className="w-80 bg-gray-50 border-l overflow-hidden flex flex-col">
+              <div className="p-3 bg-white border-b">
+                <h3 className="font-semibold text-sm flex items-center">
                   <Heart className="h-4 w-4 mr-2 text-red-500" />
-                  Complete Emotional Responses
+                  Emotional Responses
                 </h3>
               </div>
               
               <Tabs value={activeResponseTab} onValueChange={(v) => setActiveResponseTab(v as any)} className="flex-1 flex flex-col">
-                <TabsList className="grid w-full grid-cols-2 px-4 pt-2">
-                  <TabsTrigger value="sender">
-                    {isSender ? 'Your Response' : 'Partner\'s Response'}
+                <TabsList className="grid w-full grid-cols-2 mx-3 mt-2" style={{width: 'calc(100% - 1.5rem)'}}>
+                  <TabsTrigger value="sender" className="text-xs">
+                    {isSender ? 'Your Response' : "Partner's"}
                   </TabsTrigger>
-                  <TabsTrigger value="partner" disabled={!partnerResponse}>
-                    {isSender ? 'Partner\'s Response' : 'Your Response'}
+                  <TabsTrigger value="partner" disabled={!partnerResponse} className="text-xs">
+                    {isSender ? "Partner's" : 'Your Response'}
                   </TabsTrigger>
                 </TabsList>
                 
-                <div className="flex-1 overflow-y-auto">
-                  <TabsContent value="sender" className="px-4 pb-4">
+                <ScrollArea className="flex-1">
+                  <TabsContent value="sender" className="px-3 pb-3 mt-3">
                     {renderEmotionResponse(
                       isSender ? bubble : bubble.partnerEmotionCheck,
                       isSender ? 'You' : 'Partner'
                     )}
                   </TabsContent>
                   
-                  <TabsContent value="partner" className="px-4 pb-4">
+                  <TabsContent value="partner" className="px-3 pb-3 mt-3">
                     {partnerResponse ? (
                       renderEmotionResponse(
                         isSender ? bubble.partnerEmotionCheck : bubble,
@@ -510,11 +617,11 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
                     ) : (
                       <div className="text-center py-8">
                         <AlertCircle className="h-12 w-12 text-gray-300 mx-auto mb-2" />
-                        <p className="text-gray-500">Waiting for partner's emotional check-in</p>
+                        <p className="text-gray-500 text-sm">Waiting for partner's check-in</p>
                       </div>
                     )}
                   </TabsContent>
-                </div>
+                </ScrollArea>
               </Tabs>
             </div>
           </div>

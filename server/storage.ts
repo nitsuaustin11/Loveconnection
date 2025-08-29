@@ -51,7 +51,7 @@ export class MemStorage implements IStorage {
       secondaryNeed: "Variety",
       personalityType: "CV",
       completedTestAt: new Date("2024-01-15T10:30:00Z"),
-      partnerId: null, // Not connected by default
+      partnerId: partnerUserId, // Connected to partner
     };
     
     const partnerUser: User = {
@@ -62,11 +62,47 @@ export class MemStorage implements IStorage {
       secondaryNeed: "Growth",
       personalityType: "LG",
       completedTestAt: new Date("2024-01-15T10:30:00Z"),
-      partnerId: null, // Not connected by default
+      partnerId: fakeUserId, // Connected to test user
     };
     
     this.users.set(fakeUserId, fakeUser);
     this.users.set(partnerUserId, partnerUser);
+    
+    // Create test emotion bubble for dev mode
+    if (process.env.NODE_ENV === 'development') {
+      const testBubbleId = "test-bubble-123";
+      const testBubble: EmotionBubble = {
+        id: testBubbleId,
+        senderId: fakeUserId,
+        receiverId: partnerUserId,
+        emotion: "Anxious",
+        emotionTiming: "1hour",
+        emotionIntensity: 7,
+        dailyEffects: ["distracted", "energy", "sleep"],
+        eventDescription: "Had a disagreement about household chores and feeling unheard",
+        emotionTrigger: "Partner dismissed my concerns about cleanliness",
+        personalStory: "I feel like my needs for order and certainty aren't being respected",
+        constructiveExpression: "I'd like to have a calm discussion about dividing responsibilities",
+        partnerContribution: "They seemed stressed from work and may not have realized how it affected me",
+        informedMessage: "Your anxiety stems from your need for Certainty being challenged. This is a normal response when routines are disrupted.",
+        status: "pending",
+        partnerEmotionCheck: {
+          emotion: "Frustrated",
+          emotionTiming: "hours",
+          emotionIntensity: 6,
+          dailyEffects: ["irritable", "withdrawn"],
+          eventDescription: "Felt criticized about not doing enough at home after a long work day",
+          emotionTrigger: "Partner's comments about chores felt like an attack",
+          personalStory: "I'm trying my best but feel like it's never enough",
+          constructiveExpression: "I want to explain my perspective without it becoming an argument",
+          partnerContribution: "They have valid concerns but the timing and approach hurt",
+          informedMessage: "Your frustration connects to your need for Love/Connection - feeling criticized can threaten this core need."
+        },
+        chatRoomId: "room-" + testBubbleId,
+        createdAt: new Date(),
+      };
+      this.emotionBubbles.set(testBubbleId, testBubble);
+    }
   }
 
   async getUser(id: string): Promise<User | undefined> {
