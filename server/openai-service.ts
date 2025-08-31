@@ -149,30 +149,62 @@ export async function handleTherapistQuestion(
   askerName: string,
   partnerName: string,
   context: {
+    // Asker's emotional state
     askerEmotion: string;
-    partnerEmotion: string;
+    askerIntensity: number;
+    askerStory: string;
+    askerTrigger: string;
+    askerEvent: string;
     askerNeeds: string;
+    askerDailyEffects: string[];
+    askerConstructiveNeed: string;
+    // Partner's emotional state
+    partnerEmotion: string;
+    partnerIntensity: number;
+    partnerStory: string;
+    partnerTrigger: string;
+    partnerEvent: string;
     partnerNeeds: string;
+    partnerDailyEffects: string[];
+    partnerConstructiveNeed: string;
+    // Recent messages
     recentMessages?: string[];
   }
 ): Promise<{ response: string; followUpQuestion: string }> {
   // the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
-  const systemPrompt = `You are a compassionate couples therapist helping two partners navigate their emotions.
-Respond to direct questions with empathy and professional insight.
+  const systemPrompt = `You are a compassionate couples therapist with deep understanding of both partners' emotional states.
+You have access to detailed information about what each partner is experiencing, their triggers, and their needs.
+Respond with empathy and professional insight that acknowledges the full context of their situation.
 Always end with a thought-provoking question for both partners to consider together.`;
 
   const userPrompt = `${askerName} asks: "${question}"
 
-Context:
-- ${askerName} is feeling ${context.askerEmotion} (core needs: ${context.askerNeeds})
-- ${partnerName} is feeling ${context.partnerEmotion} (core needs: ${context.partnerNeeds})
+COMPREHENSIVE EMOTIONAL CONTEXT:
+
+${askerName}'s Emotional State:
+- Feeling: ${context.askerEmotion} (intensity: ${context.askerIntensity}/10)
+- Core needs: ${context.askerNeeds}
+- What happened: ${context.askerEvent}
+- Trigger: ${context.askerTrigger}
+- Internal story: "${context.askerStory}"
+- Daily impact: ${context.askerDailyEffects.join(', ') || 'none specified'}
+- What they need: "${context.askerConstructiveNeed}"
+
+${partnerName}'s Emotional State:
+- Feeling: ${context.partnerEmotion} (intensity: ${context.partnerIntensity}/10)
+- Core needs: ${context.partnerNeeds}
+- What happened: ${context.partnerEvent}
+- Trigger: ${context.partnerTrigger}
+- Internal story: "${context.partnerStory}"
+- Daily impact: ${context.partnerDailyEffects.join(', ') || 'none specified'}
+- What they need: "${context.partnerConstructiveNeed}"
 
 Recent conversation:
 ${context.recentMessages?.slice(-3).join('\n') || 'No recent messages'}
 
-Provide:
-1. A compassionate response to the question (2-3 sentences)
-2. A follow-up question for both partners to explore together`;
+Based on this detailed understanding of both partners' experiences, provide:
+1. A compassionate response that acknowledges their specific situation and emotions (2-3 sentences)
+2. A follow-up question that helps them explore their triggers and needs together`;
 
   try {
     const response = await openai.chat.completions.create({

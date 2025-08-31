@@ -639,16 +639,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
             const chatMessages = await storage.getChatMessages(userInfo.roomId);
             const recentMessages = chatMessages.slice(-5).map(m => `${m.senderName}: ${m.text}`);
             
-            // Get emotion context from the bubble
+            // Get full emotion context from the bubble with all details
             const bubbles = await storage.getEmotionBubbles(asker.id);
             const activeBubble = bubbles.find(b => b.chatRoomId === userInfo.roomId);
             
             const partnerCheck = activeBubble?.partnerEmotionCheck as any;
+            
+            // Build comprehensive context with all emotion bubble data
             const context = {
+              // Asker's full emotional state
               askerEmotion: activeBubble?.emotion || 'unknown',
-              partnerEmotion: partnerCheck?.emotion || 'unknown',
+              askerIntensity: activeBubble?.emotionIntensity || 0,
+              askerStory: activeBubble?.personalStory || '',
+              askerTrigger: activeBubble?.emotionTrigger || '',
+              askerEvent: activeBubble?.eventDescription || '',
               askerNeeds: `${asker.primaryNeed}/${asker.secondaryNeed}`,
+              askerDailyEffects: activeBubble?.dailyEffects || [],
+              askerConstructiveNeed: activeBubble?.constructiveExpression || '',
+              
+              // Partner's full emotional state
+              partnerEmotion: partnerCheck?.emotion || 'unknown',
+              partnerIntensity: partnerCheck?.emotionIntensity || 0,
+              partnerStory: partnerCheck?.personalStory || '',
+              partnerTrigger: partnerCheck?.emotionTrigger || '',
+              partnerEvent: partnerCheck?.eventDescription || '',
               partnerNeeds: partner ? `${partner.primaryNeed}/${partner.secondaryNeed}` : 'unknown',
+              partnerDailyEffects: partnerCheck?.dailyEffects || [],
+              partnerConstructiveNeed: partnerCheck?.constructiveExpression || '',
+              
+              // Recent conversation context
               recentMessages
             };
             
