@@ -7,7 +7,16 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
-import { MessageCircle, Send, Heart, Users, X, Info, User, Clock, AlertCircle, Brain, Sparkles, Loader2 } from 'lucide-react';
+import { MessageCircle, Send, Heart, Users, X, Info, User, Clock, AlertCircle, Brain, Sparkles, Loader2, HelpCircle } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Textarea } from '@/components/ui/textarea';
 
 interface Message {
   id: string;
@@ -65,6 +74,9 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
   const [aiAnalysis, setAIAnalysis] = useState<any>(null);
   const [loadingAI, setLoadingAI] = useState(false);
   const [initialSummariesGenerated, setInitialSummariesGenerated] = useState(false);
+  const [therapistQuestion, setTherapistQuestion] = useState('');
+  const [showTherapistDialog, setShowTherapistDialog] = useState(false);
+  const [sendingQuestion, setSendingQuestion] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -324,6 +336,38 @@ export default function EmotionChatRoom({ bubble, onClose }: EmotionChatRoomProp
       e.preventDefault();
       sendMessage();
     }
+  };
+
+  const askTherapistQuestion = () => {
+    if (!therapistQuestion.trim() || !ws || !wsConnected) {
+      if (!wsConnected) {
+        toast({
+          title: "Connection Issue",
+          description: "Please wait for connection to establish",
+          variant: "destructive"
+        });
+      }
+      return;
+    }
+
+    setSendingQuestion(true);
+    
+    // Send question to therapist
+    ws.send(JSON.stringify({
+      type: 'therapist-question',
+      roomId: bubble.chatRoomId,
+      question: therapistQuestion.trim()
+    }));
+    
+    // Clear question and close dialog
+    setTherapistQuestion('');
+    setShowTherapistDialog(false);
+    setSendingQuestion(false);
+    
+    toast({
+      title: "Question sent",
+      description: "The therapist will respond shortly"
+    });
   };
 
   const requestAIHelp = () => {
@@ -639,6 +683,57 @@ Help them bridge understanding and connect.`;
                 </div>
                 {/* AI Controls */}
                 <div className="flex gap-2">
+                  <Dialog open={showTherapistDialog} onOpenChange={setShowTherapistDialog}>
+                    <DialogTrigger asChild>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="flex-1"
+                        disabled={!wsConnected}
+                      >
+                        <HelpCircle className="h-4 w-4 mr-2" />
+                        Ask Question
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="sm:max-w-[425px]">
+                      <DialogHeader>
+                        <DialogTitle>Ask the Therapist</DialogTitle>
+                        <DialogDescription>
+                          What would you like to know? The therapist will provide guidance for both of you.
+                        </DialogDescription>
+                      </DialogHeader>
+                      <div className="grid gap-4 py-4">
+                        <Textarea
+                          placeholder="Type your question here..."
+                          value={therapistQuestion}
+                          onChange={(e) => setTherapistQuestion(e.target.value)}
+                          className="min-h-[100px]"
+                        />
+                      </div>
+                      <div className="flex justify-end gap-2">
+                        <Button
+                          variant="outline"
+                          onClick={() => setShowTherapistDialog(false)}
+                        >
+                          Cancel
+                        </Button>
+                        <Button
+                          onClick={askTherapistQuestion}
+                          disabled={!therapistQuestion.trim() || sendingQuestion}
+                        >
+                          {sendingQuestion ? (
+                            <>
+                              <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                              Sending...
+                            </>
+                          ) : (
+                            'Send Question'
+                          )}
+                        </Button>
+                      </div>
+                    </DialogContent>
+                  </Dialog>
+                  
                   <Button
                     onClick={requestAIHelp}
                     variant="outline"
@@ -647,8 +742,9 @@ Help them bridge understanding and connect.`;
                     disabled={!bubble.partnerEmotionCheck || !wsConnected}
                   >
                     <Sparkles className="h-4 w-4 mr-2" />
-                    Ask Therapist to Join
+                    AI Join Chat
                   </Button>
+                  
                   <Button
                     onClick={getAIAnalysis}
                     variant="outline"
@@ -657,7 +753,7 @@ Help them bridge understanding and connect.`;
                     disabled={loadingAI || !bubble.partnerEmotionCheck}
                   >
                     <Brain className="h-4 w-4 mr-2" />
-                    {loadingAI ? 'Analyzing...' : 'Get Full Analysis'}
+                    {loadingAI ? 'Analyzing...' : 'Full Analysis'}
                   </Button>
                 </div>
               </div>

@@ -144,6 +144,123 @@ Provide a brief, natural therapist response that joins this conversation support
   }
 }
 
+export async function handleTherapistQuestion(
+  question: string,
+  askerName: string,
+  partnerName: string,
+  context: {
+    askerEmotion: string;
+    partnerEmotion: string;
+    askerNeeds: string;
+    partnerNeeds: string;
+    recentMessages?: string[];
+  }
+): Promise<{ response: string; followUpQuestion: string }> {
+  // the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
+  const systemPrompt = `You are a compassionate couples therapist helping two partners navigate their emotions.
+Respond to direct questions with empathy and professional insight.
+Always end with a thought-provoking question for both partners to consider together.`;
+
+  const userPrompt = `${askerName} asks: "${question}"
+
+Context:
+- ${askerName} is feeling ${context.askerEmotion} (core needs: ${context.askerNeeds})
+- ${partnerName} is feeling ${context.partnerEmotion} (core needs: ${context.partnerNeeds})
+
+Recent conversation:
+${context.recentMessages?.slice(-3).join('\n') || 'No recent messages'}
+
+Provide:
+1. A compassionate response to the question (2-3 sentences)
+2. A follow-up question for both partners to explore together`;
+
+  try {
+    const response = await openai.chat.completions.create({
+      model: "gpt-5",
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt }
+      ],
+      response_format: { type: "json_object" },
+      temperature: 0.8,
+      max_tokens: 300
+    });
+
+    const result = JSON.parse(response.choices[0].message.content || "{}");
+    
+    return {
+      response: result.response || `Thank you for asking, ${askerName}. Let me help you both explore this together.`,
+      followUpQuestion: result.followUpQuestion || "What would help both of you feel more understood in this moment?"
+    };
+  } catch (error) {
+    console.error("Error handling therapist question:", error);
+    return {
+      response: `Thank you for your question, ${askerName}. This is an important topic to explore together.`,
+      followUpQuestion: "How can you both work together to better understand each other's perspective?"
+    };
+  }
+}
+
+export async function compileCouplesFeedback(
+  user1Feedback: string,
+  user2Feedback: string,
+  user1: User,
+  user2: User,
+  emotionContext: any
+): Promise<{ insight: string; sharedQuestion: string; individualGuidance: { user1: string; user2: string } }> {
+  const systemPrompt = `You are an experienced couples therapist analyzing feedback from both partners.
+Provide balanced insights that acknowledge both perspectives.
+Create questions that encourage mutual understanding and connection.`;
+
+  const userPrompt = `Both partners have shared their thoughts:
+
+Partner 1 (${user1.primaryNeed}/${user1.secondaryNeed}): "${user1Feedback}"
+Partner 2 (${user2.primaryNeed}/${user2.secondaryNeed}): "${user2Feedback}"
+
+Emotional context:
+- Partner 1 feels: ${emotionContext.emotion1}
+- Partner 2 feels: ${emotionContext.emotion2}
+
+Create a JSON response with:
+1. "insight": A brief insight about their combined feedback (2-3 sentences)
+2. "sharedQuestion": A question for them to explore together
+3. "individualGuidance": { "user1": "Brief guidance for partner 1", "user2": "Brief guidance for partner 2" }`;
+
+  try {
+    const response = await openai.chat.completions.create({
+      model: "gpt-5",
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt }
+      ],
+      response_format: { type: "json_object" },
+      temperature: 0.7,
+      max_tokens: 400
+    });
+
+    const result = JSON.parse(response.choices[0].message.content || "{}");
+    
+    return {
+      insight: result.insight || "Both of you are working to understand each other better.",
+      sharedQuestion: result.sharedQuestion || "What small step could you take together today?",
+      individualGuidance: {
+        user1: result.individualGuidance?.user1 || "Focus on expressing your needs clearly.",
+        user2: result.individualGuidance?.user2 || "Listen with an open heart."
+      }
+    };
+  } catch (error) {
+    console.error("Error compiling feedback:", error);
+    return {
+      insight: "Both of your perspectives are valid and important.",
+      sharedQuestion: "How can you support each other through this?",
+      individualGuidance: {
+        user1: "Your feelings matter.",
+        user2: "Your feelings matter."
+      }
+    };
+  }
+}
+
 export async function generatePartnerSummary(
   user: User,
   bubble: EmotionBubble,

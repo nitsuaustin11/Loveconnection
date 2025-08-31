@@ -5,7 +5,7 @@ import { storage } from "./storage";
 import { insertTestSessionSchema, updateTestSessionSchema, insertUserSchema, insertEmotionBubbleSchema, type Question, type TestResult, type User } from "@shared/schema";
 import questionsData from "../attached_assets/human_needs_personality_test_unique_weights_1756051020264.json";
 import emotionalResponseData from "../attached_assets/240 emotional responses_1756058133631.json";
-import { analyzeCouplesDynamics, generateTherapistMessage, generatePartnerSummary, generateConversationStarter } from "./openai-service";
+import { analyzeCouplesDynamics, generateTherapistMessage, generatePartnerSummary, generateConversationStarter, handleTherapistQuestion, compileCouplesFeedback } from "./openai-service";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
@@ -609,6 +609,106 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 client.send(JSON.stringify(messageData));
               }
             });
+          }
+        } else if (data.type === 'therapist-question') {
+          // Handle direct question to therapist
+          const userInfo = userConnections.get(ws);
+          if (!userInfo) return;
+          
+          try {
+            const { question } = data;
+            const room = chatRooms.get(userInfo.roomId);
+            if (!room) return;
+            
+            // Get partner info
+            let partnerInfo: { userId: string; username: string; roomId: string } | null = null;
+            room.forEach(client => {
+              const info = userConnections.get(client);
+              if (info && info.userId !== userInfo.userId) {
+                partnerInfo = info;
+              }
+            });
+            
+            // Get users for context
+            const asker = await storage.getUser(userInfo.userId);
+            const partner = partnerInfo ? await storage.getUser(partnerInfo.userId) : null;
+            
+            if (!asker) return;
+            
+            // Get recent messages for context
+            const chatMessages = await storage.getChatMessages(userInfo.roomId);
+            const recentMessages = chatMessages.slice(-5).map(m => `${m.senderName}: ${m.text}`);
+            
+            // Get emotion context from the bubble
+            const bubbles = await storage.getEmotionBubbles(asker.id);
+            const activeBubble = bubbles.find(b => b.chatRoomId === userInfo.roomId);
+            
+            const partnerCheck = activeBubble?.partnerEmotionCheck as any;
+            const context = {
+              askerEmotion: activeBubble?.emotion || 'unknown',
+              partnerEmotion: partnerCheck?.emotion || 'unknown',
+              askerNeeds: `${asker.primaryNeed}/${asker.secondaryNeed}`,
+              partnerNeeds: partner ? `${partner.primaryNeed}/${partner.secondaryNeed}` : 'unknown',
+              recentMessages
+            };
+            
+            // Generate AI response
+            const aiResponse = await handleTherapistQuestion(
+              question,
+              userInfo.username,
+              partnerInfo?.username || 'your partner',
+              context
+            );
+            
+            // Save and broadcast the question
+            const questionMessage = await storage.createChatMessage({
+              roomId: userInfo.roomId,
+              senderId: userInfo.userId,
+              senderName: userInfo.username,
+              text: `Question for therapist: "${question}"`,
+              type: 'user'
+            });
+            
+            // Save and broadcast the AI response
+            const aiMessage = await storage.createChatMessage({
+              roomId: userInfo.roomId,
+              senderId: 'ai-therapist',
+              senderName: 'Therapist',
+              text: `${aiResponse.response}\n\nFor both of you: ${aiResponse.followUpQuestion}`,
+              type: 'ai'
+            });
+            
+            // Broadcast messages to all in room
+            const messages = [
+              {
+                type: 'message',
+                id: questionMessage.id,
+                text: questionMessage.text,
+                senderId: questionMessage.senderId,
+                senderName: questionMessage.senderName,
+                timestamp: questionMessage.createdAt,
+                isAI: false
+              },
+              {
+                type: 'message',
+                id: aiMessage.id,
+                text: aiMessage.text,
+                senderId: aiMessage.senderId,
+                senderName: aiMessage.senderName,
+                timestamp: aiMessage.createdAt,
+                isAI: true
+              }
+            ];
+            
+            room.forEach(client => {
+              if (client.readyState === WebSocket.OPEN) {
+                messages.forEach(msg => client.send(JSON.stringify(msg)));
+              }
+            });
+          } catch (error) {
+            if (process.env.NODE_ENV === 'development') {
+              console.error('Therapist question error:', error);
+            }
           }
         } else if (data.type === 'ai-request') {
           // Generate AI therapist message
