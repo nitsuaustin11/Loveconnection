@@ -574,13 +574,13 @@ Help them bridge understanding and connect.`;
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-      <Card className="w-full max-w-6xl h-[90vh] flex flex-col">
-        <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50 py-3">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-2 md:p-4 z-50">
+      <Card className="w-full max-w-full md:max-w-6xl h-full md:h-[90vh] flex flex-col">
+        <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50 py-2 md:py-3">
           <CardTitle className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <Users className="h-6 w-6 text-purple-600" />
-              <span>Emotion Chat Room</span>
+            <div className="flex items-center space-x-1 md:space-x-2">
+              <Users className="h-5 w-5 md:h-6 md:w-6 text-purple-600" />
+              <span className="text-sm md:text-base">Emotion Chat Room</span>
               {wsConnected ? (
                 <Badge variant="outline" className="bg-green-50">Connected</Badge>
               ) : (
@@ -594,21 +594,22 @@ Help them bridge understanding and connect.`;
         </CardHeader>
 
         <CardContent className="flex-1 flex flex-col p-0 overflow-hidden">
+          {/* Mobile: Tab view, Desktop: Side-by-side */}
           <div className="flex flex-1 overflow-hidden">
-            {/* Chat Messages - Left Side */}
+            {/* Chat Messages - Main Area */}
             <div className="flex-1 flex flex-col min-w-0">
               {/* Emotion Context Header */}
-              <div className="p-3 bg-blue-50 border-b">
-                <div className="flex items-center justify-between">
+              <div className="p-2 md:p-3 bg-blue-50 border-b">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                   <div className="flex items-center space-x-2">
                     <Info className="h-4 w-4 text-blue-600 flex-shrink-0" />
-                    <span className="text-sm font-medium text-blue-900">Emotion Summary</span>
+                    <span className="text-xs md:text-sm font-medium text-blue-900">Emotion Summary</span>
                   </div>
-                  <div className="flex gap-2">
-                    <Badge variant="outline" className="text-xs">
+                  <div className="flex gap-1 md:gap-2 flex-wrap">
+                    <Badge variant="outline" className="text-[10px] md:text-xs">
                       You: {myResponse?.emotion || 'Unknown'} ({myResponse?.emotionIntensity || 0}/10)
                     </Badge>
-                    <Badge variant="outline" className="text-xs">
+                    <Badge variant="outline" className="text-[10px] md:text-xs">
                       Partner: {partnerResponse?.emotion || 'Waiting'} 
                       {partnerResponse && ` (${partnerResponse.emotionIntensity}/10)`}
                     </Badge>
@@ -617,7 +618,7 @@ Help them bridge understanding and connect.`;
               </div>
 
               {/* Messages Area */}
-              <ScrollArea className="flex-1 p-4">
+              <ScrollArea className="flex-1 p-2 md:p-4">
                 {messages.length === 0 && (
                   <div className="text-center text-gray-500 mt-8">
                     <MessageCircle className="h-12 w-12 mx-auto mb-2 text-gray-300" />
@@ -636,7 +637,7 @@ Help them bridge understanding and connect.`;
                     }`}
                   >
                     <div
-                      className={`max-w-[70%] rounded-lg p-3 ${
+                      className={`max-w-[85%] md:max-w-[70%] rounded-lg p-2 md:p-3 text-sm md:text-base ${
                         message.isLoading
                           ? 'bg-gradient-to-r from-purple-100 to-pink-100 animate-pulse'
                           : message.isAI
@@ -664,7 +665,7 @@ Help them bridge understanding and connect.`;
               </ScrollArea>
 
               {/* Message Input */}
-              <div className="p-3 border-t bg-white">
+              <div className="p-2 md:p-3 border-t bg-white">
                 <div className="flex space-x-2 mb-2">
                   <Input
                     value={newMessage}
@@ -682,13 +683,13 @@ Help them bridge understanding and connect.`;
                   </Button>
                 </div>
                 {/* AI Controls */}
-                <div className="flex gap-2">
+                <div className="flex gap-1 md:gap-2">
                   <Dialog open={showTherapistDialog} onOpenChange={setShowTherapistDialog}>
                     <DialogTrigger asChild>
                       <Button
                         variant="outline"
                         size="sm"
-                        className="flex-1"
+                        className="flex-1 text-xs md:text-sm"
                         disabled={!wsConnected}
                       >
                         <HelpCircle className="h-4 w-4 mr-2" />
@@ -759,8 +760,8 @@ Help them bridge understanding and connect.`;
               </div>
             </div>
 
-            {/* Right Sidebar with Both Partners' Responses */}
-            <div className="w-80 bg-gray-50 border-l overflow-hidden flex flex-col">
+            {/* Right Sidebar - Hidden on mobile, shown on desktop */}
+            <div className="hidden md:flex w-80 bg-gray-50 border-l overflow-hidden flex-col">
               <div className="p-3 bg-white border-b">
                 <h3 className="font-semibold text-sm flex items-center">
                   <Heart className="h-4 w-4 mr-2 text-red-500" />
@@ -803,13 +804,66 @@ Help them bridge understanding and connect.`;
               </Tabs>
             </div>
           </div>
+          
+          {/* Mobile Floating Button for Responses */}
+          <div className="md:hidden fixed bottom-20 right-4 z-50">
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button
+                  size="icon"
+                  className="h-12 w-12 rounded-full shadow-lg bg-purple-600 hover:bg-purple-700"
+                >
+                  <Heart className="h-6 w-6 text-white" />
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-[95vw] max-h-[80vh] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle className="flex items-center">
+                    <Heart className="h-5 w-5 mr-2 text-red-500" />
+                    Emotional Responses
+                  </DialogTitle>
+                </DialogHeader>
+                <Tabs value={activeResponseTab} onValueChange={(v) => setActiveResponseTab(v as any)} className="mt-4">
+                  <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="sender">
+                      {isSender ? 'Your Response' : "Partner's"}
+                    </TabsTrigger>
+                    <TabsTrigger value="partner" disabled={!partnerResponse}>
+                      {isSender ? "Partner's" : 'Your Response'}
+                    </TabsTrigger>
+                  </TabsList>
+                  
+                  <TabsContent value="sender" className="mt-4">
+                    {renderEmotionResponse(
+                      isSender ? bubble : bubble.partnerEmotionCheck,
+                      isSender ? 'You' : 'Partner'
+                    )}
+                  </TabsContent>
+                  
+                  <TabsContent value="partner" className="mt-4">
+                    {partnerResponse ? (
+                      renderEmotionResponse(
+                        isSender ? bubble.partnerEmotionCheck : bubble,
+                        isSender ? 'Partner' : 'You'
+                      )
+                    ) : (
+                      <div className="text-center py-8">
+                        <AlertCircle className="h-12 w-12 text-gray-300 mx-auto mb-2" />
+                        <p className="text-gray-500 text-sm">Waiting for partner's check-in</p>
+                      </div>
+                    )}
+                  </TabsContent>
+                </Tabs>
+              </DialogContent>
+            </Dialog>
+          </div>
         </CardContent>
       </Card>
       
       {/* AI Analysis Modal */}
       {showAIAnalysis && aiAnalysis && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-[60]">
-          <Card className="w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-2 md:p-4 z-[60]">
+          <Card className="w-full max-w-full md:max-w-4xl max-h-[90vh] overflow-y-auto">
             <CardHeader className="bg-gradient-to-r from-purple-100 to-pink-100">
               <CardTitle className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
@@ -830,7 +884,7 @@ Help them bridge understanding and connect.`;
               </div>
               
               {/* Individual Analysis */}
-              <div className="grid md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="bg-green-50 p-4 rounded-lg">
                   <h3 className="font-semibold text-green-900 mb-3">Your Analysis</h3>
                   <div className="space-y-2">

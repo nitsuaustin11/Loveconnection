@@ -2,13 +2,19 @@
 
 ## Overview
 
-This is a comprehensive full-stack self-help and relationship application built around Tony Robbins' Six Human Needs framework. The application combines personality assessment with emotional support through two main features:
+This is a comprehensive full-stack couples emotional support application featuring personality testing, partner connections, emotional bubble sharing with chat rooms, and AI-powered couples therapy. The application combines personality assessment with emotional support through multiple integrated features:
 
 1. **Personality Assessment**: Users take a comprehensive test to discover their core human needs among Certainty, Variety, Significance, Love/Connection, Growth, and Contribution.
 
-2. **Emotional Response System**: Based on their personality type, users can input their current emotional state and receive personalized, intuitive responses tailored to their specific human needs combination.
+2. **Partner Connections**: Users can connect with their partners through a secure partner request system, enabling shared emotional experiences and synchronized personality insights.
 
-The application includes user authentication, profile management, and navigation between the personality test and emotional response sections.
+3. **Emotional Bubble System**: Partners can share their current emotional states through detailed "emotion bubbles" that capture feelings, triggers, intensity levels, and daily effects.
+
+4. **Real-time Chat Rooms**: Connected partners can engage in guided emotional conversations with WebSocket-powered real-time messaging, including AI therapist assistance.
+
+5. **AI-Powered Therapy**: OpenAI GPT-5 integration provides personalized relationship insights, communication suggestions, and therapeutic guidance based on both partners' personality types.
+
+6. **Mobile-Responsive Design**: Fully optimized for mobile devices with touch-friendly interfaces, bottom navigation bar, and responsive layouts ready for deployment as a native mobile app.
 
 ## User Preferences
 

@@ -11,9 +11,21 @@ import ChatRoomsPage from "@/pages/chat-rooms";
 import NotFound from "@/pages/not-found";
 import LoginForm from "@/components/LoginForm";
 import Navigation from "@/components/Navigation";
+import { MobileNavigation } from "@/components/MobileNavigation";
+import { useEffect, useState } from "react";
 
 function Router() {
   const { user, isLoading } = useAuth();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   if (isLoading) {
     return (
@@ -32,14 +44,17 @@ function Router() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navigation />
-      <Switch>
-        <Route path="/" component={PersonalityTest} />
-        <Route path="/emotional-response" component={EmotionalResponse} />
-        <Route path="/chat-rooms" component={ChatRoomsPage} />
-        <Route path="/profile" component={ProfilePage} />
-        <Route component={NotFound} />
-      </Switch>
+      {!isMobile && <Navigation />}
+      <div className={isMobile ? "mobile-content" : ""}>
+        <Switch>
+          <Route path="/" component={PersonalityTest} />
+          <Route path="/emotional-response" component={EmotionalResponse} />
+          <Route path="/chat-rooms" component={ChatRoomsPage} />
+          <Route path="/profile" component={ProfilePage} />
+          <Route component={NotFound} />
+        </Switch>
+      </div>
+      {isMobile && <MobileNavigation />}
     </div>
   );
 }
