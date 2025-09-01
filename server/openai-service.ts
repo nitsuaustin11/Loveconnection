@@ -61,15 +61,34 @@ Partner 2 (${user2.username}):
 ${bubble.partnerEmotionCheck ? `
 - Current Emotion: ${(bubble.partnerEmotionCheck as any).emotion}
 - Emotion Intensity: ${(bubble.partnerEmotionCheck as any).emotionIntensity}/10
+- Started: ${(bubble.partnerEmotionCheck as any).emotionTiming}
+- Daily Effects: ${(bubble.partnerEmotionCheck as any).dailyEffects?.join(', ') || 'Not specified'}
 - Event: ${(bubble.partnerEmotionCheck as any).eventDescription}
+- Trigger: ${(bubble.partnerEmotionCheck as any).emotionTrigger}
 - Personal Story: ${(bubble.partnerEmotionCheck as any).personalStory}
+- How they want to express: ${(bubble.partnerEmotionCheck as any).constructiveExpression}
+- Partner's contribution to emotion: ${(bubble.partnerEmotionCheck as any).partnerContribution}
 ` : '- Has not yet shared their emotional state'}
 
 ${recentMessages ? `Recent conversation:
 ${recentMessages.join('\n')}` : ''}
 
-Provide a JSON response analyzing their dynamics, identifying discrepancies, and offering therapeutic guidance.
-Focus on how their different human needs create both challenges and opportunities for growth.`;
+Provide a comprehensive JSON response with:
+1. "summary": Overall assessment of the relationship dynamic (2-3 sentences)
+2. "person1Analysis": {
+   "emotionalState": Describe their current emotional experience and how it relates to their core needs
+   "coreNeedImpact": How their primary/secondary needs are being challenged or fulfilled
+   "recommendations": Array of 2-3 specific, actionable recommendations
+}
+3. "person2Analysis": Same structure as person1Analysis
+4. "relationshipInsights": {
+   "discrepancies": Array of 2-3 specific differences creating tension
+   "strengths": Array of 2-3 relationship strengths to build upon
+   "areasForGrowth": Array of 2-3 specific areas needing attention
+}
+5. "therapistRecommendations": Array of 3-4 specific exercises or strategies for the couple
+
+Base your analysis on the comprehensive emotional data provided, including triggers, daily effects, personal stories, and constructive needs. Focus on how their different human needs create both challenges and opportunities for growth.`;
 
   try {
     const response = await openai.chat.completions.create({
@@ -202,9 +221,9 @@ ${partnerName}'s Emotional State:
 Recent conversation:
 ${context.recentMessages?.slice(-3).join('\n') || 'No recent messages'}
 
-Based on this detailed understanding of both partners' experiences, provide:
-1. A compassionate response that acknowledges their specific situation and emotions (2-3 sentences)
-2. A follow-up question that helps them explore their triggers and needs together`;
+Based on this detailed understanding of both partners' experiences, provide a JSON response with:
+1. "response": A compassionate message that acknowledges their specific situation and emotions (2-3 sentences)
+2. "followUpQuestion": A question that helps them explore their triggers and needs together`;
 
   try {
     const response = await openai.chat.completions.create({

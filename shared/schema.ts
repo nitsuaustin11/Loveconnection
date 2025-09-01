@@ -65,9 +65,25 @@ export const chatMessages = pgTable("chat_messages", {
   senderId: varchar("sender_id").notNull(), // User who sent the message
   senderName: text("sender_name").notNull(),
   text: text("text").notNull(),
-  type: text("type").notNull().default("user"), // user, ai, system
+  type: text("type").notNull().default("user"), // user, ai, system, therapist
   metadata: json("metadata"), // For AI analysis data
   createdAt: timestamp("created_at").notNull().default(sql`now()`),
+});
+
+// Therapy sessions table for private therapist conversations
+export const therapySessions = pgTable("therapy_sessions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  sessionId: varchar("session_id").notNull().unique(), // Unique session identifier
+  userId: varchar("user_id").notNull(), // User in therapy
+  emotion: text("emotion").notNull(),
+  userNeeds: text("user_needs").notNull(),
+  emotionContext: json("emotion_context"), // Full emotion form data
+  messages: json("messages").$type<Array<{sender: string, text: string, timestamp: Date}>>().notNull().default([]),
+  isPrivate: integer("is_private").notNull().default(1), // 1 = private, 0 = shared
+  status: text("status").notNull().default("active"), // active, completed, archived
+  bubbleId: varchar("bubble_id"), // Associated emotion bubble if sent
+  createdAt: timestamp("created_at").notNull().default(sql`now()`),
+  updatedAt: timestamp("updated_at").notNull().default(sql`now()`),
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({
@@ -114,6 +130,17 @@ export const insertChatMessageSchema = createInsertSchema(chatMessages).omit({
 
 export type ChatMessage = typeof chatMessages.$inferSelect;
 export type InsertChatMessage = z.infer<typeof insertChatMessageSchema>;
+
+// Therapy session types
+export const insertTherapySessionSchema = createInsertSchema(therapySessions).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type TherapySession = typeof therapySessions.$inferSelect;
+export type InsertTherapySession = z.infer<typeof insertTherapySessionSchema>;
+export type UpdateTherapySession = Partial<InsertTherapySession>;
 
 export const questionSchema = z.object({
   id: z.number(),

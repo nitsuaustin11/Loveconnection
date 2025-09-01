@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type TestSession, type InsertTestSession, type UpdateTestSession, type EmotionBubble, type InsertEmotionBubble, type PartnerRequest, type InsertPartnerRequest, type ChatMessage, type InsertChatMessage } from "@shared/schema";
+import { type User, type InsertUser, type TestSession, type InsertTestSession, type UpdateTestSession, type EmotionBubble, type InsertEmotionBubble, type PartnerRequest, type InsertPartnerRequest, type ChatMessage, type InsertChatMessage, type TherapySession, type InsertTherapySession, type UpdateTherapySession } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -19,6 +19,11 @@ export interface IStorage {
   getPartnerRequestByUsers(fromUserId: string, toUserId: string): Promise<PartnerRequest | undefined>;
   createChatMessage(message: InsertChatMessage): Promise<ChatMessage>;
   getChatMessages(roomId: string): Promise<ChatMessage[]>;
+  // Therapy session methods
+  createTherapySession(session: InsertTherapySession): Promise<TherapySession>;
+  getTherapySession(sessionId: string): Promise<TherapySession | undefined>;
+  getTherapySessions(userId: string): Promise<TherapySession[]>;
+  updateTherapySession(sessionId: string, updates: UpdateTherapySession): Promise<TherapySession | undefined>;
 }
 
 export class MemStorage implements IStorage {
@@ -27,6 +32,7 @@ export class MemStorage implements IStorage {
   private emotionBubbles: Map<string, EmotionBubble>;
   private partnerRequests: Map<string, PartnerRequest>;
   private chatMessages: Map<string, ChatMessage>;
+  private therapySessions: Map<string, TherapySession>;
 
   constructor() {
     this.users = new Map();
@@ -34,6 +40,7 @@ export class MemStorage implements IStorage {
     this.emotionBubbles = new Map();
     this.partnerRequests = new Map();
     this.chatMessages = new Map();
+    this.therapySessions = new Map();
     
     // Create a pre-generated fake user for testing
     this.createFakeUser();
@@ -295,6 +302,44 @@ export class MemStorage implements IStorage {
     return Array.from(this.chatMessages.values())
       .filter(msg => msg.roomId === roomId)
       .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+  }
+
+  async createTherapySession(session: InsertTherapySession): Promise<TherapySession> {
+    const id = randomUUID();
+    const therapySession: TherapySession = {
+      id,
+      ...session,
+      messages: session.messages || [],
+      isPrivate: session.isPrivate !== undefined ? session.isPrivate : 1,
+      status: session.status || "active",
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    this.therapySessions.set(session.sessionId, therapySession);
+    return therapySession;
+  }
+
+  async getTherapySession(sessionId: string): Promise<TherapySession | undefined> {
+    return this.therapySessions.get(sessionId);
+  }
+
+  async getTherapySessions(userId: string): Promise<TherapySession[]> {
+    return Array.from(this.therapySessions.values())
+      .filter(session => session.userId === userId)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  }
+
+  async updateTherapySession(sessionId: string, updates: UpdateTherapySession): Promise<TherapySession | undefined> {
+    const session = this.therapySessions.get(sessionId);
+    if (!session) return undefined;
+    
+    const updated = {
+      ...session,
+      ...updates,
+      updatedAt: new Date(),
+    };
+    this.therapySessions.set(sessionId, updated);
+    return updated;
   }
 }
 

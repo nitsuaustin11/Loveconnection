@@ -522,7 +522,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Private Therapy Sessions
-  const therapySessions = new Map<string, any>();
   
   // Initialize a private therapy session
   app.post("/api/therapy-sessions", async (req, res) => {
@@ -530,15 +529,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { emotion, userId, userNeeds, emotionContext } = req.body;
       const sessionId = `therapy-${userId}-${Date.now()}`;
       
-      // Store session data (keeping it private)
-      therapySessions.set(sessionId, {
+      // Store session data in database
+      const therapySession = await storage.createTherapySession({
+        sessionId,
         userId,
         emotion,
         userNeeds,
         emotionContext,
         messages: [],
-        startTime: new Date(),
-        private: true // Mark as private - won't be shared with partner
+        isPrivate: 1,
+        status: "active",
+        bubbleId: null
       });
       
       // Generate contextual initial message
@@ -559,27 +560,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { sessionId, message, emotion, userNeeds, emotionContext } = req.body;
       
-      // Get or create session
-      let session = therapySessions.get(sessionId);
+      // Get or create session from database
+      let session = await storage.getTherapySession(sessionId);
       if (!session) {
-        session = {
+        session = await storage.createTherapySession({
+          sessionId,
           userId: sessionId.split('-')[1],
           emotion,
           userNeeds,
           emotionContext,
           messages: [],
-          startTime: new Date(),
-          private: true
-        };
-        therapySessions.set(sessionId, session);
+          isPrivate: 1,
+          status: "active",
+          bubbleId: null
+        });
       }
       
       // Add user message to session
-      session.messages.push({
+      const updatedMessages = [...(session.messages || []), {
         sender: 'user',
         text: message,
         timestamp: new Date()
-      });
+      }];
       
       // Log the context being sent
       console.log('Sending to therapist:', {
@@ -587,7 +589,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         emotion,
         userNeeds,
         emotionContext: emotionContext ? 'Has context' : 'No context',
-        previousMessagesCount: session.messages.length
+        previousMessagesCount: updatedMessages.length
       });
       
       // Generate therapist response using OpenAI
@@ -595,19 +597,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       const therapistResponse = await generatePrivateTherapyResponse(
         message,
-        emotion,
-        userNeeds,
-        emotionContext,
-        session.messages.slice(-5) // Last 5 messages for context
+        emotion || session.emotion,
+        userNeeds || session.userNeeds,
+        emotionContext || session.emotionContext,
+        updatedMessages.slice(-5) // Last 5 messages for context
       );
       
       console.log('Therapist response:', therapistResponse);
       
-      // Add therapist response to session
-      session.messages.push({
+      // Add therapist response to messages
+      updatedMessages.push({
         sender: 'therapist',
         text: therapistResponse.response,
         timestamp: new Date()
+      });
+      
+      // Update session in database
+      await storage.updateTherapySession(sessionId, {
+        messages: updatedMessages
+      });
+      
+      // Also save as chat messages for therapy room
+      const therapyRoomId = `therapy-private-${sessionId}`;
+      await storage.createChatMessage({
+        roomId: therapyRoomId,
+        senderId: session.userId,
+        senderName: "You",
+        text: message,
+        type: "user",
+        metadata: null
+      });
+      
+      await storage.createChatMessage({
+        roomId: therapyRoomId,
+        senderId: "therapist",
+        senderName: "Therapist",
+        text: therapistResponse.response,
+        type: "therapist",
+        metadata: { suggestSendingBubble: therapistResponse.suggestSendingBubble }
       });
       
       // Check if user is ready to send bubble
@@ -635,6 +662,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
         response: randomResponse,
         readyToSendBubble: false
       });
+    }
+  });
+
+  // Get therapy sessions for a user
+  app.get("/api/therapy-sessions/:userId", async (req, res) => {
+    try {
+      const userSessions = await storage.getTherapySessions(req.params.userId);
+      
+      const formattedSessions = userSessions.map(session => ({
+        sessionId: session.sessionId,
+        emotion: session.emotion,
+        messages: session.messages,
+        startTime: session.createdAt,
+        status: session.status,
+        bubbleId: session.bubbleId
+      }));
+      
+      res.json(formattedSessions);
+    } catch (error) {
+      console.error('Failed to get therapy sessions:', error);
+      res.status(500).json({ message: "Failed to get therapy sessions" });
+    }
+  });
+  
+  // Get specific therapy session messages (for revisiting)
+  app.get("/api/therapy-sessions/messages/:sessionId", async (req, res) => {
+    try {
+      const therapyRoomId = `therapy-private-${req.params.sessionId}`;
+      const messages = await storage.getChatMessages(therapyRoomId);
+      res.json(messages);
+    } catch (error) {
+      console.error('Failed to get therapy messages:', error);
+      res.status(500).json({ message: "Failed to get therapy messages" });
     }
   });
 
