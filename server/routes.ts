@@ -521,6 +521,112 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Private Therapy Sessions
+  const therapySessions = new Map<string, any>();
+  
+  // Initialize a private therapy session
+  app.post("/api/therapy-sessions", async (req, res) => {
+    try {
+      const { emotion, userId, userNeeds, emotionContext } = req.body;
+      const sessionId = `therapy-${userId}-${Date.now()}`;
+      
+      // Store session data (keeping it private)
+      therapySessions.set(sessionId, {
+        userId,
+        emotion,
+        userNeeds,
+        emotionContext,
+        messages: [],
+        startTime: new Date(),
+        private: true // Mark as private - won't be shared with partner
+      });
+      
+      // Generate contextual initial message
+      const initialMessage = `I see you're feeling ${emotion.toLowerCase()}. As someone with ${userNeeds} as your core needs, this emotion makes sense. This is a safe, private space - nothing we discuss here will be shared with your partner unless you choose to. What specific situation or thoughts are triggering these ${emotion.toLowerCase()} feelings right now?`;
+      
+      res.json({
+        sessionId,
+        initialMessage
+      });
+    } catch (error) {
+      console.error('Failed to create therapy session:', error);
+      res.status(500).json({ message: "Failed to create therapy session" });
+    }
+  });
+  
+  // Handle messages in private therapy session
+  app.post("/api/therapy-sessions/message", async (req, res) => {
+    try {
+      const { sessionId, message, emotion, userNeeds, emotionContext } = req.body;
+      
+      // Get or create session
+      let session = therapySessions.get(sessionId);
+      if (!session) {
+        session = {
+          userId: sessionId.split('-')[1],
+          emotion,
+          userNeeds,
+          emotionContext,
+          messages: [],
+          startTime: new Date(),
+          private: true
+        };
+        therapySessions.set(sessionId, session);
+      }
+      
+      // Add user message to session
+      session.messages.push({
+        sender: 'user',
+        text: message,
+        timestamp: new Date()
+      });
+      
+      // Generate therapist response using OpenAI
+      const { generatePrivateTherapyResponse } = await import('./openai-service.js');
+      
+      const therapistResponse = await generatePrivateTherapyResponse(
+        message,
+        emotion,
+        userNeeds,
+        emotionContext,
+        session.messages.slice(-5) // Last 5 messages for context
+      );
+      
+      // Add therapist response to session
+      session.messages.push({
+        sender: 'therapist',
+        text: therapistResponse.response,
+        timestamp: new Date()
+      });
+      
+      // Check if user is ready to send bubble
+      const readyPhrases = ['ready to send', 'send bubble', 'share with partner', 'ready to share'];
+      const isReady = readyPhrases.some(phrase => 
+        message.toLowerCase().includes(phrase)
+      );
+      
+      res.json({
+        response: therapistResponse.response,
+        readyToSendBubble: isReady || therapistResponse.suggestSendingBubble
+      });
+    } catch (error) {
+      console.error('Failed to handle therapy message:', error);
+      // Fallback response if OpenAI fails
+      const fallbackResponses = [
+        "That's an important insight. How does recognizing this make you feel?",
+        "I hear you. What would help you feel more understood in this situation?",
+        "Your feelings are valid. What support do you need right now?",
+        "Thank you for sharing that. What's the most challenging part for you?"
+      ];
+      const randomResponse = fallbackResponses[Math.floor(Math.random() * fallbackResponses.length)];
+      
+      res.json({
+        response: randomResponse,
+        readyToSendBubble: false
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   
   // WebSocket server for chat rooms

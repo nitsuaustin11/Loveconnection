@@ -330,6 +330,68 @@ Focus on empathy and understanding. Keep it to 2-3 sentences.`;
   }
 }
 
+export async function generatePrivateTherapyResponse(
+  message: string,
+  emotion: string,
+  userNeeds: string,
+  emotionContext: any,
+  previousMessages: any[]
+): Promise<{ response: string; suggestSendingBubble?: boolean }> {
+  // the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
+  const systemPrompt = `You are a compassionate therapist providing private, confidential support to someone processing their emotions.
+This is a safe space where they can explore their feelings before deciding whether to share them with their partner.
+Consider their human needs (${userNeeds}) and current emotion (${emotion}) in your responses.
+Be supportive, ask clarifying questions, and help them understand their feelings better.
+When they seem ready or express readiness to share with their partner, acknowledge this positively.`;
+
+  const conversationContext = previousMessages.map(m => `${m.sender}: ${m.text}`).join('\n');
+  
+  const userPrompt = `Current emotion: ${emotion}
+Human needs: ${userNeeds}
+Context: ${emotionContext?.message || 'Processing emotions'}
+
+Recent conversation:
+${conversationContext}
+
+User says: "${message}"
+
+Provide a compassionate, therapeutic response that:
+1. Validates their feelings
+2. Helps them explore and understand their emotions
+3. Asks a helpful question or provides insight
+4. If they express readiness to share with their partner, acknowledge and support this
+
+Respond in JSON format with:
+- "response": Your therapeutic response (2-3 sentences)
+- "suggestSendingBubble": true/false (true if they seem ready to share with partner)`;
+
+  try {
+    const response = await openai.chat.completions.create({
+      model: "gpt-5",
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt }
+      ],
+      response_format: { type: "json_object" },
+      temperature: 0.8,
+      max_tokens: 200
+    });
+
+    const result = JSON.parse(response.choices[0].message.content || "{}");
+    
+    return {
+      response: result.response || "Thank you for sharing that. How does it feel to express this?",
+      suggestSendingBubble: result.suggestSendingBubble || false
+    };
+  } catch (error) {
+    console.error("Error generating private therapy response:", error);
+    return {
+      response: "I hear you. What you're feeling is valid. Can you tell me more about what's behind these emotions?",
+      suggestSendingBubble: false
+    };
+  }
+}
+
 export async function generateConversationStarter(
   sender: User,
   receiver: User,

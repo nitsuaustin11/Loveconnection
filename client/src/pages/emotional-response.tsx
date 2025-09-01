@@ -11,8 +11,10 @@ import EmotionDialogueForm from '@/components/EmotionDialogueForm';
 import EmotionBubbleNotification from '@/components/EmotionBubbleNotification';
 import EmotionBubbleView from '@/components/EmotionBubbleView';
 import EmotionChatRoom from '@/components/EmotionChatRoom';
+import PrivateTherapistChat from '@/components/PrivateTherapistChat';
 import { useLocation } from 'wouter';
-import { Heart, AlertCircle, Users, Reply } from 'lucide-react';
+import { Heart, AlertCircle, Users, Reply, MessageCircle, Send } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 
 interface EmotionalResponseData {
   emotions: Array<{
@@ -50,6 +52,11 @@ export default function EmotionalResponsePage() {
   const urlParams = new URLSearchParams(location.split('?')[1] || '');
   const respondingToBubbleId = urlParams.get('responding_to');
   const [respondingToBubble, setRespondingToBubble] = useState<any | null>(null);
+  
+  // New states for therapist choice flow
+  const [showChoiceDialog, setShowChoiceDialog] = useState(false);
+  const [showPrivateTherapist, setShowPrivateTherapist] = useState(false);
+  const [therapySessionData, setTherapySessionData] = useState<any | null>(null);
 
   // Fetch emotional response data
   const { data: emotionalData, isLoading } = useQuery<EmotionalResponseData>({
@@ -236,7 +243,33 @@ export default function EmotionalResponsePage() {
 
   const handleEmotionSelect = (emotion: string) => {
     setSelectedEmotion(emotion);
-    getResponseMutation.mutate(emotion);
+    // Don't get response immediately if not responding to a bubble
+    if (!respondingToBubble) {
+      setShowChoiceDialog(true);
+    } else {
+      getResponseMutation.mutate(emotion);
+    }
+  };
+  
+  const handleChoiceTalkToTherapist = () => {
+    setShowChoiceDialog(false);
+    setShowPrivateTherapist(true);
+    // Get initial response for context
+    getResponseMutation.mutate(selectedEmotion!);
+  };
+  
+  const handleChoiceSendBubble = () => {
+    setShowChoiceDialog(false);
+    getResponseMutation.mutate(selectedEmotion!);
+  };
+  
+  const handleTherapyComplete = (sessionData: any) => {
+    setTherapySessionData(sessionData);
+    setShowPrivateTherapist(false);
+    // Now show the dialogue form with therapy context
+    if (currentResponse) {
+      setShowDialogueForm(true);
+    }
   };
 
   const handleDialogueSubmit = (data: any) => {
@@ -499,6 +532,63 @@ export default function EmotionalResponsePage() {
             bubble={chatRoomBubble}
             onClose={() => setChatRoomBubble(null)}
           />
+        )}
+        
+        {/* Choice Dialog: Talk to Therapist or Send Bubble */}
+        <Dialog open={showChoiceDialog} onOpenChange={setShowChoiceDialog}>
+          <DialogContent className="sm:max-w-[425px]">
+            <DialogHeader>
+              <DialogTitle>How would you like to proceed?</DialogTitle>
+              <DialogDescription>
+                You're feeling <strong>{selectedEmotion}</strong>. Would you like to talk to a therapist first or send an emotion bubble to your partner?
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <Button
+                onClick={handleChoiceTalkToTherapist}
+                variant="outline"
+                className="w-full justify-start"
+              >
+                <MessageCircle className="h-4 w-4 mr-2" />
+                Talk to Therapist First
+                <span className="ml-auto text-xs text-muted-foreground">Private session</span>
+              </Button>
+              <Button
+                onClick={handleChoiceSendBubble}
+                className="w-full justify-start"
+              >
+                <Send className="h-4 w-4 mr-2" />
+                Send Emotion Bubble
+                <span className="ml-auto text-xs text-muted-foreground">Share with partner</span>
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+        
+        {/* Private Therapist Chat */}
+        {showPrivateTherapist && (
+          <Dialog open={showPrivateTherapist} onOpenChange={setShowPrivateTherapist}>
+            <DialogContent className="sm:max-w-[600px] max-h-[80vh]">
+              <DialogHeader>
+                <DialogTitle>Private Therapy Session</DialogTitle>
+                <DialogDescription>
+                  Talk privately with your therapist about your {selectedEmotion?.toLowerCase()} feelings.
+                </DialogDescription>
+              </DialogHeader>
+              <PrivateTherapistChat
+                emotion={selectedEmotion!}
+                emotionResponse={currentResponse}
+                user={user}
+                onComplete={handleTherapyComplete}
+                onSendBubble={() => {
+                  setShowPrivateTherapist(false);
+                  if (currentResponse) {
+                    setShowDialogueForm(true);
+                  }
+                }}
+              />
+            </DialogContent>
+          </Dialog>
         )}
       </main>
     </div>
