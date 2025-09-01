@@ -581,6 +581,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         timestamp: new Date()
       });
       
+      // Log the context being sent
+      console.log('Sending to therapist:', {
+        message,
+        emotion,
+        userNeeds,
+        emotionContext: emotionContext ? 'Has context' : 'No context',
+        previousMessagesCount: session.messages.length
+      });
+      
       // Generate therapist response using OpenAI
       const { generatePrivateTherapyResponse } = await import('./openai-service.js');
       
@@ -591,6 +600,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         emotionContext,
         session.messages.slice(-5) // Last 5 messages for context
       );
+      
+      console.log('Therapist response:', therapistResponse);
       
       // Add therapist response to session
       session.messages.push({

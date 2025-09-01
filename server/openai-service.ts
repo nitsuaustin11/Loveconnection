@@ -73,7 +73,7 @@ Focus on how their different human needs create both challenges and opportunitie
 
   try {
     const response = await openai.chat.completions.create({
-      model: "gpt-5",
+      model: "gpt-4o-mini",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userPrompt }
@@ -128,7 +128,7 @@ Provide a brief, natural therapist response that joins this conversation support
 
   try {
     const response = await openai.chat.completions.create({
-      model: "gpt-5",
+      model: "gpt-4o-mini",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userPrompt }
@@ -171,7 +171,7 @@ export async function handleTherapistQuestion(
     recentMessages?: string[];
   }
 ): Promise<{ response: string; followUpQuestion: string }> {
-  // the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
+  // Using gpt-4o-mini for cost-effectiveness
   const systemPrompt = `You are a compassionate couples therapist with deep understanding of both partners' emotional states.
 You have access to detailed information about what each partner is experiencing, their triggers, and their needs.
 Respond with empathy and professional insight that acknowledges the full context of their situation.
@@ -208,7 +208,7 @@ Based on this detailed understanding of both partners' experiences, provide:
 
   try {
     const response = await openai.chat.completions.create({
-      model: "gpt-5",
+      model: "gpt-4o-mini",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userPrompt }
@@ -260,7 +260,7 @@ Create a JSON response with:
 
   try {
     const response = await openai.chat.completions.create({
-      model: "gpt-5",
+      model: "gpt-4o-mini",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userPrompt }
@@ -314,7 +314,7 @@ Focus on empathy and understanding. Keep it to 2-3 sentences.`;
 
   try {
     const response = await openai.chat.completions.create({
-      model: "gpt-5",
+      model: "gpt-4o-mini",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userPrompt }
@@ -337,7 +337,9 @@ export async function generatePrivateTherapyResponse(
   emotionContext: any,
   previousMessages: any[]
 ): Promise<{ response: string; suggestSendingBubble?: boolean }> {
-  // the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
+  // Using gpt-4o-mini for cost-effectiveness, or gpt-4o for better quality
+  const modelToUse = "gpt-4o-mini"; // Change to "gpt-4o" for higher quality responses
+  
   const systemPrompt = `You are a compassionate therapist providing private, confidential support to someone processing their emotions.
 This is a safe space where they can explore their feelings before deciding whether to share them with their partner.
 Consider their human needs (${userNeeds}) and current emotion (${emotion}) in your responses.
@@ -366,8 +368,15 @@ Respond in JSON format with:
 - "suggestSendingBubble": true/false (true if they seem ready to share with partner)`;
 
   try {
+    console.log("Generating private therapy response with context:", {
+      emotion,
+      userNeeds,
+      messageCount: previousMessages.length,
+      currentMessage: message
+    });
+    
     const response = await openai.chat.completions.create({
-      model: "gpt-5",
+      model: modelToUse,
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userPrompt }
@@ -378,6 +387,7 @@ Respond in JSON format with:
     });
 
     const result = JSON.parse(response.choices[0].message.content || "{}");
+    console.log("Therapy response received:", result);
     
     return {
       response: result.response || "Thank you for sharing that. How does it feel to express this?",
@@ -397,7 +407,7 @@ export async function generateConversationStarter(
   receiver: User,
   bubble: EmotionBubble
 ): Promise<{ senderIntro: string; receiverIntro: string; starterPrompts: string[] }> {
-  // the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
+  // Using gpt-4o-mini for cost-effectiveness
   const senderEmotion = bubble;
   const receiverEmotion = bubble.partnerEmotionCheck as any;
   
@@ -437,7 +447,7 @@ Create a JSON response with:
 
   try {
     const response = await openai.chat.completions.create({
-      model: "gpt-5",
+      model: "gpt-4o-mini",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userPrompt }
