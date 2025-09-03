@@ -1,13 +1,10 @@
-import { type User, type InsertUser, type UpsertUser, type TestSession, type InsertTestSession, type UpdateTestSession, type EmotionBubble, type InsertEmotionBubble, type PartnerRequest, type InsertPartnerRequest, type ChatMessage, type InsertChatMessage, type TherapySession, type InsertTherapySession, type UpdateTherapySession } from "@shared/schema";
+import { type User, type InsertUser, type TestSession, type InsertTestSession, type UpdateTestSession, type EmotionBubble, type InsertEmotionBubble, type PartnerRequest, type InsertPartnerRequest, type ChatMessage, type InsertChatMessage, type TherapySession, type InsertTherapySession, type UpdateTherapySession } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
-  // User operations - mandatory for Replit Auth
   getUser(id: string): Promise<User | undefined>;
-  upsertUser(user: UpsertUser): Promise<User>;
-  // Legacy operations (kept for backward compatibility)
-  getUserByUsername?(username: string): Promise<User | undefined>;
-  createUser?(user: InsertUser): Promise<User>;
+  getUserByUsername(username: string): Promise<User | undefined>;
+  createUser(user: InsertUser): Promise<User>;
   updateUser(id: string, updates: Partial<User>): Promise<User | undefined>;
   createTestSession(session: InsertTestSession): Promise<TestSession>;
   getTestSession(id: string): Promise<TestSession | undefined>;
@@ -45,57 +42,46 @@ export class MemStorage implements IStorage {
     this.chatMessages = new Map();
     this.therapySessions = new Map();
     
-    // Create test users in development mode
-    if (process.env.NODE_ENV === 'development') {
-      this.createFakeUser();
-    }
+    // Create a pre-generated fake user for testing
+    this.createFakeUser();
   }
   
   private createFakeUser() {
-    const testUser1Id = "test-user-1";
-    const testUser2Id = "test-user-2";
+    const fakeUserId = "test-user-123";
+    const partnerUserId = "partner-user-456";
     
-    const testUser1: User = {
-      id: testUser1Id,
-      email: "testuser1@example.com",
-      firstName: "Test",
-      lastName: "User One",
-      profileImageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=testuser1",
+    const fakeUser: User = {
+      id: fakeUserId,
+      username: "testuser",
+      password: "password123",
       primaryNeed: "Certainty",
       secondaryNeed: "Variety",
       personalityType: "CV",
       completedTestAt: new Date("2024-01-15T10:30:00Z"),
-      partnerId: testUser2Id, // Connected to testuser2
-      createdAt: new Date("2024-01-15T10:30:00Z"),
-      updatedAt: new Date("2024-01-15T10:30:00Z"),
+      partnerId: partnerUserId, // Connected to partner
     };
     
-    const testUser2: User = {
-      id: testUser2Id,
-      email: "testuser2@example.com",
-      firstName: "Test",
-      lastName: "User Two",
-      profileImageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=testuser2",
+    const partnerUser: User = {
+      id: partnerUserId,
+      username: "partner",
+      password: "password123",
       primaryNeed: "Love/Connection",
       secondaryNeed: "Growth",
       personalityType: "LG",
       completedTestAt: new Date("2024-01-15T10:30:00Z"),
-      partnerId: testUser1Id, // Connected to testuser1
-      createdAt: new Date("2024-01-15T10:30:00Z"),
-      updatedAt: new Date("2024-01-15T10:30:00Z"),
+      partnerId: fakeUserId, // Connected to test user
     };
     
-    this.users.set(testUser1Id, testUser1);
-    this.users.set(testUser2Id, testUser2);
+    this.users.set(fakeUserId, fakeUser);
+    this.users.set(partnerUserId, partnerUser);
     
-    // Create test emotion bubbles and chat messages for dev mode
+    // Create test emotion bubble for dev mode
     if (process.env.NODE_ENV === 'development') {
-      // Test Bubble 1: Active conversation between test users
-      const testBubbleId1 = "test-bubble-123";
-      const testBubble1: EmotionBubble = {
-        id: testBubbleId1,
-        senderId: testUser1Id,
-        receiverId: testUser2Id,
+      const testBubbleId = "test-bubble-123";
+      const testBubble: EmotionBubble = {
+        id: testBubbleId,
+        senderId: fakeUserId,
+        receiverId: partnerUserId,
         emotion: "Anxious",
         emotionTiming: "1hour",
         emotionIntensity: 7,
@@ -119,186 +105,10 @@ export class MemStorage implements IStorage {
           partnerContribution: "They have valid concerns but the timing and approach hurt",
           informedMessage: "Your frustration connects to your need for Love/Connection - feeling criticized can threaten this core need."
         },
-        chatRoomId: "room-" + testBubbleId1,
-        createdAt: new Date(Date.now() - 3600000), // 1 hour ago
+        chatRoomId: "room-" + testBubbleId,
+        createdAt: new Date(),
       };
-      this.emotionBubbles.set(testBubbleId1, testBubble1);
-
-      // Test Bubble 2: testuser2 initiated, viewed
-      const testBubbleId2 = "test-bubble-456";
-      const testBubble2: EmotionBubble = {
-        id: testBubbleId2,
-        senderId: testUser2Id,
-        receiverId: testUser1Id,
-        emotion: "Sad",
-        emotionTiming: "2hours",
-        emotionIntensity: 8,
-        dailyEffects: ["tearful", "isolated", "unmotivated"],
-        eventDescription: "Feeling disconnected and lonely in our relationship",
-        emotionTrigger: "We haven't had quality time together in weeks",
-        personalStory: "I miss the deep connection we used to have and feel like we're drifting apart",
-        constructiveExpression: "I'd love to plan a date night just for us to reconnect",
-        partnerContribution: "Both of us have been busy but I know you care about us too",
-        informedMessage: "Your sadness reflects your core need for Love/Connection requiring attention.",
-        status: "viewed",
-        partnerEmotionCheck: {
-          emotion: "Guilty",
-          emotionTiming: "days",
-          emotionIntensity: 5,
-          dailyEffects: ["distracted", "restless"],
-          eventDescription: "Realized I've been neglecting our relationship for work",
-          emotionTrigger: "Your message made me see how distant I've been",
-          personalStory: "I've been so focused on providing that I forgot about connecting",
-          constructiveExpression: "I want to make time for us and show you how much you matter",
-          partnerContribution: "You've been patient with my work stress",
-          informedMessage: "Your guilt shows awareness - use it to create positive change."
-        },
-        chatRoomId: "room-" + testBubbleId2,
-        createdAt: new Date(Date.now() - 7200000), // 2 hours ago
-      };
-      this.emotionBubbles.set(testBubbleId2, testBubble2);
-
-      // Test Bubble 3: Completed/resolved
-      const testBubbleId3 = "test-bubble-789";
-      const testBubble3: EmotionBubble = {
-        id: testBubbleId3,
-        senderId: testUser1Id,
-        receiverId: testUser2Id,
-        emotion: "Overwhelmed",
-        emotionTiming: "1day",
-        emotionIntensity: 9,
-        dailyEffects: ["exhausted", "scattered", "anxious"],
-        eventDescription: "Too many responsibilities and feeling like I'm failing at everything",
-        emotionTrigger: "Work deadlines, family obligations, and home tasks all piling up",
-        personalStory: "I feel like I can't catch my breath and everything is urgent",
-        constructiveExpression: "I need help prioritizing and maybe letting go of some things",
-        partnerContribution: "You've offered to help but I've been too stubborn to accept",
-        informedMessage: "Overwhelm often signals a need to reassess boundaries and priorities.",
-        status: "completed",
-        partnerEmotionCheck: {
-          emotion: "Concerned",
-          emotionTiming: "hours",
-          emotionIntensity: 7,
-          dailyEffects: ["worried", "protective"],
-          eventDescription: "Worried about your stress levels and want to help",
-          emotionTrigger: "Seeing you struggle and not taking care of yourself",
-          personalStory: "I want to support you but don't know how without adding pressure",
-          constructiveExpression: "Let me take some things off your plate - we're a team",
-          partnerContribution: "You always try to handle everything alone",
-          informedMessage: "Your concern shows love - express it through action."
-        },
-        chatRoomId: "room-" + testBubbleId3,
-        createdAt: new Date(Date.now() - 86400000), // 1 day ago
-      };
-      this.emotionBubbles.set(testBubbleId3, testBubble3);
-
-      // Add test chat messages for the first bubble
-      const roomId1 = "room-" + testBubbleId1;
-      const chatMessages = [
-        {
-          id: "msg-1",
-          roomId: roomId1,
-          senderId: testUser1Id,
-          senderName: "Test User One",
-          message: "I really need to talk about what happened earlier",
-          timestamp: new Date(Date.now() - 3000000),
-          isAI: false
-        },
-        {
-          id: "msg-2",
-          roomId: roomId1,
-          senderId: testUser2Id,
-          senderName: "Test User Two",
-          message: "I'm here. I know things got heated but I want to understand",
-          timestamp: new Date(Date.now() - 2900000),
-          isAI: false
-        },
-        {
-          id: "msg-3",
-          roomId: roomId1,
-          senderId: "ai-therapist",
-          senderName: "Therapist",
-          message: "I see both of you are feeling stressed. Let's start by acknowledging each other's emotions. Test User One, you're feeling anxious about household responsibilities. Test User Two, you're feeling frustrated after a long day. Both feelings are valid.",
-          timestamp: new Date(Date.now() - 2800000),
-          isAI: true
-        },
-        {
-          id: "msg-4",
-          roomId: roomId1,
-          senderId: testUser1Id,
-          senderName: "Test User One",
-          message: "Thank you for acknowledging that. I just feel like my need for order isn't being respected",
-          timestamp: new Date(Date.now() - 2700000),
-          isAI: false
-        },
-        {
-          id: "msg-5",
-          roomId: roomId1,
-          senderId: testUser2Id,
-          senderName: "Test User Two",
-          message: "I didn't realize it affected you so much. I've been overwhelmed with work",
-          timestamp: new Date(Date.now() - 2600000),
-          isAI: false
-        }
-      ];
-
-      chatMessages.forEach(msg => {
-        this.chatMessages.set(msg.id, msg as ChatMessage);
-      });
-
-      // Add test chat messages for the second bubble
-      const roomId2 = "room-" + testBubbleId2;
-      const chatMessages2 = [
-        {
-          id: "msg-6",
-          roomId: roomId2,
-          senderId: testUser2Id,
-          senderName: "Test User Two",
-          message: "I've been feeling really disconnected lately",
-          timestamp: new Date(Date.now() - 7000000),
-          isAI: false
-        },
-        {
-          id: "msg-7",
-          roomId: roomId2,
-          senderId: testUser1Id,
-          senderName: "Test User One",
-          message: "I'm so sorry. I didn't realize how distant I've been",
-          timestamp: new Date(Date.now() - 6900000),
-          isAI: false
-        },
-        {
-          id: "msg-8",
-          roomId: roomId2,
-          senderId: "ai-therapist",
-          senderName: "Therapist",
-          message: "It takes courage to express vulnerability about feeling disconnected. This is an opportunity to rebuild your connection. What specific actions could help you both feel closer?",
-          timestamp: new Date(Date.now() - 6800000),
-          isAI: true
-        },
-        {
-          id: "msg-9",
-          roomId: roomId2,
-          senderId: testUser2Id,
-          senderName: "Test User Two",
-          message: "Maybe we could have a weekly date night? No phones, just us?",
-          timestamp: new Date(Date.now() - 6700000),
-          isAI: false
-        },
-        {
-          id: "msg-10",
-          roomId: roomId2,
-          senderId: testUser1Id,
-          senderName: "Test User One",
-          message: "Yes! Let's start this Friday. I'll plan something special",
-          timestamp: new Date(Date.now() - 6600000),
-          isAI: false
-        }
-      ];
-
-      chatMessages2.forEach(msg => {
-        this.chatMessages.set(msg.id, msg as ChatMessage);
-      });
+      this.emotionBubbles.set(testBubbleId, testBubble);
     }
   }
 
@@ -306,59 +116,22 @@ export class MemStorage implements IStorage {
     return this.users.get(id);
   }
 
-  async upsertUser(userData: UpsertUser): Promise<User> {
-    const existing = await this.getUser(userData.id!);
-    if (existing) {
-      const updated = {
-        ...existing,
-        ...userData,
-        updatedAt: new Date()
-      };
-      this.users.set(userData.id!, updated as User);
-      return updated as User;
-    } else {
-      const user: User = {
-        id: userData.id!,
-        email: userData.email || null,
-        firstName: userData.firstName || null,
-        lastName: userData.lastName || null,
-        profileImageUrl: userData.profileImageUrl || null,
-        primaryNeed: null,
-        secondaryNeed: null,
-        personalityType: null,
-        completedTestAt: null,
-        partnerId: null,
-        createdAt: new Date(),
-        updatedAt: new Date()
-      };
-      this.users.set(user.id, user);
-      return user;
-    }
-  }
-
-  // Legacy methods - kept for backward compatibility
   async getUserByUsername(username: string): Promise<User | undefined> {
-    // Not used with Replit Auth
-    return undefined;
+    return Array.from(this.users.values()).find(
+      (user) => user.username === username,
+    );
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    // Not used with Replit Auth
     const id = randomUUID();
     const user: User = { 
       ...insertUser, 
       id,
-      email: null,
-      firstName: null,
-      lastName: null,
-      profileImageUrl: null,
       primaryNeed: null,
       secondaryNeed: null,
       personalityType: null,
       completedTestAt: null,
       partnerId: null,
-      createdAt: new Date(),
-      updatedAt: new Date()
     };
     this.users.set(id, user);
     return user;
@@ -570,18 +343,4 @@ export class MemStorage implements IStorage {
   }
 }
 
-// Use database storage in production, memory storage in development
-let storageInstance: IStorage;
-
-if (process.env.NODE_ENV === 'production') {
-  // Dynamically import DatabaseStorage for production
-  const { DatabaseStorage } = require('./database-storage');
-  storageInstance = new DatabaseStorage();
-  console.log('[Storage] Using DatabaseStorage for production');
-} else {
-  // Use MemStorage for development
-  storageInstance = new MemStorage();
-  console.log('[Storage] Using MemStorage for development');
-}
-
-export const storage = storageInstance;
+export const storage = new MemStorage();
