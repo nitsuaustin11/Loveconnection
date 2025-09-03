@@ -6,6 +6,7 @@ import { insertTestSessionSchema, updateTestSessionSchema, insertUserSchema, ins
 import questionsData from "../attached_assets/human_needs_personality_test_unique_weights_1756051020264.json";
 import emotionalResponseData from "../attached_assets/240 emotional responses_1756058133631.json";
 import { analyzeCouplesDynamics, generateTherapistMessage, generatePartnerSummary, generateConversationStarter, handleTherapistQuestion, compileCouplesFeedback } from "./openai-service";
+import bcrypt from "bcrypt";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
@@ -15,7 +16,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { username, password } = req.body;
       const user = await storage.getUserByUsername(username);
       
-      if (!user || user.password !== password) {
+      if (!user) {
+        return res.status(401).json({ message: "Invalid credentials" });
+      }
+      
+      // Check password - handle both plain text (for dev) and hashed (for production)
+      let isPasswordValid = false;
+      if (user.password.startsWith('$2b$')) {
+        // Password is hashed (production)
+        isPasswordValid = await bcrypt.compare(password, user.password);
+      } else {
+        // Password is plain text (development/testing)
+        isPasswordValid = user.password === password;
+      }
+      
+      if (!isPasswordValid) {
         return res.status(401).json({ message: "Invalid credentials" });
       }
       

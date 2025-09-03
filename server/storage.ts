@@ -520,4 +520,18 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+// Use database storage in production, memory storage in development
+let storageInstance: IStorage;
+
+if (process.env.NODE_ENV === 'production') {
+  // Dynamically import DatabaseStorage for production
+  const { DatabaseStorage } = require('./database-storage');
+  storageInstance = new DatabaseStorage();
+  console.log('[Storage] Using DatabaseStorage for production');
+} else {
+  // Use MemStorage for development
+  storageInstance = new MemStorage();
+  console.log('[Storage] Using MemStorage for development');
+}
+
+export const storage = storageInstance;
