@@ -1,10 +1,13 @@
-import { type User, type InsertUser, type TestSession, type InsertTestSession, type UpdateTestSession, type EmotionBubble, type InsertEmotionBubble, type PartnerRequest, type InsertPartnerRequest, type ChatMessage, type InsertChatMessage, type TherapySession, type InsertTherapySession, type UpdateTherapySession } from "@shared/schema";
+import { type User, type InsertUser, type UpsertUser, type TestSession, type InsertTestSession, type UpdateTestSession, type EmotionBubble, type InsertEmotionBubble, type PartnerRequest, type InsertPartnerRequest, type ChatMessage, type InsertChatMessage, type TherapySession, type InsertTherapySession, type UpdateTherapySession } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
+  // User operations - mandatory for Replit Auth
   getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  upsertUser(user: UpsertUser): Promise<User>;
+  // Legacy operations (kept for backward compatibility)
+  getUserByUsername?(username: string): Promise<User | undefined>;
+  createUser?(user: InsertUser): Promise<User>;
   updateUser(id: string, updates: Partial<User>): Promise<User | undefined>;
   createTestSession(session: InsertTestSession): Promise<TestSession>;
   getTestSession(id: string): Promise<TestSession | undefined>;
@@ -42,8 +45,10 @@ export class MemStorage implements IStorage {
     this.chatMessages = new Map();
     this.therapySessions = new Map();
     
-    // Create a pre-generated fake user for testing
-    this.createFakeUser();
+    // Only create fake users in development with username/password auth
+    if (process.env.NODE_ENV === 'development' && !process.env.REPLIT_DOMAINS) {
+      this.createFakeUser();
+    }
   }
   
   private createFakeUser() {
@@ -293,22 +298,59 @@ export class MemStorage implements IStorage {
     return this.users.get(id);
   }
 
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const existing = await this.getUser(userData.id!);
+    if (existing) {
+      const updated = {
+        ...existing,
+        ...userData,
+        updatedAt: new Date()
+      };
+      this.users.set(userData.id!, updated as User);
+      return updated as User;
+    } else {
+      const user: User = {
+        id: userData.id!,
+        email: userData.email || null,
+        firstName: userData.firstName || null,
+        lastName: userData.lastName || null,
+        profileImageUrl: userData.profileImageUrl || null,
+        primaryNeed: null,
+        secondaryNeed: null,
+        personalityType: null,
+        completedTestAt: null,
+        partnerId: null,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      };
+      this.users.set(user.id, user);
+      return user;
+    }
+  }
+
+  // Legacy methods - kept for backward compatibility
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    // Not used with Replit Auth
+    return undefined;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
+    // Not used with Replit Auth
     const id = randomUUID();
     const user: User = { 
       ...insertUser, 
       id,
+      email: null,
+      firstName: null,
+      lastName: null,
+      profileImageUrl: null,
       primaryNeed: null,
       secondaryNeed: null,
       personalityType: null,
       completedTestAt: null,
       partnerId: null,
+      createdAt: new Date(),
+      updatedAt: new Date()
     };
     this.users.set(id, user);
     return user;

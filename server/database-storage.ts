@@ -7,7 +7,8 @@ import {
   chatMessages, 
   therapySessions,
   type User, 
-  type InsertUser, 
+  type InsertUser,
+  type UpsertUser, 
   type TestSession, 
   type InsertTestSession, 
   type UpdateTestSession, 
@@ -26,25 +27,38 @@ import bcrypt from "bcrypt";
 import { IStorage } from "./storage";
 
 export class DatabaseStorage implements IStorage {
+  // User operations - mandatory for Replit Auth
   async getUser(id: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
     return user;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.username, username));
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
     return user;
   }
 
+  // Legacy operations - not used with Replit Auth
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    // Not used with Replit Auth
+    return undefined;
+  }
+
   async createUser(insertUser: InsertUser): Promise<User> {
-    // Hash the password before storing
-    const hashedPassword = await bcrypt.hash(insertUser.password, 10);
+    // Not used with Replit Auth
     const [user] = await db
       .insert(users)
-      .values({
-        ...insertUser,
-        password: hashedPassword,
-      })
+      .values(insertUser)
       .returning();
     return user;
   }

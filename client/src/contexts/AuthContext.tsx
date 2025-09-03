@@ -1,79 +1,21 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { apiRequest } from '@/lib/queryClient';
+// This file provides backward compatibility with the old auth system
+// Now using Replit Auth - authentication is handled by the server and useAuth hook
 
-export interface User {
-  id: string;
-  username: string;
-  primaryNeed?: string | null;
-  secondaryNeed?: string | null;
-  personalityType?: string | null;
-  completedTestAt?: string | null;
-  partnerId?: string | null;
-}
+import React, { ReactNode } from "react";
+import { useAuth as useReplitAuth } from "@/hooks/useAuth";
+import { apiRequest } from "@/lib/queryClient";
+import { queryClient } from "@/lib/queryClient";
 
-interface AuthContextType {
-  user: User | null;
-  login: (username: string, password: string) => Promise<boolean>;
-  register: (username: string, password: string) => Promise<boolean>;
-  logout: () => void;
-  updateUser: (updates: Partial<User>) => Promise<void>;
-  refreshUser: () => Promise<void>;
-  isLoading: boolean;
-}
-
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
+// For backward compatibility, export a context that uses the new hook
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  // No state management needed - Replit Auth handles everything
+  return <>{children}</>;
+}
 
-  useEffect(() => {
-    // Check for stored user on mount
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
-    setIsLoading(false);
-  }, []);
-
-  const login = async (username: string, password: string): Promise<boolean> => {
-    try {
-      const response = await apiRequest('POST', '/api/auth/login', { username, password });
-      const data = await response.json();
-      
-      if (response.ok) {
-        setUser(data.user);
-        localStorage.setItem('user', JSON.stringify(data.user));
-        return true;
-      }
-      return false;
-    } catch (error) {
-      return false;
-    }
-  };
-
-  const register = async (username: string, password: string): Promise<boolean> => {
-    try {
-      const response = await apiRequest('POST', '/api/auth/register', { username, password });
-      const data = await response.json();
-      
-      if (response.ok) {
-        setUser(data.user);
-        localStorage.setItem('user', JSON.stringify(data.user));
-        return true;
-      }
-      return false;
-    } catch (error) {
-      return false;
-    }
-  };
-
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem('user');
-  };
-
-  const updateUser = async (updates: Partial<User>) => {
+export function useAuth() {
+  const { user, isLoading, isAuthenticated } = useReplitAuth();
+  
+  const updateUser = async (updates: any) => {
     if (!user) return;
     
     try {
@@ -81,44 +23,43 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const data = await response.json();
       
       if (response.ok) {
-        const updatedUser = data.user;
-        setUser(updatedUser);
-        localStorage.setItem('user', JSON.stringify(updatedUser));
-        console.log('User updated successfully:', updatedUser);
+        // Invalidate the user query to refresh data
+        queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+        console.log('User updated successfully:', data.user);
       }
     } catch (error) {
       console.error('Failed to update user:', error);
     }
   };
-
+  
   const refreshUser = async () => {
-    if (!user) return;
-    
-    try {
-      const response = await apiRequest('GET', `/api/users/${user.id}`);
-      const data = await response.json();
-      
-      if (response.ok) {
-        setUser(data);
-        localStorage.setItem('user', JSON.stringify(data));
-        console.log('User data refreshed:', data);
-      }
-    } catch (error) {
-      console.error('Failed to refresh user data:', error);
-    }
+    // Just invalidate the query to refetch
+    queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
   };
-
-  return (
-    <AuthContext.Provider value={{ user, login, register, logout, updateUser, refreshUser, isLoading }}>
-      {children}
-    </AuthContext.Provider>
-  );
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
-  return context;
+  
+  // These methods redirect to Replit Auth
+  const login = async () => {
+    window.location.href = "/api/login";
+    return false;
+  };
+  
+  const register = async () => {
+    window.location.href = "/api/login";
+    return false;
+  };
+  
+  const logout = () => {
+    window.location.href = "/api/logout";
+  };
+  
+  return {
+    user,
+    isLoading,
+    isAuthenticated,
+    login,
+    register,
+    logout,
+    updateUser,
+    refreshUser
+  };
 }

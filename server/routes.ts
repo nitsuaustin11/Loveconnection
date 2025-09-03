@@ -2,102 +2,55 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
-import { insertTestSessionSchema, updateTestSessionSchema, insertUserSchema, insertEmotionBubbleSchema, type Question, type TestResult, type User } from "@shared/schema";
+import { insertTestSessionSchema, updateTestSessionSchema, insertEmotionBubbleSchema, type Question, type TestResult, type User } from "@shared/schema";
 import questionsData from "../attached_assets/human_needs_personality_test_unique_weights_1756051020264.json";
 import emotionalResponseData from "../attached_assets/240 emotional responses_1756058133631.json";
 import { analyzeCouplesDynamics, generateTherapistMessage, generatePartnerSummary, generateConversationStarter, handleTherapistQuestion, compileCouplesFeedback } from "./openai-service";
-import bcrypt from "bcrypt";
+import { setupAuth, isAuthenticated } from "./replitAuth";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  
-  // User Authentication Routes
-  app.post("/api/auth/login", async (req, res) => {
+  // Auth middleware
+  await setupAuth(app);
+
+  // Auth routes
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {
-      const { username, password } = req.body;
-      const user = await storage.getUserByUsername(username);
-      
-      if (!user) {
-        return res.status(401).json({ message: "Invalid credentials" });
-      }
-      
-      // Check password - handle both plain text (for dev) and hashed (for production)
-      let isPasswordValid = false;
-      if (user.password.startsWith('$2b$')) {
-        // Password is hashed (production)
-        isPasswordValid = await bcrypt.compare(password, user.password);
-      } else {
-        // Password is plain text (development/testing)
-        isPasswordValid = user.password === password;
-      }
-      
-      if (!isPasswordValid) {
-        return res.status(401).json({ message: "Invalid credentials" });
-      }
-      
-      res.json({ user: { ...user, password: undefined } });
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
     } catch (error) {
-      res.status(500).json({ message: "Login failed" });
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
     }
   });
 
-  app.post("/api/auth/register", async (req, res) => {
-    try {
-      const userData = insertUserSchema.parse(req.body);
-      
-      // Check if user already exists
-      const existingUser = await storage.getUserByUsername(userData.username);
-      if (existingUser) {
-        return res.status(400).json({ message: "Username already exists" });
-      }
-      
-      const user = await storage.createUser(userData);
-      res.json({ user: { ...user, password: undefined } });
-    } catch (error) {
-      res.status(400).json({ message: "Registration failed" });
-    }
-  });
-
-  // Get user by ID
-  app.get("/api/users/:id", async (req, res) => {
+  // Protected user routes
+  app.get("/api/users/:id", isAuthenticated, async (req: any, res) => {
     try {
       const user = await storage.getUser(req.params.id);
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }
-      res.json({ ...user, password: undefined });
+      res.json(user);
     } catch (error) {
       res.status(500).json({ message: "Failed to get user" });
     }
   });
 
-  // Get current user (me) - using userId from body for simplicity
-  app.get("/api/users/me", async (req, res) => {
+  app.patch("/api/users/:id", isAuthenticated, async (req: any, res) => {
     try {
-      // In a real app, you'd get this from session/JWT
-      // For now, we'll accept it as a query parameter
-      const userId = req.query.userId as string;
-      if (!userId) {
-        return res.status(401).json({ message: "User ID required" });
+      const userId = req.user.claims.sub;
+      // Only allow users to update their own profile
+      if (userId !== req.params.id) {
+        return res.status(403).json({ message: "Forbidden" });
       }
       
-      const user = await storage.getUser(userId);
-      if (!user) {
-        return res.status(404).json({ message: "User not found" });
-      }
-      res.json({ ...user, password: undefined });
-    } catch (error) {
-      res.status(500).json({ message: "Failed to get user" });
-    }
-  });
-
-  app.patch("/api/users/:id", async (req, res) => {
-    try {
       const updates = req.body;
       const user = await storage.updateUser(req.params.id, updates);
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }
-      res.json({ user: { ...user, password: undefined } });
+      res.json({ user });
     } catch (error) {
       res.status(400).json({ message: "Update failed" });
     }
