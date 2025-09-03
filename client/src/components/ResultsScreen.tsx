@@ -75,22 +75,22 @@ export default function ResultsScreen({ results, onRetakeTest, onShareResults, s
                 return (
                   <div 
                     key={need.name} 
-                    className="flex items-center justify-between bg-gray-50 rounded-lg p-3 md:p-4"
+                    className="bg-gray-50 rounded-lg p-3 md:p-4"
                     data-testid={`need-breakdown-${need.name.toLowerCase().replace('/', '-')}`}
                   >
-                    <div className="flex items-center">
+                    <div className="flex items-center mb-3">
                       <span className="text-2xl mr-3">{needInfo?.icon || '📊'}</span>
                       <span className="font-medium text-gray-900 text-sm md:text-base">{need.name}</span>
                     </div>
-                    <div className="flex items-center">
-                      <div className="w-24 md:w-32 bg-gray-200 rounded-full h-2 mr-2 md:mr-3">
+                    <div className="flex items-center w-full">
+                      <div className="flex-1 bg-gray-200 rounded-full h-3 mr-3">
                         <Progress 
                           value={need.percentage} 
-                          className={`bg-${colorClass}-500 h-2 rounded-full`}
+                          className={`bg-${colorClass}-500 h-3 rounded-full`}
                           data-testid={`progress-${need.name.toLowerCase().replace('/', '-')}`}
                         />
                       </div>
-                      <span className="font-semibold text-gray-900 w-12 text-right" data-testid={`percentage-${need.name.toLowerCase().replace('/', '-')}`}>
+                      <span className="font-semibold text-gray-900 text-sm md:text-base" data-testid={`percentage-${need.name.toLowerCase().replace('/', '-')}`}>
                         {need.percentage}%
                       </span>
                     </div>

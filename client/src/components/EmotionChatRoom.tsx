@@ -618,7 +618,7 @@ Help them bridge understanding and connect.`;
               </div>
 
               {/* Messages Area */}
-              <ScrollArea className="flex-1 p-2 md:p-4">
+              <ScrollArea className="flex-1 p-2 md:p-4 min-h-0">
                 {messages.length === 0 && (
                   <div className="text-center text-gray-500 mt-8">
                     <MessageCircle className="h-12 w-12 mx-auto mb-2 text-gray-300" />
@@ -637,7 +637,7 @@ Help them bridge understanding and connect.`;
                     }`}
                   >
                     <div
-                      className={`max-w-[85%] md:max-w-[70%] rounded-lg p-2 md:p-3 text-sm md:text-base ${
+                      className={`max-w-[90%] md:max-w-[70%] rounded-lg p-2 md:p-3 text-sm md:text-base ${
                         message.isLoading
                           ? 'bg-gradient-to-r from-purple-100 to-pink-100 animate-pulse'
                           : message.isAI
@@ -665,31 +665,33 @@ Help them bridge understanding and connect.`;
               </ScrollArea>
 
               {/* Message Input */}
-              <div className="p-2 md:p-3 border-t bg-white">
+              <div className="p-2 md:p-3 border-t bg-white flex-shrink-0">
                 <div className="flex space-x-2 mb-2">
                   <Input
                     value={newMessage}
                     onChange={(e) => setNewMessage(e.target.value)}
                     onKeyPress={handleKeyPress}
                     placeholder={wsConnected ? "Share your feelings..." : "Connecting..."}
-                    className="flex-1"
+                    className="flex-1 text-sm md:text-base"
                     disabled={!wsConnected}
                   />
                   <Button 
                     onClick={sendMessage}
                     disabled={!newMessage.trim() || !wsConnected}
+                    size="sm"
+                    className="px-3"
                   >
                     <Send className="h-4 w-4" />
                   </Button>
                 </div>
                 {/* AI Controls */}
-                <div className="flex gap-1 md:gap-2">
+                <div className="flex gap-1 md:gap-2 flex-wrap">
                   <Dialog open={showTherapistDialog} onOpenChange={setShowTherapistDialog}>
                     <DialogTrigger asChild>
                       <Button
                         variant="outline"
                         size="sm"
-                        className="flex-1 text-xs md:text-sm"
+                        className="flex-1 text-xs md:text-sm min-w-0"
                         disabled={!wsConnected}
                       >
                         <HelpCircle className="h-4 w-4 mr-2" />

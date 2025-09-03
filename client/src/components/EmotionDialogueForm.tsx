@@ -113,33 +113,33 @@ export default function EmotionDialogueForm({
   };
 
   return (
-    <Card className="w-full max-w-3xl mx-auto">
-      <CardHeader>
+    <Card className="w-full max-w-full md:max-w-3xl mx-auto">
+      <CardHeader className="p-4 md:p-6">
         <CardTitle className="flex items-center space-x-2">
-          <MessageCircle className="h-6 w-6 text-blue-500" />
-          <span>{isPartnerResponse ? 'Your Emotional Check-In Response' : 'Create Emotion Dialogue'}</span>
+          <MessageCircle className="h-5 w-5 md:h-6 md:w-6 text-blue-500" />
+          <span className="text-sm md:text-base">{isPartnerResponse ? 'Your Emotional Check-In Response' : 'Create Emotion Dialogue'}</span>
         </CardTitle>
-        <div className="text-sm text-secondary mt-2">
+        <div className="text-xs md:text-sm text-secondary mt-2">
           <p>Current emotion: <strong>{emotion}</strong> - Seeking: <strong>{emotionData.desired}</strong></p>
           <p className="mt-1">Your needs: <strong>{user?.primaryNeed}</strong> + <strong>{user?.secondaryNeed}</strong></p>
         </div>
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-4 md:p-6">
         {/* Informed Message from JSON */}
-        <div className="mb-6 p-4 bg-purple-50 rounded-lg border border-purple-200">
+        <div className="mb-4 md:mb-6 p-3 md:p-4 bg-purple-50 rounded-lg border border-purple-200">
           <div className="flex items-start space-x-2">
-            <Info className="h-5 w-5 text-purple-600 mt-0.5" />
-            <div>
-              <h4 className="font-medium text-purple-900 mb-1">Understanding Your {emotion}</h4>
-              <p className="text-sm text-purple-700">{emotionData.message}</p>
+            <Info className="h-5 w-5 text-purple-600 mt-0.5 flex-shrink-0" />
+            <div className="min-w-0">
+              <h4 className="font-medium text-purple-900 mb-1 text-sm md:text-base">Understanding Your {emotion}</h4>
+              <p className="text-xs md:text-sm text-purple-700 break-words">{emotionData.message}</p>
             </div>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
           {/* Context/Event Section - FIRST */}
-          <div className="space-y-4 p-4 bg-orange-50 rounded-lg">
-            <h3 className="font-semibold text-orange-900 flex items-center">
+          <div className="space-y-3 md:space-y-4 p-3 md:p-4 bg-orange-50 rounded-lg">
+            <h3 className="font-semibold text-orange-900 flex items-center text-sm md:text-base">
               <Clock className="h-4 w-4 mr-2" />
               Context & Event
             </h3>
@@ -148,7 +148,7 @@ export default function EmotionDialogueForm({
             <div className="space-y-2">
               <Label>When did you start feeling this emotion?</Label>
               <RadioGroup value={emotionTiming} onValueChange={setEmotionTiming}>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3">
                   {timingOptions.map(option => (
                     <div key={option.value} className="flex items-center space-x-2">
                       <RadioGroupItem value={option.value} id={option.value} />
@@ -163,8 +163,8 @@ export default function EmotionDialogueForm({
 
             {/* Intensity Scale */}
             <div className="space-y-2">
-              <Label>How much has this been bothering you?</Label>
-              <div className="px-2">
+              <Label className="text-sm">How much has this been bothering you?</Label>
+              <div className="px-1 md:px-2">
                 <Slider
                   value={emotionIntensity}
                   onValueChange={setEmotionIntensity}
@@ -174,11 +174,11 @@ export default function EmotionDialogueForm({
                   className="w-full"
                 />
                 <div className="flex justify-between text-xs text-gray-600 mt-1">
-                  <span>1 - Slightly</span>
-                  <span className="font-semibold text-orange-700">
+                  <span className="text-xs">1 - Slightly</span>
+                  <span className="font-semibold text-orange-700 text-xs">
                     Current: {emotionIntensity[0]}
                   </span>
-                  <span>10 - Intensely</span>
+                  <span className="text-xs">10 - Intensely</span>
                 </div>
               </div>
             </div>

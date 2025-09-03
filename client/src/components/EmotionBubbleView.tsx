@@ -79,13 +79,13 @@ export default function EmotionBubbleView({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-      <Card className="w-full max-w-4xl max-h-[90vh] overflow-y-auto">
-        <CardHeader className="bg-gradient-to-r from-purple-50 to-blue-50">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-2 md:p-4 z-50">
+      <Card className="w-full max-w-full md:max-w-4xl h-full md:max-h-[90vh] overflow-y-auto">
+        <CardHeader className="bg-gradient-to-r from-purple-50 to-blue-50 p-3 md:p-6">
           <CardTitle className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <Users className="h-6 w-6 text-purple-600" />
-              <span>Emotion Bubble - Shared Dialogue</span>
+            <div className="flex items-center space-x-1 md:space-x-2">
+              <Users className="h-5 w-5 md:h-6 md:w-6 text-purple-600" />
+              <span className="text-sm md:text-base">Emotion Bubble - Shared Dialogue</span>
             </div>
             <Button variant="ghost" size="sm" onClick={onClose}>
               ✕
@@ -93,52 +93,52 @@ export default function EmotionBubbleView({
           </CardTitle>
         </CardHeader>
         
-        <CardContent className="space-y-6 pt-6">
+        <CardContent className="space-y-4 md:space-y-6 pt-4 md:pt-6 p-3 md:p-6">
           {/* Emotion Header */}
-          <div className="flex items-center justify-between p-4 bg-purple-50 rounded-lg">
-            <div className="flex items-center space-x-3">
-              <Heart className="h-8 w-8 text-red-500" />
-              <div>
-                <h3 className="text-xl font-semibold">{bubble.emotion}</h3>
-                <p className="text-sm text-gray-600">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between p-3 md:p-4 bg-purple-50 rounded-lg gap-3">
+            <div className="flex items-center space-x-2 md:space-x-3">
+              <Heart className="h-6 w-6 md:h-8 md:w-8 text-red-500 flex-shrink-0" />
+              <div className="min-w-0">
+                <h3 className="text-lg md:text-xl font-semibold">{bubble.emotion}</h3>
+                <p className="text-xs md:text-sm text-gray-600">
                   From: {isReceiver ? 'Your Partner' : 'You'}
                 </p>
               </div>
             </div>
-            <div className="text-right">
-              <Badge variant={bubble.emotionIntensity >= 7 ? 'destructive' : 'default'}>
+            <div className="flex flex-col items-start md:items-end gap-1">
+              <Badge variant={bubble.emotionIntensity >= 7 ? 'destructive' : 'default'} className="text-xs">
                 Intensity: {bubble.emotionIntensity}/10
               </Badge>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-gray-500">
                 Started: {formatTiming(bubble.emotionTiming)}
               </p>
             </div>
           </div>
 
           {/* Understanding Message */}
-          <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+          <div className="p-3 md:p-4 bg-blue-50 rounded-lg border border-blue-200">
             <div className="flex items-start space-x-2">
-              <Info className="h-5 w-5 text-blue-600 mt-0.5" />
-              <div>
-                <h4 className="font-medium text-blue-900 mb-1">Understanding This Emotion</h4>
-                <p className="text-sm text-blue-700">{bubble.informedMessage}</p>
+              <Info className="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0" />
+              <div className="min-w-0">
+                <h4 className="font-medium text-blue-900 mb-1 text-sm md:text-base">Understanding This Emotion</h4>
+                <p className="text-xs md:text-sm text-blue-700 break-words">{bubble.informedMessage}</p>
               </div>
             </div>
           </div>
 
           {/* Partner's Response (if completed) */}
           {bubble.partnerEmotionCheck && (
-            <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+            <div className="p-3 md:p-4 bg-green-50 rounded-lg border border-green-200">
               <div className="flex items-start space-x-2">
-                <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
-                <div>
-                  <h4 className="font-medium text-green-900 mb-2">
+                <CheckCircle className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
+                <div className="min-w-0">
+                  <h4 className="font-medium text-green-900 mb-2 text-sm md:text-base">
                     Partner's Emotional Check-In: {bubble.partnerEmotionCheck.emotion}
                   </h4>
-                  <div className="text-sm text-green-700 space-y-2">
-                    <p><strong>Their story:</strong> {bubble.partnerEmotionCheck.personalStory}</p>
-                    <p><strong>Their constructive approach:</strong> {bubble.partnerEmotionCheck.constructiveExpression}</p>
-                    <p><strong>What they noticed:</strong> {bubble.partnerEmotionCheck.partnerContribution}</p>
+                  <div className="text-xs md:text-sm text-green-700 space-y-2">
+                    <p><strong>Their story:</strong> <span className="break-words">{bubble.partnerEmotionCheck.personalStory}</span></p>
+                    <p><strong>Their constructive approach:</strong> <span className="break-words">{bubble.partnerEmotionCheck.constructiveExpression}</span></p>
+                    <p><strong>What they noticed:</strong> <span className="break-words">{bubble.partnerEmotionCheck.partnerContribution}</span></p>
                   </div>
                 </div>
               </div>
