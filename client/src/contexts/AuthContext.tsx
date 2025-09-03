@@ -58,8 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setDevUser(data.user);
         localStorage.setItem('test-user', JSON.stringify(data.user));
         localStorage.setItem('test-user-id', data.user.id);
-        // Force refresh
-        window.location.reload();
+        // No need to reload, state update will trigger re-render
         return true;
       }
       return false;
@@ -72,7 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setDevUser(null);
     localStorage.removeItem('test-user');
     localStorage.removeItem('test-user-id');
-    window.location.reload();
+    // No need to reload, state update will trigger re-render
   };
   
   const value: AuthContextType = useReplitAuthMode ? {
