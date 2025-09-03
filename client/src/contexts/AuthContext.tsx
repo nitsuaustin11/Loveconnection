@@ -1,65 +1,152 @@
-// This file provides backward compatibility with the old auth system
-// Now using Replit Auth - authentication is handled by the server and useAuth hook
+// Hybrid authentication: Replit Auth in production, test accounts in development
 
-import React, { ReactNode } from "react";
+import React, { ReactNode, createContext, useContext, useState, useEffect } from "react";
 import { useAuth as useReplitAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { queryClient } from "@/lib/queryClient";
 
-// For backward compatibility, export a context that uses the new hook
-export function AuthProvider({ children }: { children: ReactNode }) {
-  // No state management needed - Replit Auth handles everything
-  return <>{children}</>;
+// Check if we're using Replit Auth (production) or test accounts (development)
+const useReplitAuthMode = window.location.hostname.includes('.replit.dev') || 
+                          window.location.hostname.includes('.repl.co') ||
+                          window.location.hostname.includes('.replit.app');
+
+interface AuthContextType {
+  user: any;
+  isLoading: boolean;
+  isAuthenticated: boolean;
+  login: (username?: string, password?: string) => Promise<boolean>;
+  register: (username?: string, password?: string) => Promise<boolean>;
+  logout: () => void;
+  updateUser: (updates: any) => Promise<void>;
+  refreshUser: () => Promise<void>;
+  isReplitAuth: boolean;
 }
 
-export function useAuth() {
-  const { user, isLoading, isAuthenticated } = useReplitAuth();
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const replitAuth = useReplitAuthMode ? useReplitAuth() : null;
+  const [devUser, setDevUser] = useState<any>(null);
+  const [devLoading, setDevLoading] = useState(true);
   
-  const updateUser = async (updates: any) => {
-    if (!user) return;
-    
+  useEffect(() => {
+    if (!useReplitAuthMode) {
+      // In dev mode, check localStorage for logged in user
+      const storedUser = localStorage.getItem('test-user');
+      if (storedUser) {
+        const userData = JSON.parse(storedUser);
+        setDevUser(userData);
+        // Set auth header for dev mode
+        localStorage.setItem('test-user-id', userData.id);
+      }
+      setDevLoading(false);
+    }
+  }, []);
+  
+  const devLogin = async (username: string, password: string): Promise<boolean> => {
     try {
-      const response = await apiRequest('PATCH', `/api/users/${user.id}`, updates);
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
       const data = await response.json();
       
-      if (response.ok) {
-        // Invalidate the user query to refresh data
-        queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
-        console.log('User updated successfully:', data.user);
+      if (response.ok && data.user) {
+        setDevUser(data.user);
+        localStorage.setItem('test-user', JSON.stringify(data.user));
+        localStorage.setItem('test-user-id', data.user.id);
+        // Force refresh
+        window.location.reload();
+        return true;
       }
+      return false;
     } catch (error) {
-      console.error('Failed to update user:', error);
+      return false;
     }
   };
   
-  const refreshUser = async () => {
-    // Just invalidate the query to refetch
-    queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+  const devLogout = () => {
+    setDevUser(null);
+    localStorage.removeItem('test-user');
+    localStorage.removeItem('test-user-id');
+    window.location.reload();
   };
   
-  // These methods redirect to Replit Auth
-  const login = async () => {
-    window.location.href = "/api/login";
-    return false;
+  const value: AuthContextType = useReplitAuthMode ? {
+    user: replitAuth?.user,
+    isLoading: replitAuth?.isLoading || false,
+    isAuthenticated: replitAuth?.isAuthenticated || false,
+    login: async () => {
+      window.location.href = "/api/login";
+      return false;
+    },
+    register: async () => {
+      window.location.href = "/api/login";
+      return false;
+    },
+    logout: () => {
+      window.location.href = "/api/logout";
+    },
+    updateUser: async (updates: any) => {
+      if (!replitAuth?.user) return;
+      const response = await apiRequest('PATCH', `/api/users/${replitAuth.user.id}`, updates);
+      if (response.ok) {
+        queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      }
+    },
+    refreshUser: async () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+    },
+    isReplitAuth: true
+  } : {
+    user: devUser,
+    isLoading: devLoading,
+    isAuthenticated: !!devUser,
+    login: devLogin,
+    register: devLogin, // Same as login for test accounts
+    logout: devLogout,
+    updateUser: async (updates: any) => {
+      if (!devUser) return;
+      const response = await fetch(`/api/users/${devUser.id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-user-id': devUser.id
+        },
+        body: JSON.stringify(updates)
+      });
+      if (response.ok) {
+        const data = await response.json();
+        setDevUser(data.user);
+        localStorage.setItem('test-user', JSON.stringify(data.user));
+      }
+    },
+    refreshUser: async () => {
+      if (!devUser) return;
+      const response = await fetch(`/api/users/${devUser.id}`, {
+        headers: { 'x-user-id': devUser.id }
+      });
+      if (response.ok) {
+        const data = await response.json();
+        setDevUser(data);
+        localStorage.setItem('test-user', JSON.stringify(data));
+      }
+    },
+    isReplitAuth: false
   };
   
-  const register = async () => {
-    window.location.href = "/api/login";
-    return false;
-  };
-  
-  const logout = () => {
-    window.location.href = "/api/logout";
-  };
-  
-  return {
-    user,
-    isLoading,
-    isAuthenticated,
-    login,
-    register,
-    logout,
-    updateUser,
-    refreshUser
-  };
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth() {
+  const context = useContext(AuthContext);
+  if (context === undefined) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
 }

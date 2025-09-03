@@ -12,12 +12,13 @@ import ChatRoomsPage from "@/pages/chat-rooms";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Home from "@/pages/home";
+import DevLogin from "@/components/DevLogin";
 import Navigation from "@/components/Navigation";
 import { MobileNavigation } from "@/components/MobileNavigation";
 import { useEffect, useState } from "react";
 
 function Router() {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isLoading, isReplitAuth } = useAuth();
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -31,8 +32,15 @@ function Router() {
 
   return (
     <Switch>
-      {isLoading || !isAuthenticated ? (
-        <Route path="/" component={Landing} />
+      {isLoading ? (
+        <div className="min-h-screen bg-background flex items-center justify-center">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+            <p className="text-secondary">Loading...</p>
+          </div>
+        </div>
+      ) : !isAuthenticated ? (
+        isReplitAuth ? <Route path="/" component={Landing} /> : <Route path="/" component={DevLogin} />
       ) : (
         <>
           <Route path="/" component={Home} />

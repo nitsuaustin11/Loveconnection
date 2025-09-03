@@ -12,9 +12,16 @@ export async function apiRequest(
   url: string,
   data?: unknown | undefined,
 ): Promise<Response> {
+  // Add auth header for dev mode
+  const headers: any = data ? { "Content-Type": "application/json" } : {};
+  const testUserId = localStorage.getItem('test-user-id');
+  if (testUserId) {
+    headers['x-user-id'] = testUserId;
+  }
+  
   const res = await fetch(url, {
     method,
-    headers: data ? { "Content-Type": "application/json" } : {},
+    headers,
     body: data ? JSON.stringify(data) : undefined,
     credentials: "include",
   });
@@ -29,8 +36,16 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
+    // Add auth header for dev mode
+    const headers: any = {};
+    const testUserId = localStorage.getItem('test-user-id');
+    if (testUserId) {
+      headers['x-user-id'] = testUserId;
+    }
+    
     const res = await fetch(queryKey.join("/") as string, {
       credentials: "include",
+      headers,
     });
 
     if (unauthorizedBehavior === "returnNull" && res.status === 401) {

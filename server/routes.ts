@@ -6,26 +6,80 @@ import { insertTestSessionSchema, updateTestSessionSchema, insertEmotionBubbleSc
 import questionsData from "../attached_assets/human_needs_personality_test_unique_weights_1756051020264.json";
 import emotionalResponseData from "../attached_assets/240 emotional responses_1756058133631.json";
 import { analyzeCouplesDynamics, generateTherapistMessage, generatePartnerSummary, generateConversationStarter, handleTherapistQuestion, compileCouplesFeedback } from "./openai-service";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+
+// Check if Replit Auth is available
+const useReplitAuth = !!process.env.REPLIT_DOMAINS;
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Auth middleware
-  await setupAuth(app);
-
-  // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
+  // Setup authentication based on environment
+  let authMiddleware: any;
+  
+  if (useReplitAuth) {
+    // Production: Use Replit Auth
+    const { setupAuth, isAuthenticated } = await import("./replitAuth");
+    await setupAuth(app);
+    authMiddleware = isAuthenticated;
+    
+    app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+      try {
+        const userId = req.user.claims.sub;
+        const user = await storage.getUser(userId);
+        res.json(user);
+      } catch (error) {
+        console.error("Error fetching user:", error);
+        res.status(500).json({ message: "Failed to fetch user" });
+      }
+    });
+  } else {
+    // Simple auth middleware for dev mode
+    authMiddleware = (req: any, res: any, next: any) => {
+      const userId = req.headers['x-user-id'];
+      if (!userId) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+      req.user = { id: userId };
+      next();
+    };
+    // Development: Use test accounts
+    app.post('/api/auth/login', async (req, res) => {
+      try {
+        const { username, password } = req.body;
+        
+        // Simple test authentication
+        if ((username === 'testuser1' || username === 'testuser2') && password === 'test123') {
+          const userId = username === 'testuser1' ? 'test-user-1' : 'test-user-2';
+          const user = await storage.getUser(userId);
+          if (user) {
+            res.json({ user });
+            return;
+          }
+        }
+        
+        res.status(401).json({ message: "Invalid credentials" });
+      } catch (error) {
+        res.status(500).json({ message: "Login failed" });
+      }
+    });
+    
+    app.get('/api/auth/user', async (req: any, res) => {
+      // In dev mode, check for a simple session header
+      const userId = req.headers['x-user-id'];
+      if (!userId) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+      
+      const user = await storage.getUser(userId as string);
+      if (!user) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+      
       res.json(user);
-    } catch (error) {
-      console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
-    }
-  });
+    });
+  }
 
-  // Protected user routes
-  app.get("/api/users/:id", isAuthenticated, async (req: any, res) => {
+  // User routes with conditional authentication
+
+  app.get("/api/users/:id", authMiddleware, async (req: any, res) => {
     try {
       const user = await storage.getUser(req.params.id);
       if (!user) {
@@ -37,9 +91,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/users/:id", isAuthenticated, async (req: any, res) => {
+  app.patch("/api/users/:id", authMiddleware, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = useReplitAuth ? req.user.claims.sub : req.user.id;
       // Only allow users to update their own profile
       if (userId !== req.params.id) {
         return res.status(403).json({ message: "Forbidden" });

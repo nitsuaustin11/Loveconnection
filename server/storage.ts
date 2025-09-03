@@ -52,42 +52,50 @@ export class MemStorage implements IStorage {
   }
   
   private createFakeUser() {
-    const fakeUserId = "test-user-123";
-    const partnerUserId = "partner-user-456";
+    const testUser1Id = "test-user-1";
+    const testUser2Id = "test-user-2";
     
-    const fakeUser: User = {
-      id: fakeUserId,
-      username: "testuser",
-      password: "password123",
+    const testUser1: User = {
+      id: testUser1Id,
+      email: "testuser1@example.com",
+      firstName: "Test",
+      lastName: "User One",
+      profileImageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=testuser1",
       primaryNeed: "Certainty",
       secondaryNeed: "Variety",
       personalityType: "CV",
       completedTestAt: new Date("2024-01-15T10:30:00Z"),
-      partnerId: partnerUserId, // Connected to partner
+      partnerId: testUser2Id, // Connected to testuser2
+      createdAt: new Date("2024-01-15T10:30:00Z"),
+      updatedAt: new Date("2024-01-15T10:30:00Z"),
     };
     
-    const partnerUser: User = {
-      id: partnerUserId,
-      username: "partner",
-      password: "password123",
+    const testUser2: User = {
+      id: testUser2Id,
+      email: "testuser2@example.com",
+      firstName: "Test",
+      lastName: "User Two",
+      profileImageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=testuser2",
       primaryNeed: "Love/Connection",
       secondaryNeed: "Growth",
       personalityType: "LG",
       completedTestAt: new Date("2024-01-15T10:30:00Z"),
-      partnerId: fakeUserId, // Connected to test user
+      partnerId: testUser1Id, // Connected to testuser1
+      createdAt: new Date("2024-01-15T10:30:00Z"),
+      updatedAt: new Date("2024-01-15T10:30:00Z"),
     };
     
-    this.users.set(fakeUserId, fakeUser);
-    this.users.set(partnerUserId, partnerUser);
+    this.users.set(testUser1Id, testUser1);
+    this.users.set(testUser2Id, testUser2);
     
     // Create test emotion bubbles and chat messages for dev mode
     if (process.env.NODE_ENV === 'development') {
-      // Test Bubble 1: Active conversation with partner check-in
+      // Test Bubble 1: Active conversation between test users
       const testBubbleId1 = "test-bubble-123";
       const testBubble1: EmotionBubble = {
         id: testBubbleId1,
-        senderId: fakeUserId,
-        receiverId: partnerUserId,
+        senderId: testUser1Id,
+        receiverId: testUser2Id,
         emotion: "Anxious",
         emotionTiming: "1hour",
         emotionIntensity: 7,
@@ -116,12 +124,12 @@ export class MemStorage implements IStorage {
       };
       this.emotionBubbles.set(testBubbleId1, testBubble1);
 
-      // Test Bubble 2: Partner initiated, viewed
+      // Test Bubble 2: testuser2 initiated, viewed
       const testBubbleId2 = "test-bubble-456";
       const testBubble2: EmotionBubble = {
         id: testBubbleId2,
-        senderId: partnerUserId,
-        receiverId: fakeUserId,
+        senderId: testUser2Id,
+        receiverId: testUser1Id,
         emotion: "Sad",
         emotionTiming: "2hours",
         emotionIntensity: 8,
@@ -154,8 +162,8 @@ export class MemStorage implements IStorage {
       const testBubbleId3 = "test-bubble-789";
       const testBubble3: EmotionBubble = {
         id: testBubbleId3,
-        senderId: fakeUserId,
-        receiverId: partnerUserId,
+        senderId: testUser1Id,
+        receiverId: testUser2Id,
         emotion: "Overwhelmed",
         emotionTiming: "1day",
         emotionIntensity: 9,
@@ -190,8 +198,8 @@ export class MemStorage implements IStorage {
         {
           id: "msg-1",
           roomId: roomId1,
-          senderId: fakeUserId,
-          senderName: "testuser",
+          senderId: testUser1Id,
+          senderName: "Test User One",
           message: "I really need to talk about what happened earlier",
           timestamp: new Date(Date.now() - 3000000),
           isAI: false
@@ -199,8 +207,8 @@ export class MemStorage implements IStorage {
         {
           id: "msg-2",
           roomId: roomId1,
-          senderId: partnerUserId,
-          senderName: "partner",
+          senderId: testUser2Id,
+          senderName: "Test User Two",
           message: "I'm here. I know things got heated but I want to understand",
           timestamp: new Date(Date.now() - 2900000),
           isAI: false
@@ -210,15 +218,15 @@ export class MemStorage implements IStorage {
           roomId: roomId1,
           senderId: "ai-therapist",
           senderName: "Therapist",
-          message: "I see both of you are feeling stressed. Let's start by acknowledging each other's emotions. Testuser, you're feeling anxious about household responsibilities. Partner, you're feeling frustrated after a long day. Both feelings are valid.",
+          message: "I see both of you are feeling stressed. Let's start by acknowledging each other's emotions. Test User One, you're feeling anxious about household responsibilities. Test User Two, you're feeling frustrated after a long day. Both feelings are valid.",
           timestamp: new Date(Date.now() - 2800000),
           isAI: true
         },
         {
           id: "msg-4",
           roomId: roomId1,
-          senderId: fakeUserId,
-          senderName: "testuser",
+          senderId: testUser1Id,
+          senderName: "Test User One",
           message: "Thank you for acknowledging that. I just feel like my need for order isn't being respected",
           timestamp: new Date(Date.now() - 2700000),
           isAI: false
@@ -226,8 +234,8 @@ export class MemStorage implements IStorage {
         {
           id: "msg-5",
           roomId: roomId1,
-          senderId: partnerUserId,
-          senderName: "partner",
+          senderId: testUser2Id,
+          senderName: "Test User Two",
           message: "I didn't realize it affected you so much. I've been overwhelmed with work",
           timestamp: new Date(Date.now() - 2600000),
           isAI: false
@@ -244,8 +252,8 @@ export class MemStorage implements IStorage {
         {
           id: "msg-6",
           roomId: roomId2,
-          senderId: partnerUserId,
-          senderName: "partner",
+          senderId: testUser2Id,
+          senderName: "Test User Two",
           message: "I've been feeling really disconnected lately",
           timestamp: new Date(Date.now() - 7000000),
           isAI: false
@@ -253,8 +261,8 @@ export class MemStorage implements IStorage {
         {
           id: "msg-7",
           roomId: roomId2,
-          senderId: fakeUserId,
-          senderName: "testuser",
+          senderId: testUser1Id,
+          senderName: "Test User One",
           message: "I'm so sorry. I didn't realize how distant I've been",
           timestamp: new Date(Date.now() - 6900000),
           isAI: false
@@ -271,8 +279,8 @@ export class MemStorage implements IStorage {
         {
           id: "msg-9",
           roomId: roomId2,
-          senderId: partnerUserId,
-          senderName: "partner",
+          senderId: testUser2Id,
+          senderName: "Test User Two",
           message: "Maybe we could have a weekly date night? No phones, just us?",
           timestamp: new Date(Date.now() - 6700000),
           isAI: false
@@ -280,8 +288,8 @@ export class MemStorage implements IStorage {
         {
           id: "msg-10",
           roomId: roomId2,
-          senderId: fakeUserId,
-          senderName: "testuser",
+          senderId: testUser1Id,
+          senderName: "Test User One",
           message: "Yes! Let's start this Friday. I'll plan something special",
           timestamp: new Date(Date.now() - 6600000),
           isAI: false
