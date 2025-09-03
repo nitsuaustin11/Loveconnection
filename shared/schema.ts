@@ -12,6 +12,9 @@ export const users = pgTable("users", {
   personalityType: text("personality_type"), // e.g., "CV", "CS", etc.
   completedTestAt: timestamp("completed_test_at"),
   partnerId: varchar("partner_id"), // Link to partner's user id
+  termsAccepted: integer("terms_accepted").notNull().default(0), // 0 = false, 1 = true
+  termsAcceptedAt: timestamp("terms_accepted_at"),
+  termsVersion: text("terms_version"), // Version of terms accepted
 });
 
 export const testSessions = pgTable("test_sessions", {

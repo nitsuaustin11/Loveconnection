@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { apiRequest } from '@/lib/queryClient';
+import { CURRENT_TERMS_VERSION } from '@/components/TermsAndConditions';
 
 export interface User {
   id: string;
@@ -9,6 +10,9 @@ export interface User {
   personalityType?: string | null;
   completedTestAt?: string | null;
   partnerId?: string | null;
+  termsAccepted?: number;
+  termsAcceptedAt?: string | null;
+  termsVersion?: string | null;
 }
 
 interface AuthContextType {
@@ -18,6 +22,8 @@ interface AuthContextType {
   logout: () => void;
   updateUser: (updates: Partial<User>) => Promise<void>;
   refreshUser: () => Promise<void>;
+  acceptTerms: (termsVersion: string) => Promise<boolean>;
+  needsTermsAcceptance: boolean;
   isLoading: boolean;
 }
 
@@ -108,8 +114,47 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const acceptTerms = async (termsVersion: string): Promise<boolean> => {
+    if (!user) return false;
+
+    try {
+      const response = await apiRequest('POST', '/api/auth/accept-terms', {
+        userId: user.id,
+        termsVersion
+      });
+      const data = await response.json();
+
+      if (response.ok) {
+        setUser(data.user);
+        localStorage.setItem('user', JSON.stringify(data.user));
+        return true;
+      }
+      return false;
+    } catch (error) {
+      console.error('Failed to accept terms:', error);
+      return false;
+    }
+  };
+
+  // Check if user needs to accept terms
+  const needsTermsAcceptance = Boolean(
+    user && 
+    (!user.termsAccepted || 
+     user.termsVersion !== CURRENT_TERMS_VERSION)
+  );
+
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, updateUser, refreshUser, isLoading }}>
+    <AuthContext.Provider value={{ 
+      user, 
+      login, 
+      register, 
+      logout, 
+      updateUser, 
+      refreshUser, 
+      acceptTerms, 
+      needsTermsAcceptance, 
+      isLoading 
+    }}>
       {children}
     </AuthContext.Provider>
   );

@@ -88,6 +88,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Accept Terms and Conditions
+  app.post("/api/auth/accept-terms", async (req, res) => {
+    try {
+      const { userId, termsVersion } = req.body;
+      
+      if (!userId || !termsVersion) {
+        return res.status(400).json({ message: "User ID and terms version are required" });
+      }
+      
+      const user = await storage.updateUser(userId, {
+        termsAccepted: 1,
+        termsAcceptedAt: new Date(),
+        termsVersion
+      });
+      
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      
+      res.json({ user: { ...user, password: undefined } });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to accept terms" });
+    }
+  });
+
   // Emotional Response Routes
   app.get("/api/emotional-responses", async (req, res) => {
     try {

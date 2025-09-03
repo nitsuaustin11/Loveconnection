@@ -12,11 +12,13 @@ import NotFound from "@/pages/not-found";
 import LoginForm from "@/components/LoginForm";
 import Navigation from "@/components/Navigation";
 import { MobileNavigation } from "@/components/MobileNavigation";
+import TermsAndConditions, { CURRENT_TERMS_VERSION } from "@/components/TermsAndConditions";
 import { useEffect, useState } from "react";
 
 function Router() {
-  const { user, isLoading } = useAuth();
+  const { user, isLoading, needsTermsAcceptance, acceptTerms } = useAuth();
   const [isMobile, setIsMobile] = useState(false);
+  const [showTerms, setShowTerms] = useState(false);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -26,6 +28,13 @@ function Router() {
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
+
+  // Show terms if user needs to accept them
+  useEffect(() => {
+    if (user && needsTermsAcceptance) {
+      setShowTerms(true);
+    }
+  }, [user, needsTermsAcceptance]);
 
   if (isLoading) {
     return (
@@ -42,6 +51,18 @@ function Router() {
     return <LoginForm onSuccess={() => window.location.reload()} />;
   }
 
+  const handleAcceptTerms = async () => {
+    const success = await acceptTerms(CURRENT_TERMS_VERSION);
+    if (success) {
+      setShowTerms(false);
+    }
+  };
+
+  const handleDeclineTerms = () => {
+    // Log user out if they decline terms
+    window.location.href = '/';
+  };
+
   return (
     <div className="min-h-screen bg-background">
       {!isMobile && <Navigation />}
@@ -55,6 +76,13 @@ function Router() {
         </Switch>
       </div>
       {isMobile && <MobileNavigation />}
+      
+      {/* Terms and Conditions Modal */}
+      <TermsAndConditions
+        isOpen={showTerms}
+        onAccept={handleAcceptTerms}
+        onDecline={handleDeclineTerms}
+      />
     </div>
   );
 }
