@@ -390,7 +390,7 @@ export default function EmotionalResponsePage() {
           
           {/* User's Personality Type and Partner Status */}
           <div className="flex items-center justify-center space-x-4 mb-6">
-            <div className="text-sm text-secondary">Your personality type:</div>
+            <div className="text-sm text-secondary">Human Needs</div>
             <Badge variant="outline" className="text-sm" data-testid="user-personality-type">
               {/* Mobile: Show abbreviated */}
               <span className="md:hidden">
