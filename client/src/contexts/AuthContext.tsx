@@ -6,14 +6,16 @@ import { apiRequest } from "@/lib/queryClient";
 import { queryClient } from "@/lib/queryClient";
 
 // Check if we're using Replit Auth (production) or test accounts (development)
-// Allow forcing dev mode with ?dev=true query parameter for testing
-const urlParams = new URLSearchParams(window.location.search);
-const forceDevMode = urlParams.get('dev') === 'true';
-const isDevelopment = forceDevMode ||
-                      window.location.hostname === 'localhost' || 
-                      window.location.hostname === '127.0.0.1' ||
-                      window.location.hostname.includes('webview');
-const useReplitAuthMode = !isDevelopment && !!window.location.hostname;
+// This needs to be reactive to URL changes
+function getUseReplitAuthMode() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const forceDevMode = urlParams.get('dev') === 'true';
+  const isDevelopment = forceDevMode ||
+                        window.location.hostname === 'localhost' || 
+                        window.location.hostname === '127.0.0.1' ||
+                        window.location.hostname.includes('webview');
+  return !isDevelopment && !!window.location.hostname;
+}
 
 interface AuthContextType {
   user: any;
@@ -30,6 +32,8 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const useReplitAuthMode = getUseReplitAuthMode();
+  console.log('AuthProvider - useReplitAuthMode:', useReplitAuthMode, 'URL:', window.location.href);
   const replitAuth = useReplitAuthMode ? useReplitAuth() : null;
   const [devUser, setDevUser] = useState<any>(null);
   const [devLoading, setDevLoading] = useState(true);
@@ -81,6 +85,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem('test-user-id');
     // No need to reload, state update will trigger re-render
   };
+  
+  console.log('AuthProvider - devUser:', devUser, 'devLoading:', devLoading);
   
   const value: AuthContextType = useReplitAuthMode ? {
     user: replitAuth?.user,
