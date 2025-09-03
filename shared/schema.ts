@@ -15,6 +15,7 @@ export const users = pgTable("users", {
   termsAccepted: integer("terms_accepted").notNull().default(0), // 0 = false, 1 = true
   termsAcceptedAt: timestamp("terms_accepted_at"),
   termsVersion: text("terms_version"), // Version of terms accepted
+  introHidden: integer("intro_hidden").notNull().default(0), // 0 = false, 1 = true
 });
 
 export const testSessions = pgTable("test_sessions", {

@@ -13,6 +13,7 @@ export interface User {
   termsAccepted?: number;
   termsAcceptedAt?: string | null;
   termsVersion?: string | null;
+  introHidden?: number;
 }
 
 interface AuthContextType {
@@ -23,7 +24,9 @@ interface AuthContextType {
   updateUser: (updates: Partial<User>) => Promise<void>;
   refreshUser: () => Promise<void>;
   acceptTerms: (termsVersion: string) => Promise<boolean>;
+  hideIntro: () => Promise<boolean>;
   needsTermsAcceptance: boolean;
+  shouldShowIntro: boolean;
   isLoading: boolean;
 }
 
@@ -136,11 +139,40 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const hideIntro = async (): Promise<boolean> => {
+    if (!user) return false;
+
+    try {
+      const response = await apiRequest('POST', '/api/auth/hide-intro', {
+        userId: user.id
+      });
+      const data = await response.json();
+
+      if (response.ok) {
+        setUser(data.user);
+        localStorage.setItem('user', JSON.stringify(data.user));
+        return true;
+      }
+      return false;
+    } catch (error) {
+      console.error('Failed to hide intro:', error);
+      return false;
+    }
+  };
+
   // Check if user needs to accept terms
   const needsTermsAcceptance = Boolean(
     user && 
     (!user.termsAccepted || 
      user.termsVersion !== CURRENT_TERMS_VERSION)
+  );
+
+  // Check if user should see intro screen
+  const shouldShowIntro = Boolean(
+    user && 
+    user.termsAccepted && 
+    user.termsVersion === CURRENT_TERMS_VERSION &&
+    !user.introHidden
   );
 
   return (
@@ -151,8 +183,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       logout, 
       updateUser, 
       refreshUser, 
-      acceptTerms, 
-      needsTermsAcceptance, 
+      acceptTerms,
+      hideIntro, 
+      needsTermsAcceptance,
+      shouldShowIntro, 
       isLoading 
     }}>
       {children}

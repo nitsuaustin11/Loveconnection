@@ -13,12 +13,14 @@ import LoginForm from "@/components/LoginForm";
 import Navigation from "@/components/Navigation";
 import { MobileNavigation } from "@/components/MobileNavigation";
 import TermsAndConditions, { CURRENT_TERMS_VERSION } from "@/components/TermsAndConditions";
+import IntroductionScreen from "@/components/IntroductionScreen";
 import { useEffect, useState } from "react";
 
 function Router() {
-  const { user, isLoading, needsTermsAcceptance, acceptTerms } = useAuth();
+  const { user, isLoading, needsTermsAcceptance, shouldShowIntro, acceptTerms, hideIntro } = useAuth();
   const [isMobile, setIsMobile] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
+  const [showIntro, setShowIntro] = useState(false);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -35,6 +37,13 @@ function Router() {
       setShowTerms(true);
     }
   }, [user, needsTermsAcceptance]);
+
+  // Show intro if user should see it (after terms are accepted)
+  useEffect(() => {
+    if (user && shouldShowIntro && !needsTermsAcceptance) {
+      setShowIntro(true);
+    }
+  }, [user, shouldShowIntro, needsTermsAcceptance]);
 
   if (isLoading) {
     return (
@@ -63,6 +72,17 @@ function Router() {
     window.location.href = '/';
   };
 
+  const handleHideIntro = async () => {
+    const success = await hideIntro();
+    if (success) {
+      setShowIntro(false);
+    }
+  };
+
+  const handleCloseIntro = () => {
+    setShowIntro(false);
+  };
+
   return (
     <div className="min-h-screen bg-background">
       {!isMobile && <Navigation />}
@@ -82,6 +102,13 @@ function Router() {
         isOpen={showTerms}
         onAccept={handleAcceptTerms}
         onDecline={handleDeclineTerms}
+      />
+      
+      {/* Introduction Screen Modal */}
+      <IntroductionScreen
+        isOpen={showIntro}
+        onClose={handleCloseIntro}
+        onHideForever={handleHideIntro}
       />
     </div>
   );

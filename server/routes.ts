@@ -113,6 +113,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Hide introduction screen
+  app.post("/api/auth/hide-intro", async (req, res) => {
+    try {
+      const { userId } = req.body;
+      
+      if (!userId) {
+        return res.status(400).json({ message: "User ID is required" });
+      }
+      
+      const user = await storage.updateUser(userId, {
+        introHidden: 1
+      });
+      
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      
+      res.json({ user: { ...user, password: undefined } });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to hide intro" });
+    }
+  });
+
   // Emotional Response Routes
   app.get("/api/emotional-responses", async (req, res) => {
     try {
