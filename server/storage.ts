@@ -45,8 +45,8 @@ export class MemStorage implements IStorage {
     this.chatMessages = new Map();
     this.therapySessions = new Map();
     
-    // Only create fake users in development with username/password auth
-    if (process.env.NODE_ENV === 'development' && !process.env.REPLIT_DOMAINS) {
+    // Create test users in development mode
+    if (process.env.NODE_ENV === 'development') {
       this.createFakeUser();
     }
   }

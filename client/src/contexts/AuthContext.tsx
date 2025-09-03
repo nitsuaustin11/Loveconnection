@@ -6,9 +6,11 @@ import { apiRequest } from "@/lib/queryClient";
 import { queryClient } from "@/lib/queryClient";
 
 // Check if we're using Replit Auth (production) or test accounts (development)
-const useReplitAuthMode = window.location.hostname.includes('.replit.dev') || 
-                          window.location.hostname.includes('.repl.co') ||
-                          window.location.hostname.includes('.replit.app');
+// In development, hostname will be 'localhost' or '127.0.0.1' or contain 'webview'
+const isDevelopment = window.location.hostname === 'localhost' || 
+                      window.location.hostname === '127.0.0.1' ||
+                      window.location.hostname.includes('webview');
+const useReplitAuthMode = !isDevelopment && !!window.location.hostname;
 
 interface AuthContextType {
   user: any;

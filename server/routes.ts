@@ -8,7 +8,8 @@ import emotionalResponseData from "../attached_assets/240 emotional responses_17
 import { analyzeCouplesDynamics, generateTherapistMessage, generatePartnerSummary, generateConversationStarter, handleTherapistQuestion, compileCouplesFeedback } from "./openai-service";
 
 // Check if Replit Auth is available
-const useReplitAuth = !!process.env.REPLIT_DOMAINS;
+// Only use Replit Auth in production, not in development even if REPLIT_DOMAINS is set
+const useReplitAuth = process.env.NODE_ENV === 'production' && !!process.env.REPLIT_DOMAINS;
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Setup authentication based on environment
