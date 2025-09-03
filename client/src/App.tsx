@@ -18,7 +18,7 @@ import { MobileNavigation } from "@/components/MobileNavigation";
 import { useEffect, useState } from "react";
 
 function Router() {
-  const { isAuthenticated, isLoading, isReplitAuth } = useAuth();
+  const { isAuthenticated, isLoading, isReplitAuth, user } = useAuth();
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -29,6 +29,8 @@ function Router() {
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
+
+  console.log('Router state:', { isAuthenticated, isLoading, isReplitAuth, user: !!user });
 
   return (
     <Switch>

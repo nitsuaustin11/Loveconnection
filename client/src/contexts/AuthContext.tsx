@@ -50,22 +50,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   
   const devLogin = async (username: string, password: string): Promise<boolean> => {
     try {
+      console.log('Dev login attempt:', username);
       const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
       });
       const data = await response.json();
+      console.log('Login response:', response.ok, data);
       
       if (response.ok && data.user) {
+        console.log('Setting user:', data.user);
         setDevUser(data.user);
         localStorage.setItem('test-user', JSON.stringify(data.user));
         localStorage.setItem('test-user-id', data.user.id);
-        // No need to reload, state update will trigger re-render
+        console.log('User set, should be authenticated now');
         return true;
       }
+      console.log('Login failed');
       return false;
     } catch (error) {
+      console.error('Login error:', error);
       return false;
     }
   };
