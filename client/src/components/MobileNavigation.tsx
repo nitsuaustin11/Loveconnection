@@ -13,7 +13,7 @@ export function MobileNavigation() {
 
   const navItems: NavItem[] = [
     { path: '/', icon: Home, label: 'Home' },
-    { path: '/test', icon: Heart, label: 'Test' },
+    { path: '/chat-rooms', icon: MessageCircle, label: 'Chats' },
     { path: '/emotional-response', icon: Activity, label: 'Emotions' },
     { path: '/profile', icon: User, label: 'Profile' }
   ];

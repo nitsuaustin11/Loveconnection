@@ -403,8 +403,8 @@ export default function EmotionalResponsePage() {
                     "Growth": "G",
                     "Contribution": "Co"
                   };
-                  const primaryCode = codes[user.primaryNeed] || user.primaryNeed?.charAt(0) || '';
-                  const secondaryCode = codes[user.secondaryNeed] || user.secondaryNeed?.charAt(0) || '';
+                  const primaryCode = (user.primaryNeed && codes[user.primaryNeed]) || user.primaryNeed?.charAt(0) || '';
+                  const secondaryCode = (user.secondaryNeed && codes[user.secondaryNeed]) || user.secondaryNeed?.charAt(0) || '';
                   return `${primaryCode}/${secondaryCode}`;
                 })()}
               </span>
