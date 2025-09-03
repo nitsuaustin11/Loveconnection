@@ -29,6 +29,39 @@ export default function IntroductionScreen({
             We're glad you're here. This app is built to help couples grow closer, understand each other's needs, and work through emotions together.
           </p>
 
+          {/* How It Works Section */}
+          <Card className="border-2 border-blue-200 bg-blue-50">
+            <CardContent className="p-4">
+              <div className="text-center">
+                <h2 className="text-xl font-bold text-blue-800 mb-3">🔍 How It Works</h2>
+                <p className="text-blue-700 leading-relaxed">
+                  The app uses your personal needs and takes your present emotions to help you navigate your experience—whether you're using the personal therapist or working on your relationship. We help mediate emotionally intense scenarios by understanding what drives you.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Getting Started Steps */}
+          <Card className="border-2 border-green-200 bg-green-50">
+            <CardContent className="p-4">
+              <h2 className="text-xl font-bold text-green-800 mb-4 text-center">🚀 Getting Started</h2>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm">1</div>
+                  <p className="text-green-700 font-medium">Start by taking the personality test to discover your core human needs</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm">2</div>
+                  <p className="text-green-700 font-medium">Give emotional feedback on the emotions page when you're feeling something intense</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm">3</div>
+                  <p className="text-green-700 font-medium">Connect with your partner and share emotion bubbles for deeper understanding</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
           <div className="space-y-4">
             <Card className="border-l-4 border-l-green-500">
               <CardContent className="p-4">
