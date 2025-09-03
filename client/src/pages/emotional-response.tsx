@@ -392,7 +392,26 @@ export default function EmotionalResponsePage() {
           <div className="flex items-center justify-center space-x-4 mb-6">
             <div className="text-sm text-secondary">Your personality type:</div>
             <Badge variant="outline" className="text-sm" data-testid="user-personality-type">
-              {user.primaryNeed} + {user.secondaryNeed}
+              {/* Mobile: Show abbreviated */}
+              <span className="md:hidden">
+                {(() => {
+                  const codes: Record<string, string> = {
+                    "Certainty": "C",
+                    "Variety": "V", 
+                    "Significance": "S",
+                    "Love/Connection": "L",
+                    "Growth": "G",
+                    "Contribution": "Co"
+                  };
+                  const primaryCode = codes[user.primaryNeed] || user.primaryNeed?.charAt(0) || '';
+                  const secondaryCode = codes[user.secondaryNeed] || user.secondaryNeed?.charAt(0) || '';
+                  return `${primaryCode}/${secondaryCode}`;
+                })()}
+              </span>
+              {/* Desktop: Show full names */}
+              <span className="hidden md:inline">
+                {user.primaryNeed} + {user.secondaryNeed}
+              </span>
             </Badge>
             {user.partnerId && (
               <>
