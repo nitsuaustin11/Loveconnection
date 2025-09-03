@@ -575,7 +575,7 @@ Help them bridge understanding and connect.`;
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-2 md:p-4 z-50">
-      <Card className="w-full max-w-full md:max-w-6xl h-full md:h-[90vh] flex flex-col">
+      <Card className="w-full max-w-full md:max-w-6xl h-[100vh] md:h-[90vh] flex flex-col max-h-screen">
         <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50 py-2 md:py-3">
           <CardTitle className="flex items-center justify-between">
             <div className="flex items-center space-x-1 md:space-x-2">
@@ -593,9 +593,9 @@ Help them bridge understanding and connect.`;
           </CardTitle>
         </CardHeader>
 
-        <CardContent className="flex-1 flex flex-col p-0 overflow-hidden">
+        <CardContent className="flex-1 flex flex-col p-0 overflow-hidden min-h-0">
           {/* Mobile: Tab view, Desktop: Side-by-side */}
-          <div className="flex flex-1 overflow-hidden">
+          <div className="flex flex-1 overflow-hidden min-h-0">
             {/* Chat Messages - Main Area */}
             <div className="flex-1 flex flex-col min-w-0">
               {/* Emotion Context Header */}
@@ -618,7 +618,7 @@ Help them bridge understanding and connect.`;
               </div>
 
               {/* Messages Area */}
-              <ScrollArea className="flex-1 p-2 md:p-4 min-h-0">
+              <ScrollArea className="flex-1 p-2 md:p-4 overflow-y-auto">
                 {messages.length === 0 && (
                   <div className="text-center text-gray-500 mt-8">
                     <MessageCircle className="h-12 w-12 mx-auto mb-2 text-gray-300" />
@@ -665,60 +665,20 @@ Help them bridge understanding and connect.`;
               </ScrollArea>
 
               {/* Message Input Area */}
-              <div className="border-t bg-white flex-shrink-0">
+              <div className="border-t bg-white flex-shrink-0 w-full">
                 {/* AI Controls - Mobile: Above input, Desktop: Below input */}
                 <div className="md:hidden p-2 border-b bg-gradient-to-r from-purple-50 to-pink-50">
                   <div className="flex gap-1 flex-wrap">
-                    <Dialog open={showTherapistDialog} onOpenChange={setShowTherapistDialog}>
-                      <DialogTrigger asChild>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="flex-1 text-xs min-w-0 px-2 bg-white hover:bg-purple-50"
-                          disabled={!wsConnected}
-                        >
-                          <HelpCircle className="h-3 w-3 mr-1" />
-                          <span>Ask Therapist</span>
-                        </Button>
-                      </DialogTrigger>
-                      <DialogContent className="sm:max-w-[425px]">
-                        <DialogHeader>
-                          <DialogTitle>Ask the Therapist</DialogTitle>
-                          <DialogDescription>
-                            What would you like to know? The therapist will provide guidance for both of you.
-                          </DialogDescription>
-                        </DialogHeader>
-                        <div className="grid gap-4 py-4">
-                          <Textarea
-                            placeholder="Type your question here..."
-                            value={therapistQuestion}
-                            onChange={(e) => setTherapistQuestion(e.target.value)}
-                            className="min-h-[100px]"
-                          />
-                        </div>
-                        <div className="flex justify-end gap-2">
-                          <Button
-                            variant="outline"
-                            onClick={() => setShowTherapistDialog(false)}
-                          >
-                            Cancel
-                          </Button>
-                          <Button
-                            onClick={askTherapistQuestion}
-                            disabled={!therapistQuestion.trim() || sendingQuestion}
-                          >
-                            {sendingQuestion ? (
-                              <>
-                                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                                Sending...
-                              </>
-                            ) : (
-                              'Send Question'
-                            )}
-                          </Button>
-                        </div>
-                      </DialogContent>
-                    </Dialog>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="flex-1 text-xs min-w-0 px-2 bg-white hover:bg-purple-50"
+                      disabled={!wsConnected}
+                      onClick={() => setShowTherapistDialog(true)}
+                    >
+                      <HelpCircle className="h-3 w-3 mr-1" />
+                      <span>Ask Therapist</span>
+                    </Button>
                     
                     <Button
                       onClick={requestAIHelp}
@@ -745,21 +705,21 @@ Help them bridge understanding and connect.`;
                 </div>
                 
                 {/* Message Input */}
-                <div className="p-2 md:p-3">
-                  <div className="flex space-x-2">
+                <div className="p-2 md:p-3 w-full">
+                  <div className="flex space-x-2 w-full">
                     <Input
                       value={newMessage}
                       onChange={(e) => setNewMessage(e.target.value)}
                       onKeyPress={handleKeyPress}
                       placeholder={wsConnected ? "Share your feelings..." : "Connecting..."}
-                      className="flex-1 text-sm md:text-base"
+                      className="flex-1 min-w-0 text-sm md:text-base"
                       disabled={!wsConnected}
                     />
                     <Button 
                       onClick={sendMessage}
                       disabled={!newMessage.trim() || !wsConnected}
                       size="sm"
-                      className="px-3"
+                      className="px-3 flex-shrink-0"
                     >
                       <Send className="h-4 w-4" />
                     </Button>
@@ -767,56 +727,16 @@ Help them bridge understanding and connect.`;
                   
                   {/* AI Controls - Desktop only (below input) */}
                   <div className="hidden md:flex gap-2 flex-wrap mt-2">
-                    <Dialog open={showTherapistDialog} onOpenChange={setShowTherapistDialog}>
-                      <DialogTrigger asChild>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="flex-1 text-sm min-w-0 px-2"
-                          disabled={!wsConnected}
-                        >
-                          <HelpCircle className="h-4 w-4 mr-2" />
-                          <span>Ask Question</span>
-                        </Button>
-                      </DialogTrigger>
-                      <DialogContent className="sm:max-w-[425px]">
-                        <DialogHeader>
-                          <DialogTitle>Ask the Therapist</DialogTitle>
-                          <DialogDescription>
-                            What would you like to know? The therapist will provide guidance for both of you.
-                          </DialogDescription>
-                        </DialogHeader>
-                        <div className="grid gap-4 py-4">
-                          <Textarea
-                            placeholder="Type your question here..."
-                            value={therapistQuestion}
-                            onChange={(e) => setTherapistQuestion(e.target.value)}
-                            className="min-h-[100px]"
-                          />
-                        </div>
-                        <div className="flex justify-end gap-2">
-                          <Button
-                            variant="outline"
-                            onClick={() => setShowTherapistDialog(false)}
-                          >
-                            Cancel
-                          </Button>
-                          <Button
-                            onClick={askTherapistQuestion}
-                            disabled={!therapistQuestion.trim() || sendingQuestion}
-                          >
-                            {sendingQuestion ? (
-                              <>
-                                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                                Sending...
-                              </>
-                            ) : (
-                              'Send Question'
-                            )}
-                          </Button>
-                        </div>
-                      </DialogContent>
-                    </Dialog>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="flex-1 text-sm min-w-0 px-2"
+                      disabled={!wsConnected}
+                      onClick={() => setShowTherapistDialog(true)}
+                    >
+                      <HelpCircle className="h-4 w-4 mr-2" />
+                      <span>Ask Question</span>
+                    </Button>
                     
                     <Button
                       onClick={requestAIHelp}
@@ -943,6 +863,47 @@ Help them bridge understanding and connect.`;
           </div>
         </CardContent>
       </Card>
+      
+      {/* Shared Therapist Dialog */}
+      <Dialog open={showTherapistDialog} onOpenChange={setShowTherapistDialog}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>Ask the Therapist</DialogTitle>
+            <DialogDescription>
+              What would you like to know? The therapist will provide guidance for both of you.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <Textarea
+              placeholder="Type your question here..."
+              value={therapistQuestion}
+              onChange={(e) => setTherapistQuestion(e.target.value)}
+              className="min-h-[100px]"
+            />
+          </div>
+          <div className="flex justify-end gap-2">
+            <Button
+              variant="outline"
+              onClick={() => setShowTherapistDialog(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={askTherapistQuestion}
+              disabled={!therapistQuestion.trim() || sendingQuestion}
+            >
+              {sendingQuestion ? (
+                <>
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                'Send Question'
+              )}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
       
       {/* AI Analysis Modal */}
       {showAIAnalysis && aiAnalysis && (
