@@ -425,19 +425,19 @@ export default function EmotionalResponsePage() {
             <CardTitle className="text-center">How are you feeling right now?</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
               {emotionalData?.emotions.map((emotion) => (
                 <Button
                   key={emotion.feeling}
                   variant={selectedEmotion === emotion.feeling ? "default" : "outline"}
                   onClick={() => handleEmotionSelect(emotion.feeling)}
-                  className="h-auto p-4 text-center"
+                  className="h-auto p-3 md:p-4 text-center flex flex-col justify-center min-h-[80px] md:min-h-[100px]"
                   disabled={getResponseMutation.isPending}
                   data-testid={`button-emotion-${emotion.feeling.toLowerCase().replace(/\s+/g, '-').replace('/', '-')}`}
                 >
-                  <div>
-                    <div className="font-medium text-sm mb-1">{emotion.feeling}</div>
-                    <div className="text-xs text-muted-foreground">
+                  <div className="space-y-1">
+                    <div className="font-medium text-xs md:text-sm leading-tight">{emotion.feeling}</div>
+                    <div className="text-[10px] md:text-xs text-muted-foreground leading-tight">
                       Seeking: {emotion.desired}
                     </div>
                   </div>

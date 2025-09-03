@@ -691,11 +691,12 @@ Help them bridge understanding and connect.`;
                       <Button
                         variant="outline"
                         size="sm"
-                        className="flex-1 text-xs md:text-sm min-w-0"
+                        className="flex-1 text-xs md:text-sm min-w-0 px-2"
                         disabled={!wsConnected}
                       >
-                        <HelpCircle className="h-4 w-4 mr-2" />
-                        Ask Question
+                        <HelpCircle className="h-3 w-3 md:h-4 md:w-4 mr-1 md:mr-2" />
+                        <span className="hidden sm:inline">Ask Question</span>
+                        <span className="sm:hidden">Ask</span>
                       </Button>
                     </DialogTrigger>
                     <DialogContent className="sm:max-w-[425px]">
@@ -741,22 +742,24 @@ Help them bridge understanding and connect.`;
                     onClick={requestAIHelp}
                     variant="outline"
                     size="sm"
-                    className="flex-1"
+                    className="flex-1 px-2"
                     disabled={!bubble.partnerEmotionCheck || !wsConnected}
                   >
-                    <Sparkles className="h-4 w-4 mr-2" />
-                    AI Join Chat
+                    <Sparkles className="h-3 w-3 md:h-4 md:w-4 mr-1 md:mr-2" />
+                    <span className="hidden sm:inline">AI Join Chat</span>
+                    <span className="sm:hidden">AI Join</span>
                   </Button>
                   
                   <Button
                     onClick={getAIAnalysis}
                     variant="outline"
                     size="sm"
-                    className="flex-1"
+                    className="flex-1 px-2"
                     disabled={loadingAI || !bubble.partnerEmotionCheck}
                   >
-                    <Brain className="h-4 w-4 mr-2" />
-                    {loadingAI ? 'Analyzing...' : 'Full Analysis'}
+                    <Brain className="h-3 w-3 md:h-4 md:w-4 mr-1 md:mr-2" />
+                    <span className="hidden sm:inline">{loadingAI ? 'Analyzing...' : 'Full Analysis'}</span>
+                    <span className="sm:hidden">{loadingAI ? 'Analyzing' : 'Analysis'}</span>
                   </Button>
                 </div>
               </div>
@@ -808,7 +811,7 @@ Help them bridge understanding and connect.`;
           </div>
           
           {/* Mobile Floating Button for Responses */}
-          <div className="md:hidden fixed bottom-20 right-4 z-50">
+          <div className="md:hidden fixed bottom-24 left-4 z-50">
             <Dialog>
               <DialogTrigger asChild>
                 <Button
