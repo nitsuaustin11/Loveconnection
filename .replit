@@ -38,5 +38,23 @@ task = "shell.exec"
 args = "npm run dev"
 waitForPort = 5000
 
+[[workflows.workflow]]
+name = "run start"
+mode = "sequential"
+author = 46655599
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm start"
+
+[[workflows.workflow]]
+name = "Start Production"
+mode = "sequential"
+author = 46655599
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "run start"
+
 [agent]
-integrations = ["javascript_log_in_with_replit==1.0.0", "javascript_openai==1.0.0", "javascript_database==1.0.0"]
+integrations = ["javascript_log_in_with_replit==1.0.0", "javascript_database==1.0.0", "javascript_openai==1.0.0"]
