@@ -438,7 +438,7 @@ export default function EmotionalResponsePage() {
                   <div className="space-y-1">
                     <div className="font-medium text-xs md:text-sm leading-tight">{emotion.feeling}</div>
                     <div className="text-[10px] md:text-xs text-muted-foreground leading-tight">
-                      Seeking: {emotion.desired}
+                      {emotion.desired}
                     </div>
                   </div>
                 </Button>
