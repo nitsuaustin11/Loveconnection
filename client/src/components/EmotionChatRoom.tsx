@@ -664,103 +664,182 @@ Help them bridge understanding and connect.`;
                 <div ref={messagesEndRef} />
               </ScrollArea>
 
-              {/* Message Input */}
-              <div className="p-2 md:p-3 border-t bg-white flex-shrink-0">
-                <div className="flex space-x-2 mb-2">
-                  <Input
-                    value={newMessage}
-                    onChange={(e) => setNewMessage(e.target.value)}
-                    onKeyPress={handleKeyPress}
-                    placeholder={wsConnected ? "Share your feelings..." : "Connecting..."}
-                    className="flex-1 text-sm md:text-base"
-                    disabled={!wsConnected}
-                  />
-                  <Button 
-                    onClick={sendMessage}
-                    disabled={!newMessage.trim() || !wsConnected}
-                    size="sm"
-                    className="px-3"
-                  >
-                    <Send className="h-4 w-4" />
-                  </Button>
-                </div>
-                {/* AI Controls */}
-                <div className="flex gap-1 md:gap-2 flex-wrap">
-                  <Dialog open={showTherapistDialog} onOpenChange={setShowTherapistDialog}>
-                    <DialogTrigger asChild>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="flex-1 text-xs md:text-sm min-w-0 px-2"
-                        disabled={!wsConnected}
-                      >
-                        <HelpCircle className="h-3 w-3 md:h-4 md:w-4 mr-1 md:mr-2" />
-                        <span className="hidden sm:inline">Ask Question</span>
-                        <span className="sm:hidden">Ask</span>
-                      </Button>
-                    </DialogTrigger>
-                    <DialogContent className="sm:max-w-[425px]">
-                      <DialogHeader>
-                        <DialogTitle>Ask the Therapist</DialogTitle>
-                        <DialogDescription>
-                          What would you like to know? The therapist will provide guidance for both of you.
-                        </DialogDescription>
-                      </DialogHeader>
-                      <div className="grid gap-4 py-4">
-                        <Textarea
-                          placeholder="Type your question here..."
-                          value={therapistQuestion}
-                          onChange={(e) => setTherapistQuestion(e.target.value)}
-                          className="min-h-[100px]"
-                        />
-                      </div>
-                      <div className="flex justify-end gap-2">
+              {/* Message Input Area */}
+              <div className="border-t bg-white flex-shrink-0">
+                {/* AI Controls - Mobile: Above input, Desktop: Below input */}
+                <div className="md:hidden p-2 border-b bg-gradient-to-r from-purple-50 to-pink-50">
+                  <div className="flex gap-1 flex-wrap">
+                    <Dialog open={showTherapistDialog} onOpenChange={setShowTherapistDialog}>
+                      <DialogTrigger asChild>
                         <Button
                           variant="outline"
-                          onClick={() => setShowTherapistDialog(false)}
+                          size="sm"
+                          className="flex-1 text-xs min-w-0 px-2 bg-white hover:bg-purple-50"
+                          disabled={!wsConnected}
                         >
-                          Cancel
+                          <HelpCircle className="h-3 w-3 mr-1" />
+                          <span>Ask Therapist</span>
                         </Button>
+                      </DialogTrigger>
+                      <DialogContent className="sm:max-w-[425px]">
+                        <DialogHeader>
+                          <DialogTitle>Ask the Therapist</DialogTitle>
+                          <DialogDescription>
+                            What would you like to know? The therapist will provide guidance for both of you.
+                          </DialogDescription>
+                        </DialogHeader>
+                        <div className="grid gap-4 py-4">
+                          <Textarea
+                            placeholder="Type your question here..."
+                            value={therapistQuestion}
+                            onChange={(e) => setTherapistQuestion(e.target.value)}
+                            className="min-h-[100px]"
+                          />
+                        </div>
+                        <div className="flex justify-end gap-2">
+                          <Button
+                            variant="outline"
+                            onClick={() => setShowTherapistDialog(false)}
+                          >
+                            Cancel
+                          </Button>
+                          <Button
+                            onClick={askTherapistQuestion}
+                            disabled={!therapistQuestion.trim() || sendingQuestion}
+                          >
+                            {sendingQuestion ? (
+                              <>
+                                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                                Sending...
+                              </>
+                            ) : (
+                              'Send Question'
+                            )}
+                          </Button>
+                        </div>
+                      </DialogContent>
+                    </Dialog>
+                    
+                    <Button
+                      onClick={requestAIHelp}
+                      variant="outline"
+                      size="sm"
+                      className="flex-1 px-2 text-xs bg-white hover:bg-purple-50"
+                      disabled={!bubble.partnerEmotionCheck || !wsConnected}
+                    >
+                      <Sparkles className="h-3 w-3 mr-1" />
+                      <span>AI Assist</span>
+                    </Button>
+                    
+                    <Button
+                      onClick={getAIAnalysis}
+                      variant="outline"
+                      size="sm"
+                      className="flex-1 px-2 text-xs bg-white hover:bg-purple-50"
+                      disabled={loadingAI || !bubble.partnerEmotionCheck}
+                    >
+                      <Brain className="h-3 w-3 mr-1" />
+                      <span>{loadingAI ? 'Analyzing' : 'Analysis'}</span>
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Message Input */}
+                <div className="p-2 md:p-3">
+                  <div className="flex space-x-2">
+                    <Input
+                      value={newMessage}
+                      onChange={(e) => setNewMessage(e.target.value)}
+                      onKeyPress={handleKeyPress}
+                      placeholder={wsConnected ? "Share your feelings..." : "Connecting..."}
+                      className="flex-1 text-sm md:text-base"
+                      disabled={!wsConnected}
+                    />
+                    <Button 
+                      onClick={sendMessage}
+                      disabled={!newMessage.trim() || !wsConnected}
+                      size="sm"
+                      className="px-3"
+                    >
+                      <Send className="h-4 w-4" />
+                    </Button>
+                  </div>
+                  
+                  {/* AI Controls - Desktop only (below input) */}
+                  <div className="hidden md:flex gap-2 flex-wrap mt-2">
+                    <Dialog open={showTherapistDialog} onOpenChange={setShowTherapistDialog}>
+                      <DialogTrigger asChild>
                         <Button
-                          onClick={askTherapistQuestion}
-                          disabled={!therapistQuestion.trim() || sendingQuestion}
+                          variant="outline"
+                          size="sm"
+                          className="flex-1 text-sm min-w-0 px-2"
+                          disabled={!wsConnected}
                         >
-                          {sendingQuestion ? (
-                            <>
-                              <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                              Sending...
-                            </>
-                          ) : (
-                            'Send Question'
-                          )}
+                          <HelpCircle className="h-4 w-4 mr-2" />
+                          <span>Ask Question</span>
                         </Button>
-                      </div>
-                    </DialogContent>
-                  </Dialog>
-                  
-                  <Button
-                    onClick={requestAIHelp}
-                    variant="outline"
-                    size="sm"
-                    className="flex-1 px-2"
-                    disabled={!bubble.partnerEmotionCheck || !wsConnected}
-                  >
-                    <Sparkles className="h-3 w-3 md:h-4 md:w-4 mr-1 md:mr-2" />
-                    <span className="hidden sm:inline">AI Join Chat</span>
-                    <span className="sm:hidden">AI Join</span>
-                  </Button>
-                  
-                  <Button
-                    onClick={getAIAnalysis}
-                    variant="outline"
-                    size="sm"
-                    className="flex-1 px-2"
-                    disabled={loadingAI || !bubble.partnerEmotionCheck}
-                  >
-                    <Brain className="h-3 w-3 md:h-4 md:w-4 mr-1 md:mr-2" />
-                    <span className="hidden sm:inline">{loadingAI ? 'Analyzing...' : 'Full Analysis'}</span>
-                    <span className="sm:hidden">{loadingAI ? 'Analyzing' : 'Analysis'}</span>
-                  </Button>
+                      </DialogTrigger>
+                      <DialogContent className="sm:max-w-[425px]">
+                        <DialogHeader>
+                          <DialogTitle>Ask the Therapist</DialogTitle>
+                          <DialogDescription>
+                            What would you like to know? The therapist will provide guidance for both of you.
+                          </DialogDescription>
+                        </DialogHeader>
+                        <div className="grid gap-4 py-4">
+                          <Textarea
+                            placeholder="Type your question here..."
+                            value={therapistQuestion}
+                            onChange={(e) => setTherapistQuestion(e.target.value)}
+                            className="min-h-[100px]"
+                          />
+                        </div>
+                        <div className="flex justify-end gap-2">
+                          <Button
+                            variant="outline"
+                            onClick={() => setShowTherapistDialog(false)}
+                          >
+                            Cancel
+                          </Button>
+                          <Button
+                            onClick={askTherapistQuestion}
+                            disabled={!therapistQuestion.trim() || sendingQuestion}
+                          >
+                            {sendingQuestion ? (
+                              <>
+                                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                                Sending...
+                              </>
+                            ) : (
+                              'Send Question'
+                            )}
+                          </Button>
+                        </div>
+                      </DialogContent>
+                    </Dialog>
+                    
+                    <Button
+                      onClick={requestAIHelp}
+                      variant="outline"
+                      size="sm"
+                      className="flex-1 px-2"
+                      disabled={!bubble.partnerEmotionCheck || !wsConnected}
+                    >
+                      <Sparkles className="h-4 w-4 mr-2" />
+                      <span>AI Join Chat</span>
+                    </Button>
+                    
+                    <Button
+                      onClick={getAIAnalysis}
+                      variant="outline"
+                      size="sm"
+                      className="flex-1 px-2"
+                      disabled={loadingAI || !bubble.partnerEmotionCheck}
+                    >
+                      <Brain className="h-4 w-4 mr-2" />
+                      <span>{loadingAI ? 'Analyzing...' : 'Full Analysis'}</span>
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>
