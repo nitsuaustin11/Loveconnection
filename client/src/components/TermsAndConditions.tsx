@@ -31,18 +31,18 @@ export default function TermsAndConditions({ isOpen, onAccept, onDecline }: Term
   return (
     <Dialog open={isOpen} onOpenChange={() => {}}>
       <DialogContent className="max-w-4xl max-h-[95vh] sm:max-h-[90vh] p-0 flex flex-col" onPointerDownOutside={e => e.preventDefault()}>
-        <DialogHeader className="p-6 pb-4 bg-gradient-to-r from-blue-50 to-purple-50 border-b flex-shrink-0">
+        <DialogHeader className="p-4 pb-3 bg-gradient-to-r from-blue-50 to-purple-50 border-b flex-shrink-0">
           <DialogTitle className="flex items-center space-x-2 text-xl">
             <Shield className="h-6 w-6 text-blue-600" />
             <span>Terms and Conditions</span>
           </DialogTitle>
-          <p className="text-sm text-gray-600 mt-2">
+          <p className="text-sm text-gray-600 mt-1">
             Please read and accept our terms to continue using Human Needs App
           </p>
         </DialogHeader>
 
         {/* Important Notice */}
-        <div className="p-4 bg-yellow-50 border-b border-yellow-200 flex items-start space-x-3 flex-shrink-0">
+        <div className="p-3 bg-yellow-50 border-b border-yellow-200 flex items-start space-x-3 flex-shrink-0">
           <AlertTriangle className="h-5 w-5 text-yellow-600 flex-shrink-0 mt-0.5" />
           <div className="text-sm">
             <p className="font-semibold text-yellow-800">Important Notice</p>
@@ -54,7 +54,7 @@ export default function TermsAndConditions({ isOpen, onAccept, onDecline }: Term
 
         {/* Terms Content - Scrollable Area */}
         <div 
-          className="flex-1 overflow-y-auto px-6 py-4" 
+          className="flex-1 overflow-y-auto px-6 py-6" 
           onScroll={handleScroll}
           data-testid="terms-scroll-area"
         >
@@ -177,8 +177,8 @@ export default function TermsAndConditions({ isOpen, onAccept, onDecline }: Term
         </div>
 
         {/* Acceptance Section - Fixed Footer */}
-        <div className="p-4 sm:p-6 bg-gray-50 border-t flex-shrink-0">
-          <div className="flex items-start space-x-3 mb-4">
+        <div className="p-3 sm:p-4 bg-gray-50 border-t flex-shrink-0">
+          <div className="flex items-start space-x-3 mb-3">
             <Checkbox
               id="terms-agreement"
               checked={isChecked}
