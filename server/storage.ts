@@ -59,6 +59,10 @@ export class MemStorage implements IStorage {
       personalityType: "CV",
       completedTestAt: new Date("2024-01-15T10:30:00Z"),
       partnerId: partnerUserId, // Connected to partner
+      termsAccepted: 0, // Not yet accepted
+      termsAcceptedAt: null,
+      termsVersion: null,
+      introHidden: 0, // Show intro by default
     };
     
     const partnerUser: User = {
@@ -70,6 +74,10 @@ export class MemStorage implements IStorage {
       personalityType: "LG",
       completedTestAt: new Date("2024-01-15T10:30:00Z"),
       partnerId: fakeUserId, // Connected to test user
+      termsAccepted: 0, // Not yet accepted
+      termsAcceptedAt: null,
+      termsVersion: null,
+      introHidden: 0, // Show intro by default
     };
     
     this.users.set(fakeUserId, fakeUser);

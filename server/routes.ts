@@ -93,9 +93,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { userId, termsVersion } = req.body;
       
+      console.log('Accept terms request:', { userId, termsVersion });
+      
       if (!userId || !termsVersion) {
         return res.status(400).json({ message: "User ID and terms version are required" });
       }
+      
+      // Check if user exists first
+      const existingUser = await storage.getUser(userId);
+      console.log('Existing user found:', existingUser ? 'YES' : 'NO');
       
       const user = await storage.updateUser(userId, {
         termsAccepted: 1,
@@ -103,12 +109,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         termsVersion
       });
       
+      console.log('Updated user:', user ? 'SUCCESS' : 'FAILED');
+      
       if (!user) {
         return res.status(404).json({ message: "User not found" });
       }
       
       res.json({ user: { ...user, password: undefined } });
     } catch (error) {
+      console.error('Accept terms error:', error);
       res.status(500).json({ message: "Failed to accept terms" });
     }
   });
