@@ -94,9 +94,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(updatedUser);
         localStorage.setItem('user', JSON.stringify(updatedUser));
         console.log('User updated successfully:', updatedUser);
+      } else if (response.status === 404) {
+        console.log('User not found during update, logging out...');
+        logout();
       }
     } catch (error) {
       console.error('Failed to update user:', error);
+      if (error instanceof Error && error.message.includes('404')) {
+        console.log('User not found during update, logging out...');
+        logout();
+      }
     }
   };
 
@@ -111,9 +118,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(data);
         localStorage.setItem('user', JSON.stringify(data));
         console.log('User data refreshed:', data);
+      } else if (response.status === 404) {
+        console.log('User not found during refresh, logging out...');
+        logout();
       }
     } catch (error) {
       console.error('Failed to refresh user data:', error);
+      if (error instanceof Error && error.message.includes('404')) {
+        console.log('User not found during refresh, logging out...');
+        logout();
+      }
     }
   };
 
@@ -132,9 +146,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         localStorage.setItem('user', JSON.stringify(data.user));
         return true;
       }
+      
+      // If user not found, log them out
+      if (response.status === 404) {
+        console.log('User not found, logging out...');
+        logout();
+        return false;
+      }
+      
       return false;
     } catch (error) {
       console.error('Failed to accept terms:', error);
+      
+      // Check if it's a 404 error for user not found
+      if (error instanceof Error && error.message.includes('404')) {
+        console.log('User not found, logging out...');
+        logout();
+      }
+      
       return false;
     }
   };
