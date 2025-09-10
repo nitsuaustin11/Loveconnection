@@ -53,12 +53,11 @@ export default function TermsAndConditions({ isOpen, onAccept, onDecline }: Term
         </div>
 
         {/* Terms Content - Scrollable Area */}
-        <div className="flex-1 flex flex-col min-h-0">
-          <ScrollArea 
-            className="flex-1 px-6 py-4" 
-            onScrollCapture={handleScroll}
-            data-testid="terms-scroll-area"
-          >
+        <div 
+          className="flex-1 overflow-y-auto px-6 py-4" 
+          onScroll={handleScroll}
+          data-testid="terms-scroll-area"
+        >
             <div className="space-y-6 text-sm">
               <div className="text-center text-gray-500 text-xs">
                 <p>Effective Date: January 15, 2025</p>
@@ -175,7 +174,6 @@ export default function TermsAndConditions({ isOpen, onAccept, onDecline }: Term
                 </div>
               )}
             </div>
-          </ScrollArea>
         </div>
 
         {/* Acceptance Section - Fixed Footer */}
