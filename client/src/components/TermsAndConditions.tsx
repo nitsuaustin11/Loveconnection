@@ -30,8 +30,8 @@ export default function TermsAndConditions({ isOpen, onAccept, onDecline }: Term
 
   return (
     <Dialog open={isOpen} onOpenChange={() => {}}>
-      <DialogContent className="max-w-4xl max-h-[90vh] p-0" onPointerDownOutside={e => e.preventDefault()}>
-        <DialogHeader className="p-6 pb-4 bg-gradient-to-r from-blue-50 to-purple-50 border-b">
+      <DialogContent className="max-w-4xl max-h-[95vh] sm:max-h-[90vh] p-0 flex flex-col" onPointerDownOutside={e => e.preventDefault()}>
+        <DialogHeader className="p-6 pb-4 bg-gradient-to-r from-blue-50 to-purple-50 border-b flex-shrink-0">
           <DialogTitle className="flex items-center space-x-2 text-xl">
             <Shield className="h-6 w-6 text-blue-600" />
             <span>Terms and Conditions</span>
@@ -41,21 +41,21 @@ export default function TermsAndConditions({ isOpen, onAccept, onDecline }: Term
           </p>
         </DialogHeader>
 
-        <div className="flex-1 flex flex-col">
-          {/* Important Notice */}
-          <div className="p-4 bg-yellow-50 border-b border-yellow-200 flex items-start space-x-3">
-            <AlertTriangle className="h-5 w-5 text-yellow-600 flex-shrink-0 mt-0.5" />
-            <div className="text-sm">
-              <p className="font-semibold text-yellow-800">Important Notice</p>
-              <p className="text-yellow-700">
-                This app provides educational content and personal development tools. It is not a substitute for professional medical or therapeutic care.
-              </p>
-            </div>
+        {/* Important Notice */}
+        <div className="p-4 bg-yellow-50 border-b border-yellow-200 flex items-start space-x-3 flex-shrink-0">
+          <AlertTriangle className="h-5 w-5 text-yellow-600 flex-shrink-0 mt-0.5" />
+          <div className="text-sm">
+            <p className="font-semibold text-yellow-800">Important Notice</p>
+            <p className="text-yellow-700">
+              This app provides educational content and personal development tools. It is not a substitute for professional medical or therapeutic care.
+            </p>
           </div>
+        </div>
 
-          {/* Terms Content */}
+        {/* Terms Content - Scrollable Area */}
+        <div className="flex-1 flex flex-col min-h-0">
           <ScrollArea 
-            className="flex-1 px-6 py-4 max-h-[50vh]" 
+            className="flex-1 px-6 py-4" 
             onScrollCapture={handleScroll}
             data-testid="terms-scroll-area"
           >
@@ -176,50 +176,50 @@ export default function TermsAndConditions({ isOpen, onAccept, onDecline }: Term
               )}
             </div>
           </ScrollArea>
+        </div>
 
-          {/* Acceptance Section */}
-          <div className="p-6 bg-gray-50 border-t">
-            <div className="flex items-start space-x-3 mb-4">
-              <Checkbox
-                id="terms-agreement"
-                checked={isChecked}
-                onCheckedChange={(checked) => setIsChecked(checked === true)}
-                className="mt-0.5"
-                data-testid="terms-checkbox"
-              />
-              <label htmlFor="terms-agreement" className="text-sm text-gray-700 leading-relaxed cursor-pointer">
-                I have read and understood the Terms and Conditions and Disclaimer above. I acknowledge that this app is for educational and personal development purposes only and is not a substitute for professional medical or therapeutic care.
-              </label>
-            </div>
-
-            <div className="flex space-x-3">
-              <Button
-                onClick={onDecline}
-                variant="outline"
-                className="flex-1"
-                data-testid="terms-decline-button"
-              >
-                I Do Not Agree
-              </Button>
-              <Button
-                onClick={onAccept}
-                disabled={!canAccept}
-                className="flex-1 bg-blue-600 hover:bg-blue-700"
-                data-testid="terms-accept-button"
-              >
-                I Agree to Terms
-              </Button>
-            </div>
-
-            {(!hasScrolled || !isChecked) && (
-              <p className="text-xs text-gray-500 mt-2 text-center">
-                {!hasScrolled && "Please read all terms "}
-                {!hasScrolled && !isChecked && "and "}
-                {!isChecked && "check the agreement box "}
-                to continue
-              </p>
-            )}
+        {/* Acceptance Section - Fixed Footer */}
+        <div className="p-4 sm:p-6 bg-gray-50 border-t flex-shrink-0">
+          <div className="flex items-start space-x-3 mb-4">
+            <Checkbox
+              id="terms-agreement"
+              checked={isChecked}
+              onCheckedChange={(checked) => setIsChecked(checked === true)}
+              className="mt-0.5"
+              data-testid="terms-checkbox"
+            />
+            <label htmlFor="terms-agreement" className="text-sm text-gray-700 leading-relaxed cursor-pointer">
+              I have read and understood the Terms and Conditions and Disclaimer above. I acknowledge that this app is for educational and personal development purposes only and is not a substitute for professional medical or therapeutic care.
+            </label>
           </div>
+
+          <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
+            <Button
+              onClick={onDecline}
+              variant="outline"
+              className="flex-1"
+              data-testid="terms-decline-button"
+            >
+              I Do Not Agree
+            </Button>
+            <Button
+              onClick={onAccept}
+              disabled={!canAccept}
+              className="flex-1 bg-blue-600 hover:bg-blue-700"
+              data-testid="terms-accept-button"
+            >
+              I Agree to Terms
+            </Button>
+          </div>
+
+          {(!hasScrolled || !isChecked) && (
+            <p className="text-xs text-gray-500 mt-2 text-center">
+              {!hasScrolled && "Please read all terms "}
+              {!hasScrolled && !isChecked && "and "}
+              {!isChecked && "check the agreement box "}
+              to continue
+            </p>
+          )}
         </div>
       </DialogContent>
     </Dialog>
