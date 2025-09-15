@@ -50,25 +50,101 @@ export default function PrivateTherapistChat({
 
   const initializeTherapySession = async () => {
     try {
-      // Start a new therapy session
-      const response = await apiRequest('POST', '/api/therapy-sessions', {
-        emotion,
-        userId: user.id,
-        userNeeds: `${user.primaryNeed}/${user.secondaryNeed}`,
-        emotionContext: emotionResponse
-      });
+      // First, check for existing sessions for this user
+      const sessionsResponse = await apiRequest('GET', `/api/therapy-sessions/${user.id}`);
+      const sessionsJson = await sessionsResponse.json();
+      const existingSessions = Array.isArray(sessionsJson) ? sessionsJson : sessionsJson.sessions ?? [];
       
-      const data = await response.json();
-      setSessionId(data.sessionId);
+      // Find an existing session for this emotion (if any)
+      const emotionSessions = existingSessions.filter(
+        (session: any) => typeof session.emotion === 'string' && session.emotion.toLowerCase() === emotion.toLowerCase()
+      );
       
-      // Add initial therapist message
-      const initialMessage: Message = {
-        id: '1',
-        text: data.initialMessage || `I understand you're feeling ${emotion.toLowerCase()}. This is a safe space for you to explore these feelings privately. What's on your mind right now?`,
-        sender: 'therapist',
-        timestamp: new Date()
-      };
-      setMessages([initialMessage]);
+      // Prefer active sessions, but fallback to most recent if no active session
+      let existingSession = emotionSessions.find((session: any) => 
+        session.status === 'active' || session.status === 'open'
+      );
+      
+      if (!existingSession && emotionSessions.length > 0) {
+        // No active session found, use the most recent one
+        existingSession = emotionSessions.sort((a: any, b: any) => 
+          new Date(b.startTime || b.createdAt || 0).getTime() - new Date(a.startTime || a.createdAt || 0).getTime()
+        )[0];
+      }
+      
+      if (existingSession) {
+        // Get session ID from either sessionId or id field
+        const sessionId = existingSession.sessionId || existingSession.id;
+        
+        // Load existing session
+        console.log('Loading existing therapy session:', sessionId);
+        setSessionId(sessionId);
+        
+        // Load chat history from the existing session
+        const messagesResponse = await apiRequest('GET', `/api/therapy-sessions/messages/${sessionId}`);
+        const chatHistory = await messagesResponse.json();
+        
+        if (chatHistory && chatHistory.length > 0) {
+          // Convert chat messages to our Message format with robust field mapping
+          const loadedMessages: Message[] = chatHistory
+            .map((msg: any, index: number) => {
+              // Determine sender from multiple possible field names
+              let sender: 'user' | 'therapist' = 'user';
+              if (msg.type === 'therapist' || msg.role === 'therapist' || msg.senderName === 'Therapist') {
+                sender = 'therapist';
+              }
+              // Default to user for all other cases
+              
+              // Get timestamp from multiple possible field names
+              const timestamp = new Date(msg.createdAt || msg.timestamp || Date.now());
+              
+              // Get text content from multiple possible field names
+              const text = msg.text || msg.content || msg.message || '';
+              
+              return {
+                id: msg.id || index.toString(),
+                text,
+                sender,
+                timestamp
+              };
+            })
+            .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime()); // Sort by timestamp ascending
+          
+          setMessages(loadedMessages);
+          console.log('Loaded chat history:', loadedMessages.length, 'messages');
+        } else {
+          // No chat history, just add a welcome back message
+          const welcomeBackMessage: Message = {
+            id: '1',
+            text: `Welcome back. I see we were discussing your feelings of ${emotion.toLowerCase()}. How are you feeling about this now?`,
+            sender: 'therapist',
+            timestamp: new Date()
+          };
+          setMessages([welcomeBackMessage]);
+        }
+      } else {
+        // Create a new therapy session
+        console.log('Creating new therapy session for emotion:', emotion);
+        const response = await apiRequest('POST', '/api/therapy-sessions', {
+          emotion,
+          userId: user.id,
+          userNeeds: `${user.primaryNeed}/${user.secondaryNeed}`,
+          emotionContext: emotionResponse
+        });
+        
+        const data = await response.json();
+        const sessionId = data.sessionId || data.id;
+        setSessionId(sessionId);
+        
+        // Add initial therapist message
+        const initialMessage: Message = {
+          id: '1',
+          text: data.initialMessage || `I understand you're feeling ${emotion.toLowerCase()}. This is a safe space for you to explore these feelings privately. What's on your mind right now?`,
+          sender: 'therapist',
+          timestamp: new Date()
+        };
+        setMessages([initialMessage]);
+      }
     } catch (error) {
       console.error('Failed to initialize therapy session:', error);
       const fallbackMessage: Message = {
@@ -84,9 +160,10 @@ export default function PrivateTherapistChat({
   const sendMessage = async () => {
     if (!inputValue.trim() || isLoading) return;
 
+    const originalInput = inputValue; // Preserve input for readiness check
     const userMessage: Message = {
       id: Date.now().toString(),
-      text: inputValue,
+      text: originalInput,
       sender: 'user',
       timestamp: new Date()
     };
@@ -109,7 +186,7 @@ export default function PrivateTherapistChat({
       // Send message to therapy API
       const response = await apiRequest('POST', '/api/therapy-sessions/message', {
         sessionId: sessionId || `temp-${user.id}-${Date.now()}`,
-        message: inputValue,
+        message: originalInput,
         emotion,
         userNeeds: `${user.primaryNeed}/${user.secondaryNeed}`,
         emotionContext: emotionResponse
@@ -129,8 +206,8 @@ export default function PrivateTherapistChat({
       });
 
       // Check if user is ready to send bubble
-      if (data.readyToSendBubble || inputValue.toLowerCase().includes('ready to send') || 
-          inputValue.toLowerCase().includes('send bubble')) {
+      if (data.readyToSendBubble || originalInput.toLowerCase().includes('ready to send') || 
+          originalInput.toLowerCase().includes('send bubble')) {
         setIsReadyToSend(true);
       }
     } catch (error) {
