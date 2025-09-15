@@ -5,7 +5,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card, CardContent } from '@/components/ui/card';
 import { Brain, Send, Loader2, ArrowRight } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { apiRequest } from '@/lib/queryClient';
+import { apiRequest, queryClient } from '@/lib/queryClient';
 
 interface Message {
   id: string;
@@ -136,6 +136,9 @@ export default function PrivateTherapistChat({
         const sessionId = data.sessionId || data.id;
         setSessionId(sessionId);
         
+        // Invalidate therapy sessions cache so Chat Rooms will show new session
+        queryClient.invalidateQueries({ queryKey: ['/api/therapy-sessions', user.id] });
+        
         // Add initial therapist message
         const initialMessage: Message = {
           id: '1',
@@ -204,6 +207,9 @@ export default function PrivateTherapistChat({
           timestamp: new Date()
         }];
       });
+
+      // Invalidate therapy sessions cache since we've added a new message
+      queryClient.invalidateQueries({ queryKey: ['/api/therapy-sessions', user.id] });
 
       // Check if user is ready to send bubble
       if (data.readyToSendBubble || originalInput.toLowerCase().includes('ready to send') || 
