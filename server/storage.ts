@@ -140,6 +140,10 @@ export class MemStorage implements IStorage {
       personalityType: null,
       completedTestAt: null,
       partnerId: null,
+      termsAccepted: 0,
+      termsAcceptedAt: null,
+      termsVersion: null,
+      introHidden: 0,
     };
     this.users.set(id, user);
     return user;
@@ -166,7 +170,7 @@ export class MemStorage implements IStorage {
     const session: TestSession = {
       id,
       userId: insertSession.userId || null,
-      responses: insertSession.responses || [],
+      responses: (insertSession.responses || []) as number[],
       scores: insertSession.scores || {},
       currentQuestionIndex: insertSession.currentQuestionIndex || 0,
       completed: insertSession.completed || 0,
@@ -190,7 +194,7 @@ export class MemStorage implements IStorage {
     const updated: TestSession = {
       id: existing.id,
       userId: updates.userId !== undefined ? updates.userId : existing.userId,
-      responses: updates.responses !== undefined ? updates.responses : existing.responses,
+      responses: updates.responses !== undefined ? (updates.responses as number[]) : existing.responses,
       scores: updates.scores !== undefined ? updates.scores : existing.scores,
       currentQuestionIndex: updates.currentQuestionIndex !== undefined ? updates.currentQuestionIndex : existing.currentQuestionIndex,
       completed: updates.completed !== undefined ? updates.completed : existing.completed,
@@ -216,7 +220,7 @@ export class MemStorage implements IStorage {
       emotion: insertBubble.emotion,
       emotionTiming: insertBubble.emotionTiming,
       emotionIntensity: insertBubble.emotionIntensity,
-      dailyEffects: insertBubble.dailyEffects || [],
+      dailyEffects: (insertBubble.dailyEffects || []) as string[],
       eventDescription: insertBubble.eventDescription,
       emotionTrigger: insertBubble.emotionTrigger,
       personalStory: insertBubble.personalStory,
@@ -316,10 +320,15 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const therapySession: TherapySession = {
       id,
-      ...session,
-      messages: session.messages || [],
+      sessionId: session.sessionId,
+      userId: session.userId,
+      emotion: session.emotion,
+      userNeeds: session.userNeeds,
+      emotionContext: session.emotionContext || null,
+      messages: (session.messages || []) as Array<{sender: string, text: string, timestamp: Date}>,
       isPrivate: session.isPrivate !== undefined ? session.isPrivate : 1,
       status: session.status || "active",
+      bubbleId: session.bubbleId || null,
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -341,9 +350,11 @@ export class MemStorage implements IStorage {
     const session = this.therapySessions.get(sessionId);
     if (!session) return undefined;
     
-    const updated = {
+    const updated: TherapySession = {
       ...session,
       ...updates,
+      emotionContext: updates.emotionContext !== undefined ? updates.emotionContext : session.emotionContext,
+      messages: updates.messages ? (updates.messages as Array<{sender: string, text: string, timestamp: Date}>) : session.messages,
       updatedAt: new Date(),
     };
     this.therapySessions.set(sessionId, updated);
@@ -351,4 +362,119 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+import { TherapySessionDB } from './therapy-session-db';
+
+// Composite storage that uses database for therapy sessions and memory for everything else
+class CompositeStorage implements IStorage {
+  private memStorage: MemStorage;
+  private therapyDB?: TherapySessionDB;
+
+  constructor() {
+    this.memStorage = new MemStorage();
+    
+    // Only initialize database storage if DATABASE_URL is available
+    if (process.env.DATABASE_URL) {
+      this.therapyDB = new TherapySessionDB();
+    }
+  }
+
+  // Delegate all non-therapy session methods to MemStorage
+  async getUser(id: string): Promise<User | undefined> {
+    return this.memStorage.getUser(id);
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    return this.memStorage.getUserByUsername(username);
+  }
+
+  async createUser(user: InsertUser): Promise<User> {
+    return this.memStorage.createUser(user);
+  }
+
+  async updateUser(id: string, updates: Partial<User>): Promise<User | undefined> {
+    return this.memStorage.updateUser(id, updates);
+  }
+
+  async createTestSession(session: InsertTestSession): Promise<TestSession> {
+    return this.memStorage.createTestSession(session);
+  }
+
+  async getTestSession(id: string): Promise<TestSession | undefined> {
+    return this.memStorage.getTestSession(id);
+  }
+
+  async updateTestSession(id: string, updates: UpdateTestSession): Promise<TestSession | undefined> {
+    return this.memStorage.updateTestSession(id, updates);
+  }
+
+  async deleteTestSession(id: string): Promise<boolean> {
+    return this.memStorage.deleteTestSession(id);
+  }
+
+  async createEmotionBubble(bubble: InsertEmotionBubble): Promise<EmotionBubble> {
+    return this.memStorage.createEmotionBubble(bubble);
+  }
+
+  async getEmotionBubbles(userId: string): Promise<EmotionBubble[]> {
+    return this.memStorage.getEmotionBubbles(userId);
+  }
+
+  async updateEmotionBubble(id: string, updates: Partial<EmotionBubble>): Promise<EmotionBubble | undefined> {
+    return this.memStorage.updateEmotionBubble(id, updates);
+  }
+
+  async createPartnerRequest(request: InsertPartnerRequest): Promise<PartnerRequest> {
+    return this.memStorage.createPartnerRequest(request);
+  }
+
+  async getPartnerRequests(userId: string): Promise<PartnerRequest[]> {
+    return this.memStorage.getPartnerRequests(userId);
+  }
+
+  async updatePartnerRequest(id: string, updates: Partial<PartnerRequest>): Promise<PartnerRequest | undefined> {
+    return this.memStorage.updatePartnerRequest(id, updates);
+  }
+
+  async getPartnerRequestByUsers(fromUserId: string, toUserId: string): Promise<PartnerRequest | undefined> {
+    return this.memStorage.getPartnerRequestByUsers(fromUserId, toUserId);
+  }
+
+  async createChatMessage(message: InsertChatMessage): Promise<ChatMessage> {
+    return this.memStorage.createChatMessage(message);
+  }
+
+  async getChatMessages(roomId: string): Promise<ChatMessage[]> {
+    return this.memStorage.getChatMessages(roomId);
+  }
+
+  // Delegate therapy session methods to database if available, otherwise use memory
+  async createTherapySession(session: InsertTherapySession): Promise<TherapySession> {
+    if (this.therapyDB) {
+      return this.therapyDB.createTherapySession(session);
+    }
+    return this.memStorage.createTherapySession(session);
+  }
+
+  async getTherapySession(sessionId: string): Promise<TherapySession | undefined> {
+    if (this.therapyDB) {
+      return this.therapyDB.getTherapySession(sessionId);
+    }
+    return this.memStorage.getTherapySession(sessionId);
+  }
+
+  async getTherapySessions(userId: string): Promise<TherapySession[]> {
+    if (this.therapyDB) {
+      return this.therapyDB.getTherapySessions(userId);
+    }
+    return this.memStorage.getTherapySessions(userId);
+  }
+
+  async updateTherapySession(sessionId: string, updates: UpdateTherapySession): Promise<TherapySession | undefined> {
+    if (this.therapyDB) {
+      return this.therapyDB.updateTherapySession(sessionId, updates);
+    }
+    return this.memStorage.updateTherapySession(sessionId, updates);
+  }
+}
+
+export const storage = new CompositeStorage();
