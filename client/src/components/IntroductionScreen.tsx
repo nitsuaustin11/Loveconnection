@@ -15,7 +15,7 @@ export default function IntroductionScreen({
   onHideForever,
 }: IntroductionScreenProps) {
   return (
-    <Dialog open={isOpen} onOpenChange={() => {}}>
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto p-0">
         <DialogHeader className="p-6 pb-4 bg-gradient-to-r from-blue-50 to-purple-50 border-b">
           <DialogTitle className="text-2xl font-bold text-center text-gray-800 flex items-center justify-center gap-2">
