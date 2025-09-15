@@ -374,7 +374,12 @@ class CompositeStorage implements IStorage {
     
     // Only initialize database storage if DATABASE_URL is available
     if (process.env.DATABASE_URL) {
-      this.therapyDB = new TherapySessionDB();
+      try {
+        this.therapyDB = new TherapySessionDB();
+      } catch (error) {
+        console.error('Failed to initialize database storage, using memory only:', error);
+        this.therapyDB = undefined;
+      }
     }
   }
 
@@ -447,31 +452,51 @@ class CompositeStorage implements IStorage {
     return this.memStorage.getChatMessages(roomId);
   }
 
-  // Delegate therapy session methods to database if available, otherwise use memory
+  // Delegate therapy session methods to database if available, fallback to memory on errors
   async createTherapySession(session: InsertTherapySession): Promise<TherapySession> {
     if (this.therapyDB) {
-      return this.therapyDB.createTherapySession(session);
+      try {
+        return await this.therapyDB.createTherapySession(session);
+      } catch (error) {
+        console.error('Database therapy session creation failed, falling back to memory:', error);
+        return this.memStorage.createTherapySession(session);
+      }
     }
     return this.memStorage.createTherapySession(session);
   }
 
   async getTherapySession(sessionId: string): Promise<TherapySession | undefined> {
     if (this.therapyDB) {
-      return this.therapyDB.getTherapySession(sessionId);
+      try {
+        return await this.therapyDB.getTherapySession(sessionId);
+      } catch (error) {
+        console.error('Database therapy session retrieval failed, falling back to memory:', error);
+        return this.memStorage.getTherapySession(sessionId);
+      }
     }
     return this.memStorage.getTherapySession(sessionId);
   }
 
   async getTherapySessions(userId: string): Promise<TherapySession[]> {
     if (this.therapyDB) {
-      return this.therapyDB.getTherapySessions(userId);
+      try {
+        return await this.therapyDB.getTherapySessions(userId);
+      } catch (error) {
+        console.error('Database therapy sessions retrieval failed, falling back to memory:', error);
+        return this.memStorage.getTherapySessions(userId);
+      }
     }
     return this.memStorage.getTherapySessions(userId);
   }
 
   async updateTherapySession(sessionId: string, updates: UpdateTherapySession): Promise<TherapySession | undefined> {
     if (this.therapyDB) {
-      return this.therapyDB.updateTherapySession(sessionId, updates);
+      try {
+        return await this.therapyDB.updateTherapySession(sessionId, updates);
+      } catch (error) {
+        console.error('Database therapy session update failed, falling back to memory:', error);
+        return this.memStorage.updateTherapySession(sessionId, updates);
+      }
     }
     return this.memStorage.updateTherapySession(sessionId, updates);
   }
