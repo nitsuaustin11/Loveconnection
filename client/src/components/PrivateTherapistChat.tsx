@@ -57,17 +57,17 @@ export default function PrivateTherapistChat({
       
       // Find an existing session for this emotion (if any)
       const emotionSessions = existingSessions.filter(
-        (session: any) => typeof session.emotion === 'string' && session.emotion.toLowerCase() === emotion.toLowerCase()
+        (session) => typeof session.emotion === 'string' && session.emotion.toLowerCase() === emotion.toLowerCase()
       );
       
       // Prefer active sessions, but fallback to most recent if no active session
-      let existingSession = emotionSessions.find((session: any) => 
+      let existingSession = emotionSessions.find((session) => 
         session.status === 'active' || session.status === 'open'
       );
       
       if (!existingSession && emotionSessions.length > 0) {
         // No active session found, use the most recent one
-        existingSession = emotionSessions.sort((a, b) => 
+        existingSession = emotionSessions.sort((a: any, b: any) => 
           new Date(b.startTime || b.createdAt || 0).getTime() - new Date(a.startTime || a.createdAt || 0).getTime()
         )[0];
       }
@@ -108,7 +108,7 @@ export default function PrivateTherapistChat({
                 timestamp
               };
             })
-            .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime()); // Sort by timestamp ascending
+            .sort((a: any, b: any) => a.timestamp.getTime() - b.timestamp.getTime()); // Sort by timestamp ascending
           
           setMessages(loadedMessages);
           console.log('Loaded chat history:', loadedMessages.length, 'messages');
