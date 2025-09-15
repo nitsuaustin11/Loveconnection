@@ -21,6 +21,7 @@ interface PrivateTherapistChatProps {
   user: any;
   onComplete: (sessionData: any) => void;
   onSendBubble: () => void;
+  sessionId?: string; // Optional specific session ID to load
 }
 
 export default function PrivateTherapistChat({
@@ -28,7 +29,8 @@ export default function PrivateTherapistChat({
   emotionResponse,
   user,
   onComplete,
-  onSendBubble
+  onSendBubble,
+  sessionId: initialSessionId
 }: PrivateTherapistChatProps) {
   const { toast } = useToast();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -50,6 +52,52 @@ export default function PrivateTherapistChat({
 
   const initializeTherapySession = async () => {
     try {
+      // If a specific session ID is provided, load that session directly
+      if (initialSessionId) {
+        console.log('Loading specific therapy session:', initialSessionId);
+        setSessionId(initialSessionId);
+        
+        // Load messages for this specific session
+        const messagesResponse = await apiRequest('GET', `/api/therapy-sessions/messages/${initialSessionId}`);
+        const chatHistory = await messagesResponse.json();
+        
+        if (chatHistory && chatHistory.length > 0) {
+          // Convert chat messages to our Message format
+          const loadedMessages: Message[] = chatHistory
+            .map((msg: any, index: number) => {
+              let sender: 'user' | 'therapist' = 'user';
+              if (msg.type === 'therapist' || msg.role === 'therapist' || msg.senderName === 'Therapist') {
+                sender = 'therapist';
+              }
+              
+              const timestamp = new Date(msg.createdAt || msg.timestamp || Date.now());
+              const text = msg.text || msg.content || msg.message || '';
+              
+              return {
+                id: msg.id || index.toString(),
+                text,
+                sender,
+                timestamp
+              };
+            })
+            .sort((a: any, b: any) => a.timestamp.getTime() - b.timestamp.getTime());
+          
+          setMessages(loadedMessages);
+          console.log('Loaded specific session messages:', loadedMessages.length, 'messages');
+        } else {
+          // No messages yet, add welcome back message
+          const welcomeBackMessage: Message = {
+            id: '1',
+            text: `Welcome back to your ${emotion.toLowerCase()} therapy session. How are you feeling about this now?`,
+            sender: 'therapist',
+            timestamp: new Date()
+          };
+          setMessages([welcomeBackMessage]);
+        }
+        return;
+      }
+
+      // Original logic for when no specific session ID is provided
       // First, check for existing sessions for this user
       const sessionsResponse = await apiRequest('GET', `/api/therapy-sessions/${user.id}`);
       const sessionsJson = await sessionsResponse.json();

@@ -452,6 +452,7 @@ export default function ChatRoomsPage() {
                   emotion={selectedTherapySession.emotion}
                   emotionResponse={{ feeling: selectedTherapySession.emotion }}
                   user={user}
+                  sessionId={selectedTherapySession.sessionId}
                   onComplete={() => {}}
                   onSendBubble={() => {}}
                 />
