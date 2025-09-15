@@ -21,8 +21,10 @@ export default function Navigation() {
       <div className="max-w-4xl mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center space-x-8">
-            <h1 className="text-xl font-semibold text-gray-900">
-              Human Needs App
+            <h1 className="text-xl font-bold text-gray-900 dark:text-white tracking-tight">
+              <span className="text-blue-600 dark:text-blue-400">Human</span>
+              <span className="text-gray-900 dark:text-white"> Needs</span>
+              <span className="text-purple-600 dark:text-purple-400"> App</span>
             </h1>
             <div className="flex space-x-4">
               {navItems.map((item) => {
