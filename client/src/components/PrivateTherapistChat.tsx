@@ -67,7 +67,7 @@ export default function PrivateTherapistChat({
       
       if (!existingSession && emotionSessions.length > 0) {
         // No active session found, use the most recent one
-        existingSession = emotionSessions.sort((a: any, b: any) => 
+        existingSession = emotionSessions.sort((a, b) => 
           new Date(b.startTime || b.createdAt || 0).getTime() - new Date(a.startTime || a.createdAt || 0).getTime()
         )[0];
       }
