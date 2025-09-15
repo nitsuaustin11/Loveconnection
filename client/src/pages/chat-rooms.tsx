@@ -431,23 +431,24 @@ export default function ChatRoomsPage() {
 
         {/* Therapy Session Modal */}
         {selectedTherapySession && (
-          <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" data-testid="therapy-modal">
-            <div className="bg-white rounded-lg w-full max-w-4xl h-[80vh] flex flex-col">
-              <div className="p-4 border-b flex items-center justify-between">
+          <div className="fixed inset-0 bg-black/80 z-[100] flex items-center justify-center p-4" data-testid="therapy-modal">
+            <div className="bg-white dark:bg-gray-900 rounded-lg w-full max-w-4xl h-[85vh] flex flex-col shadow-2xl border border-gray-200 dark:border-gray-700">
+              <div className="p-4 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 flex items-center justify-between rounded-t-lg">
                 <div className="flex items-center space-x-2">
                   <Brain className="h-5 w-5 text-purple-600" />
-                  <h2 className="text-lg font-semibold">Therapy Session - {selectedTherapySession.emotion}</h2>
+                  <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Therapy Session - {selectedTherapySession.emotion}</h2>
                 </div>
                 <Button 
                   variant="ghost" 
                   size="sm" 
                   onClick={() => setSelectedTherapySession(null)}
+                  className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
                   data-testid="button-close-therapy"
                 >
                   ×
                 </Button>
               </div>
-              <div className="flex-1 overflow-hidden">
+              <div className="flex-1 overflow-hidden bg-white dark:bg-gray-900 rounded-b-lg">
                 <PrivateTherapistChat
                   emotion={selectedTherapySession.emotion}
                   emotionResponse={{ feeling: selectedTherapySession.emotion }}
