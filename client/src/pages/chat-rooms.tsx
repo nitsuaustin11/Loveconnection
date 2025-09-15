@@ -8,7 +8,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import EmotionChatRoom from '@/components/EmotionChatRoom';
-import { MessageSquare, Clock, Users, Heart, AlertCircle, ChevronRight, History } from 'lucide-react';
+import PrivateTherapistChat from '@/components/PrivateTherapistChat';
+import { MessageSquare, Clock, Users, Heart, AlertCircle, ChevronRight, History, Brain, Calendar } from 'lucide-react';
 
 interface EmotionBubble {
   id: string;
@@ -32,15 +33,31 @@ interface EmotionBubble {
   receiverName?: string;
 }
 
+interface TherapySession {
+  sessionId: string;
+  emotion: string;
+  messages: any[];
+  startTime: string;
+  status: string;
+  bubbleId?: string;
+}
+
 export default function ChatRoomsPage() {
   const { user } = useAuth();
   const { toast } = useToast();
   const [selectedBubble, setSelectedBubble] = useState<EmotionBubble | null>(null);
-  const [activeTab, setActiveTab] = useState<'active' | 'completed' | 'all'>('active');
+  const [selectedTherapySession, setSelectedTherapySession] = useState<TherapySession | null>(null);
+  const [activeTab, setActiveTab] = useState<'active' | 'completed' | 'therapy' | 'all'>('active');
 
   // Fetch all emotion bubbles for current user
   const { data: emotionBubbles = [], isLoading } = useQuery<EmotionBubble[]>({
     queryKey: ['/api/emotion-bubbles', user?.id],
+    enabled: !!user?.id,
+  });
+
+  // Fetch therapy sessions for current user
+  const { data: therapySessions = [], isLoading: therapyLoading } = useQuery<TherapySession[]>({
+    queryKey: ['/api/therapy-sessions', user?.id],
     enabled: !!user?.id,
   });
 
@@ -57,6 +74,9 @@ export default function ChatRoomsPage() {
   const completedBubbles = userBubbles.filter(
     bubble => bubble.status === 'completed' || (bubble.status === 'viewed' && bubble.partnerEmotionCheck)
   );
+
+  const activeTherapySessions = therapySessions.filter(session => session.status === 'active');
+  const allTherapySessions = therapySessions;
 
   const formatTime = (dateString: string) => {
     const date = new Date(dateString);
@@ -96,6 +116,69 @@ export default function ChatRoomsPage() {
       return;
     }
     setSelectedBubble(bubble);
+  };
+
+  const handleOpenTherapySession = (session: TherapySession) => {
+    setSelectedTherapySession(session);
+  };
+
+  const renderTherapySessionCard = (session: TherapySession) => {
+    const messageCount = session.messages ? session.messages.length : 0;
+    const lastMessageTime = session.messages && session.messages.length > 0 
+      ? new Date(session.messages[session.messages.length - 1].timestamp || session.startTime)
+      : new Date(session.startTime);
+    
+    return (
+      <Card 
+        key={session.sessionId} 
+        className="cursor-pointer transition-all hover:shadow-lg"
+        onClick={() => handleOpenTherapySession(session)}
+        data-testid={`therapy-session-${session.sessionId}`}
+      >
+        <CardHeader className="pb-3">
+          <div className="flex items-start justify-between">
+            <div className="flex items-center space-x-2">
+              <Badge className={getEmotionColor(session.emotion)}>
+                {session.emotion}
+              </Badge>
+              <div className="flex items-center space-x-1">
+                <Brain className="h-3 w-3 text-purple-500" />
+                <span className="text-xs text-purple-600 font-medium">AI Therapist</span>
+              </div>
+            </div>
+            <span className="text-xs text-gray-500">{formatTime(lastMessageTime.toISOString())}</span>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-2">
+                <MessageSquare className="h-4 w-4 text-gray-400" />
+                <span className="text-sm">
+                  {messageCount} message{messageCount !== 1 ? 's' : ''}
+                </span>
+              </div>
+              <div className="flex items-center space-x-1">
+                <Calendar className="h-4 w-4 text-gray-400" />
+                <span className="text-sm text-gray-600">{session.status}</span>
+              </div>
+            </div>
+            
+            <p className="text-sm text-gray-600">
+              Private therapy session about your {session.emotion.toLowerCase()} feelings
+            </p>
+            
+            <div className="flex items-center justify-between pt-2">
+              <Button size="sm" variant="outline" className="w-full" data-testid={`button-open-therapy-${session.sessionId}`}>
+                <Brain className="h-4 w-4 mr-2" />
+                Continue Session
+                <ChevronRight className="h-4 w-4 ml-auto" />
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    );
   };
 
   const renderBubbleCard = (bubble: EmotionBubble) => {
@@ -186,7 +269,7 @@ export default function ChatRoomsPage() {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-4 gap-4 mb-8">
           <Card>
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
@@ -215,10 +298,22 @@ export default function ChatRoomsPage() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
+                  <p className="text-sm text-gray-600">Therapy Sessions</p>
+                  <p className="text-2xl font-bold">{allTherapySessions.length}</p>
+                </div>
+                <Brain className="h-8 w-8 text-purple-500" />
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardContent className="pt-6">
+              <div className="flex items-center justify-between">
+                <div>
                   <p className="text-sm text-gray-600">Total Dialogues</p>
                   <p className="text-2xl font-bold">{userBubbles.length}</p>
                 </div>
-                <Users className="h-8 w-8 text-purple-500" />
+                <Users className="h-8 w-8 text-orange-500" />
               </div>
             </CardContent>
           </Card>
@@ -226,12 +321,15 @@ export default function ChatRoomsPage() {
 
         {/* Chat Room Tabs */}
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as any)}>
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="active">
               Active ({activeBubbles.length})
             </TabsTrigger>
             <TabsTrigger value="completed">
               Completed ({completedBubbles.length})
+            </TabsTrigger>
+            <TabsTrigger value="therapy">
+              Therapy ({allTherapySessions.length})
             </TabsTrigger>
             <TabsTrigger value="all">
               All ({userBubbles.length})
@@ -271,6 +369,24 @@ export default function ChatRoomsPage() {
             )}
           </TabsContent>
 
+          <TabsContent value="therapy" className="mt-6">
+            {allTherapySessions.length === 0 ? (
+              <Card>
+                <CardContent className="pt-6 text-center">
+                  <Brain className="h-12 w-12 text-gray-300 mx-auto mb-4" />
+                  <p className="text-gray-600">No therapy sessions yet</p>
+                  <p className="text-sm text-gray-500 mt-2">
+                    Start a therapy session from the Emotional Response page
+                  </p>
+                </CardContent>
+              </Card>
+            ) : (
+              <div className="grid gap-4 md:grid-cols-2">
+                {allTherapySessions.map(renderTherapySessionCard)}
+              </div>
+            )}
+          </TabsContent>
+
           <TabsContent value="all" className="mt-6">
             {userBubbles.length === 0 ? (
               <Card>
@@ -298,6 +414,37 @@ export default function ChatRoomsPage() {
             bubble={selectedBubble}
             onClose={() => setSelectedBubble(null)}
           />
+        )}
+
+        {/* Therapy Session Modal */}
+        {selectedTherapySession && (
+          <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" data-testid="therapy-modal">
+            <div className="bg-white rounded-lg w-full max-w-4xl h-[80vh] flex flex-col">
+              <div className="p-4 border-b flex items-center justify-between">
+                <div className="flex items-center space-x-2">
+                  <Brain className="h-5 w-5 text-purple-600" />
+                  <h2 className="text-lg font-semibold">Therapy Session - {selectedTherapySession.emotion}</h2>
+                </div>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={() => setSelectedTherapySession(null)}
+                  data-testid="button-close-therapy"
+                >
+                  ×
+                </Button>
+              </div>
+              <div className="flex-1 overflow-hidden">
+                <PrivateTherapistChat
+                  emotion={selectedTherapySession.emotion}
+                  emotionResponse={{ feeling: selectedTherapySession.emotion }}
+                  user={user}
+                  onComplete={() => {}}
+                  onSendBubble={() => {}}
+                />
+              </div>
+            </div>
+          </div>
         )}
       </div>
     </div>
