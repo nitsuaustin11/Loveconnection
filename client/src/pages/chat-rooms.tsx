@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { queryClient } from '@/lib/queryClient';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -53,12 +54,16 @@ export default function ChatRoomsPage() {
   const { data: emotionBubbles = [], isLoading } = useQuery<EmotionBubble[]>({
     queryKey: ['/api/emotion-bubbles', user?.id],
     enabled: !!user?.id,
+    staleTime: 0, // Always refetch when component mounts
+    refetchOnMount: true, // Refetch when component mounts
   });
 
   // Fetch therapy sessions for current user
-  const { data: therapySessions = [], isLoading: therapyLoading } = useQuery<TherapySession[]>({
+  const { data: therapySessions = [], isLoading: therapyLoading, refetch: refetchTherapySessions } = useQuery<TherapySession[]>({
     queryKey: ['/api/therapy-sessions', user?.id],
     enabled: !!user?.id,
+    staleTime: 0, // Always refetch when component mounts
+    refetchOnMount: true, // Refetch when component mounts
   });
 
   // Filter bubbles where user is either sender or receiver
@@ -320,7 +325,15 @@ export default function ChatRoomsPage() {
         </div>
 
         {/* Chat Room Tabs */}
-        <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as any)}>
+        <Tabs value={activeTab} onValueChange={(v) => {
+          setActiveTab(v as any);
+          // Refresh therapy sessions when therapy tab is clicked
+          if (v === 'therapy') {
+            refetchTherapySessions();
+            // Also refresh emotion bubbles to sync all data
+            queryClient.invalidateQueries({ queryKey: ['/api/emotion-bubbles', user?.id] });
+          }
+        }}>
           <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="active">
               Active ({activeBubbles.length})
